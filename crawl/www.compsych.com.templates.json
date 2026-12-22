@@ -1,0 +1,5172 @@
+{
+  "tool": "suite-builder",
+  "kind": "templates",
+  "version": 2,
+  "startUrl": "https://www.compsych.com/",
+  "origin": "https://www.compsych.com",
+  "pagesRead": 123,
+  "menu": [
+    {
+      "to": "https://www.compsych.com/guidance-resources/",
+      "href": "https://www.compsych.com/guidance-resources/",
+      "text": "Behavioral Health & EAP",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Solutions"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "item"
+    },
+    {
+      "to": "https://www.compsych.com/absence-resources/",
+      "href": "https://www.compsych.com/absence-resources/",
+      "text": "Absence Management",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Solutions"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "item"
+    },
+    {
+      "to": "https://www.compsych.com/services/global-organizational-support/",
+      "href": "https://www.compsych.com/services/global-organizational-support/",
+      "text": "Global EAP",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Solutions"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "services-global-organizational-support"
+    },
+    {
+      "to": "https://www.compsych.com/insights/",
+      "href": "https://www.compsych.com/insights/",
+      "text": "Insights",
+      "region": "header",
+      "seenOn": "https://www.compsych.com/",
+      "template": "insights"
+    },
+    {
+      "to": "https://www.compsych.com/blog/",
+      "href": "/blog/",
+      "text": "Blog Posts",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "blog"
+    },
+    {
+      "to": "https://www.compsych.com/services/mental-health-and-well-being-programs",
+      "href": "/services/mental-health-and-well-being-programs",
+      "text": "Mental health & cwell-being programs",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "landsOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+      "template": "service"
+    },
+    {
+      "to": "https://www.compsych.com/services/organizational-resiliency",
+      "href": "/services/organizational-resiliency",
+      "text": "Organizational resiliency",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "landsOn": "https://www.compsych.com/services/organizational-resiliency/",
+      "template": "service"
+    },
+    {
+      "to": "https://www.compsych.com/services/health-navigation-and-advocacy",
+      "href": "/services/health-navigation-and-advocacy",
+      "text": "Health navigation and advocacy",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "landsOn": "https://www.compsych.com/services/health-navigation-and-advocacy/",
+      "template": "service"
+    },
+    {
+      "to": "https://www.compsych.com/services/global-organizational-support",
+      "href": "/services/global-organizational-support",
+      "text": "Global support & response",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "unread": true,
+      "template": null
+    },
+    {
+      "to": "https://www.compsych.com/blog/compliance-corner/",
+      "href": "/blog/compliance-corner/",
+      "text": "Compliance Corner",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "blog-compliance-corner-list"
+    },
+    {
+      "to": "https://www.compsych.com/services/work-life-services",
+      "href": "/services/work-life-services",
+      "text": "Work-life-services",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Blog"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "landsOn": "https://www.compsych.com/services/work-life-services/",
+      "template": "service"
+    },
+    {
+      "to": "https://www.compsych.com/webinar-status/upcoming/",
+      "href": "/webinar-status/upcoming/",
+      "text": "Webinars",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Events & Webinars"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "webinar-status"
+    },
+    {
+      "to": "https://www.compsych.com/events/",
+      "href": "/events/",
+      "text": "Events",
+      "hidden": true,
+      "region": "header",
+      "trigger": {
+        "href": "#",
+        "text": "Events & Webinars"
+      },
+      "seenOn": "https://www.compsych.com/",
+      "template": "events"
+    },
+    {
+      "to": "https://www.compsych.com/careers/",
+      "href": "https://www.compsych.com/careers/",
+      "text": "Careers",
+      "region": "header",
+      "seenOn": "https://www.compsych.com/",
+      "template": "careers"
+    },
+    {
+      "to": "https://www.compsych.com/about-us/",
+      "href": "https://www.compsych.com/about-us/",
+      "text": "About Us",
+      "region": "header",
+      "seenOn": "https://www.compsych.com/",
+      "template": "about-us"
+    },
+    {
+      "to": "https://www.compsych.com/contact-us/",
+      "href": "/contact-us/",
+      "text": "Contact Us",
+      "region": "header",
+      "seenOn": "https://www.compsych.com/",
+      "template": "contact-us"
+    },
+    {
+      "to": "https://www.compsych.com/newsroom/",
+      "href": "https://www.compsych.com/newsroom/",
+      "text": "Newsroom",
+      "region": "footer",
+      "seenOn": "https://www.compsych.com/",
+      "template": "newsroom"
+    },
+    {
+      "to": "https://www.compsych.com/sitemap/",
+      "href": "https://www.compsych.com/sitemap/",
+      "text": "Sitemap",
+      "region": "footer",
+      "seenOn": "https://www.compsych.com/",
+      "template": "sitemap"
+    },
+    {
+      "to": "https://www.compsych.com/terms-of-use/",
+      "href": "https://www.compsych.com/terms-of-use/",
+      "text": "Terms of Use",
+      "region": "footer",
+      "seenOn": "https://www.compsych.com/",
+      "template": "terms-of-use"
+    },
+    {
+      "to": "https://www.compsych.com/privacy-policy/",
+      "href": "https://www.compsych.com/privacy-policy/",
+      "text": "Privacy Policy",
+      "region": "footer",
+      "seenOn": "https://www.compsych.com/",
+      "template": "privacy-policy"
+    },
+    {
+      "to": "https://www.compsych.com/cookie-policy/",
+      "href": "https://www.compsych.com/cookie-policy/",
+      "text": "Cookie Policy",
+      "region": "footer",
+      "seenOn": "https://www.compsych.com/",
+      "template": "cookie-policy"
+    },
+    {
+      "to": "https://www.compsych.com/",
+      "href": "https://www.compsych.com",
+      "text": "",
+      "hidden": true,
+      "region": "header",
+      "seenOn": "https://www.compsych.com/cookie-policy/",
+      "template": "home"
+    }
+  ],
+  "templates": [
+    {
+      "id": "home",
+      "name": "HomePage",
+      "urlPatterns": [
+        "/"
+      ],
+      "pages": [
+        "https://www.compsych.com/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "World Leader in Mental Health, Well-Being & Absence Management",
+      "sharedHeadings": [
+        "Igniting",
+        "Human",
+        "Potential",
+        "Global reach. Local touch. Total support.",
+        "75",
+        "160",
+        "200",
+        "40",
+        "120",
+        "The industry's broadest range of people-centered, real-time solutions",
+        "GuidanceResources®",
+        "AbsenceResources®",
+        "Beyond testimonials",
+        "Our clients' measurable success",
+        "Everyone's journey is different. We're here to help you on yours.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "start-page",
+        "says": "the start page: always a page type of its own, since every test starts there"
+      }
+    },
+    {
+      "id": "cookie-policy",
+      "name": "CookiePolicyPage",
+      "urlPatterns": [
+        "/cookie-policy/"
+      ],
+      "pages": [
+        "https://www.compsych.com/cookie-policy/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Cookie Policy - ComPsych",
+      "sharedHeadings": [
+        "Cookie Policy",
+        "What are cookies?",
+        "How ComPsych uses cookies",
+        "Third-party cookies",
+        "Your choices regarding cookies",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /applications-are-temporarily-unavailable/, shares 98% of its layout and 45% of its headings)"
+      }
+    },
+    {
+      "id": "about-us",
+      "name": "AboutUsPage",
+      "urlPatterns": [
+        "/about-us/"
+      ],
+      "pages": [
+        "https://www.compsych.com/about-us/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "About ComPsych | EAP and Absence Management Provider",
+      "sharedHeadings": [
+        "Your life. Your work. Your best.",
+        "Our purpose",
+        "Tracie Marcus",
+        "Paul J. Posey, Jr.",
+        "Dale Grenolds",
+        "Explore the ComPsych fundamentals",
+        "Embracing change",
+        "Create a tone of friendliness and warmth",
+        "Share and practice gratitude",
+        "Do the right thing",
+        "Show fanatical responsiveness",
+        "Building trusting relationships",
+        "Practice blameless problem solving",
+        "Celebrate successes",
+        "Exercise relentless improvement",
+        "Lead with curiosity",
+        "Anticipate and be prepared",
+        "Serve as a healer",
+        "Make it happen",
+        "Inspire confidence",
+        "History",
+        "1984",
+        "1989",
+        "1998",
+        "History of ComPsych until now",
+        "Our commitments",
+        "Diversity, equity, inclusion, and access",
+        "Environmental stewardship",
+        "We continually evaluate our policies and procedures to ensure:",
+        "Our qualifications and accreditations",
+        "Everyone's journey is different. We're here to help you on yours.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [
+            "Previous slide"
+          ],
+          "region": "main",
+          "xpath": "//div[@aria-label='Previous slide']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Next slide"
+          ],
+          "region": "main",
+          "xpath": "//div[@aria-label='Next slide']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Certified HIPAA compliance"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='Certified HIPAA compliance']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "GDPR Compliance"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='GDPR Compliance']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "SOC 2, Type II"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='SOC 2, Type II']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Inc.’s 2024 Best in Business List"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='Inc.’s 2024 Best in Business List']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Business Group on Health Partner Membership"
+          ],
+          "region": "main",
+          "xpath": "//button[starts-with(normalize-space(),'Business Group on Health Partner')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Show all"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='Show all Show Less']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/about-us/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /careers/, shares 45% of its layout and 39% of its headings)"
+      }
+    },
+    {
+      "id": "item",
+      "name": "ItemPage",
+      "urlPatterns": [
+        "/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/guidance-resources/",
+        "https://www.compsych.com/absence-resources/"
+      ],
+      "repeated": true,
+      "knownUrls": 2,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "FAQs",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "controls": [
+        {
+          "kind": "expander",
+          "words": [
+            "Behavioral health care"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Behavioral health care']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Care navigation"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Care navigation']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Health coaching"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Health coaching']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Work and life services"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Work and life services']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Does ComPsych integrate with health plan networks?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'Does ComPsych integrate with health plan')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "How do you measure the effectiveness of behavioral health..."
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'How do you measure the effectiveness of')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Can members engage with both a therapist and a coach?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'Can members engage with both a therapist')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/guidance-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Smart navigation"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Smart navigation']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Integrated well-being"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Integrated well-being']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Expert human support"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Expert human support']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "How is intermittent leave handled?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='How is intermittent leave handled?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What is the turnaround time for leave decisions?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What is the turnaround time for leave')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What is ADA coaching?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='What is ADA coaching?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What absence management providers support complex leave?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What absence management providers')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What are the top outsourced leave administration services..."
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What are the top outsourced leave')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What leave management platforms include self-service tool..."
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What leave management platforms include')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What absence management vendors offer strong analytics on..."
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What absence management vendors offer')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/absence-resources/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-evidence",
+        "says": "its 2 pages read look alike (layout 83% the same, headings 27%), and every address ends in one shared word (-resources); joined by: the layouts agree, with some headings shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "insights",
+      "name": "InsightsPage",
+      "urlPatterns": [
+        "/insights/"
+      ],
+      "pages": [
+        "https://www.compsych.com/insights/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Mental Health Blog | Absence Management Blog",
+      "sharedHeadings": [
+        "All insights",
+        "Featured insights",
+        "Traumatic Weather Events and Mental Health Leaves of Absence",
+        "High Quality Care Delivers Meaningful Outcomes and ROI",
+        "Well-being in the Age of AI",
+        "Access our webinars & insights",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "insight",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/insights/",
+            "to": "https://www.compsych.com/insights/all-insights/",
+            "href": "/insights/all-insights/",
+            "text": "View all"
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /insights/insights-downloads-form/, shares 72% of its layout and 55% of its headings)"
+      }
+    },
+    {
+      "id": "blog",
+      "name": "BlogPage",
+      "urlPatterns": [
+        "/blog/"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "All Blog Posts - ComPsych",
+      "sharedHeadings": [
+        "Blog posts",
+        "What 1,000+ K–12 Workshops Reveal About Employee Well-Being",
+        "Compliance Corner: A Chair, a Cashier, and a Federal Lawsuit",
+        "From Awareness to Action: Why Workplace Mental Health Needs Trained Supporters",
+        "Compliance Corner: Taylor v. IHC Health Services and the ADA Interactive Process",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 4,
+          "example": {
+            "from": "https://www.compsych.com/blog/",
+            "to": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+            "href": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+            "text": ""
+          }
+        },
+        {
+          "template": "blog-compliance-corner",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/",
+            "to": "https://www.compsych.com/blog/12/",
+            "href": "https://www.compsych.com/blog/12/",
+            "text": "Page 12"
+          }
+        },
+        {
+          "template": "blog-compliance-corner2",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/",
+            "to": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+            "href": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+            "text": ""
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /blog/12/, shares 91% of its layout and 38% of its headings)"
+      }
+    },
+    {
+      "id": "events",
+      "name": "EventsPage",
+      "urlPatterns": [
+        "/events/"
+      ],
+      "pages": [
+        "https://www.compsych.com/events/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Events Archive - ComPsych",
+      "sharedHeadings": [
+        "All Events\u200b",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /author/kennyzuckerberg/, shares 81% of its layout and 83% of its headings)"
+      }
+    },
+    {
+      "id": "careers",
+      "name": "CareersPage",
+      "urlPatterns": [
+        "/careers/"
+      ],
+      "pages": [
+        "https://www.compsych.com/careers/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Careers at ComPsych | Careers in Mental Health",
+      "sharedHeadings": [
+        "Make a difference with ComPsych",
+        "Our impact",
+        "75",
+        "160",
+        "200",
+        "40",
+        "120",
+        "Current employees",
+        "A great place to work, a great way to help",
+        "Note to Applicants",
+        "How we use AI in hiring",
+        "Explore the ComPsych fundamentals",
+        "Embracing change",
+        "Create a tone of friendliness and warmth",
+        "Share and practice gratitude",
+        "Do the right thing",
+        "Show fanatical responsiveness",
+        "Building trusting relationships",
+        "Practice blameless problem solving",
+        "Celebrate successes",
+        "Exercise relentless improvement",
+        "Lead with curiosity",
+        "Anticipate and be prepared",
+        "Serve as a healer",
+        "Make it happen",
+        "Inspire confidence",
+        "Diversity, equity and inclusion",
+        "Our differences are our strengths",
+        "Join the team",
+        "There’s a place for you at ComPsych",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "applications-are-temporarily-unavailable",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/careers/",
+            "to": "https://www.compsych.com/applications-are-temporarily-unavailable/",
+            "href": "https://www.compsych.com/applications-are-temporarily-unavailable/",
+            "text": "US careers",
+            "newTab": true
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [
+            "Show all (+5)"
+          ],
+          "region": "main",
+          "xpath": "//button[normalize-space()='Show all Show Less (+5)']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/careers/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Previous slide"
+          ],
+          "region": "main",
+          "xpath": "//div[@aria-label='Previous slide']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/careers/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Next slide"
+          ],
+          "region": "main",
+          "xpath": "//div[@aria-label='Next slide']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/careers/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /about-us/, shares 45% of its layout and 39% of its headings)"
+      }
+    },
+    {
+      "id": "contact-us",
+      "name": "ContactUsPage",
+      "urlPatterns": [
+        "/contact-us/"
+      ],
+      "pages": [
+        "https://www.compsych.com/contact-us/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Contact ComPsych | Mental Health, Well-Being & Absence Management",
+      "sharedHeadings": [
+        "Contact ComPsych",
+        "How to reach us",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /author/kennyzuckerberg/, shares 54% of its layout and 71% of its headings)"
+      }
+    },
+    {
+      "id": "newsroom",
+      "name": "NewsroomPage",
+      "urlPatterns": [
+        "/newsroom/"
+      ],
+      "pages": [
+        "https://www.compsych.com/newsroom/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Press & News",
+      "sharedHeadings": [
+        "A voice that matters",
+        "Latest press releases",
+        "ComPsych Recognized by Gallagher as a U.S. Best-in-Class Employer",
+        "ComPsych Launches 22nd Annual Health at Work Awards",
+        "ComPsych Introduces AI-Powered Well-Being Navigator",
+        "ComPsych in the News",
+        "As String of Outages Drive Employee Anxiety, Employers Can Step In",
+        "AI is making a mess of how humans interact at work",
+        "The Staggering Rise of Mental Health Leave",
+        "Employers see 507% ROI from behavioral healthcare, new study shows",
+        "Industry Recognition",
+        "Get in touch",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "press-release",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/newsroom/",
+            "to": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "href": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "text": "ComPsych Launches 22nd Annual Health at Work Awards October 13, 2026"
+          }
+        },
+        {
+          "template": "compsych-in-the-news-list",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/newsroom/",
+            "to": "https://www.compsych.com/compsych-in-the-news/",
+            "href": "/compsych-in-the-news/",
+            "text": "View All"
+          }
+        },
+        {
+          "template": "all-press-releases",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/newsroom/",
+            "to": "https://www.compsych.com/all-press-releases/",
+            "href": "/all-press-releases/",
+            "text": "View all"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "text field",
+          "words": [
+            "First",
+            "First Name(Required)",
+            "First name*"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Last",
+            "Last name*",
+            "input_8.6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "email field",
+          "words": [
+            "Email(Required)",
+            "Email*",
+            "input_2"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_2']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Media Outlet(Required)",
+            "Media outlet*",
+            "input_5"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_5']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "text area",
+          "words": [
+            "Query(Required)",
+            "Let us know what's on your mind. Have a question for us?...",
+            "input_3"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//textarea[@id='input_4_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Deadline (if applicable)",
+            "input_6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Deadline (if applicable): Choose date on calendar"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='datepicker_toggle_input_4_6']",
+          "stability": "Strong",
+          "covered": true,
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Submit"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='gform_submit_button_4']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/newsroom/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /compsych-in-the-news/, shares 72% of its layout and 53% of its headings)"
+      }
+    },
+    {
+      "id": "sitemap",
+      "name": "SitemapPage",
+      "urlPatterns": [
+        "/sitemap/"
+      ],
+      "pages": [
+        "https://www.compsych.com/sitemap/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Sitemap - ComPsych",
+      "sharedHeadings": [
+        "Sitemap",
+        "Compliance Corner: Employee Pay and Job Reassignment",
+        "Increase Employee Awareness and Engagement Through On-Site Services",
+        "Creating A Mental Health or Well-Being Champion Program? Read This First!",
+        "Congratulating This Year’s Health at Work Award Winners",
+        "Compliance Corner: Remember the Importance of the Interactive Leave Process",
+        "Increase Employee Engagement with Well-Being Coaching",
+        "Compliance Corner: Job Reassignment as an ADA Accommodation",
+        "Strategies to Maintain Your Motivation and Stay Active in the Winter",
+        "What is Circadian Health and Why Does It Matter for Overall Well-Being?",
+        "Supporting Retail Workers During the Holiday Season and Beyond",
+        "Now and Then: The World in 1984 vs. 2024",
+        "Simone Biles Has Destigmatized Mental Health Leave for Millions of Women",
+        "Celebrating World Mental Health Day",
+        "Pages",
+        "About Us",
+        "Accessibility",
+        "All blog Posts",
+        "All Insights",
+        "All News",
+        "Business Group on Health Landing Page",
+        "Careers",
+        "Contact form for BGH-Gratitude Practice",
+        "Contact form for BGH-Guided Breathing Exercise",
+        "Contact form for BGH-Guided Imagery",
+        "Contact form for BGH-Mindfulness Practice",
+        "Contact form for BGH-Progressive Muscle Relaxation",
+        "Contact us",
+        "Cookie Policy",
+        "Gratitude Practice Video",
+        "Guided Breathing Video",
+        "Guided Imagery Video",
+        "Healthcare",
+        "Home",
+        "Huddles Terms of Use",
+        "Informed Consent",
+        "Insights",
+        "Insights Downloads Form",
+        "Mindfulness Practice Video",
+        "Newsroom",
+        "Privacy Policy",
+        "Progressive Muscle Relaxation Video",
+        "Terms of Use",
+        "ComPsych in the news",
+        "As String of Outages Drive Employee Anxiety, Employers Can Step In",
+        "AI is making a mess of how humans interact at work",
+        "The Staggering Rise of Mental Health Leave",
+        "Employers see 507% ROI from behavioral healthcare, new study shows",
+        "Iran Conflict Highlights Need for Employer Mental Health Support",
+        "Employee Wellness as Resilience Strategy",
+        "Stuck in a Funk? These 15-Minute Resets Can Turn Your Whole Day Around",
+        "Getting divorced was hard. Grieving it was harder.",
+        "For the Sandwich Generation, Holiday Caregiving Takes a Toll",
+        "Think Your Smoothie Is Healthy? Avoid These 5 Ingredients, Say Nutrition Experts",
+        "ComPsych unveils new 50,000-square-foot headquarters in iconic Chicago tower",
+        "ComPsych Elevates Workplace Support with Logo Redesign from Konpo",
+        "Taking a mental health leave from work is an option most people don’t know about",
+        "Want to be more successful? Start morning routines",
+        "Employers Need to Understand Remote Work as an ADA Accommodation",
+        "Burnout: The Dirty Truth About How Employers Benefit From It",
+        "9 Gratitude Exercises to Help You Reflect on This Year & Start the Next",
+        "ComPsych Named Inc. Best in Business Honoree for Mental Health Advocacy",
+        "Post Election Hangover? Here’s How Employers Can Keep the Peace",
+        "Behind the Growing Momentum Around Caregiving Support in the Workplace",
+        "Navigating Intermittent Leaves: 4 Key Strategies to Stay Compliant",
+        "Generation Call-in-Sick",
+        "Why Are Workers So Sad? These Researchers Offer Clues and Recommendations",
+        "Industries",
+        "Education",
+        "Manufacturing, Mining, and Industrial",
+        "Finance, Professional Services, Insurance, and Real Estate",
+        "Public Administration and Government",
+        "Retail and Hospitality",
+        "Higher Education",
+        "Technology",
+        "Press releases",
+        "ComPsych Recognized by Gallagher as a U.S. Best-in-Class Employer",
+        "ComPsych Launches 22nd Annual Health at Work Awards",
+        "ComPsych Introduces AI-Powered Well-Being Navigator",
+        "ComPsych Unveils “Well-being in the Age of AI: Four Paths to Healthy Use”",
+        "ComPsych Launches 21st Annual Health at Work Awards",
+        "ComPsych Relocates Global Headquarters to Prudential Plaza in Chicago",
+        "ComPsych Corporation Announces 2024 Health at Work Award Winners",
+        "ComPsych Bolsters Leadership with Key Additions to Executive Team",
+        "ComPsych Launches 20th Annual Health at Work Awards Call for Entries",
+        "ComPsych Analysis Points to Surge in Workers Not Being Able to Meet Basic Needs",
+        "Anxiety Levels Soar Across UK Workforce According to New ComPsych Data",
+        "ComPsych Corporation Announces 2023 Health at Work Award Winners",
+        "Mental Health Leaves of Absence Surge, Increasing 33% Over Prior Year",
+        "ComPsych Corp. Announces 2022 Health at Work Award Winners",
+        "Mental Health Support Is Top Concern for Both Employers and Employees",
+        "Employee Leave Requests Spike As Omicron Cases Continue to Surge",
+        "Employee Mental Health Issues Intensify",
+        "ComPsych Picks Its 2021 Health @Work Award Winners",
+        "Burnout Could Be New Contagion",
+        "Rates of Teen Suicide and Suicidal Ideation Surge –Tied to Pandemic",
+        "Delta Variant Emerges As Big Inhibitor of Employee Return to the Workplace",
+        "New ComPsych® Report: Employee Leaves Surge During COVID-19",
+        "New ComPsych Poll Reveals Employee Anxieties About Returning to the Workplace",
+        "ComPsych Launches 16th Annual Health at Work Award Call for Entries",
+        "U.S. Employees’ Biggest COVID-19 Fear Is Related to the Economy, Jobs",
+        "ComPsych Launches 15th Annual Health at Work Award Call for Entries",
+        "More than Half of U.S. Employees Say Technology Makes Them Feel Isolated",
+        "ComPsych Launches 14th Annual Health at Work Award Call for Entries",
+        "Three out of Five Employees Are Highly Stressed, According to ComPsych Survey",
+        "ComPsych Launches 13th Annual Health at Work Award Call for Entries",
+        "Regions",
+        "Asia-Pacific",
+        "India, Middle East, Africa",
+        "Canada / North America",
+        "Latin America",
+        "Europe",
+        "Services",
+        "Absence Management Programs",
+        "Mental Health and Well-Being Programs",
+        "Global Support and Response",
+        "Organizational Resiliency",
+        "Health Navigation and Advocacy",
+        "Work-Life Services",
+        "Privacy policy pages",
+        "Annex to EEA and UK Data Protection Notice",
+        "India Privacy Notice",
+        "Annex to General Privacy Notice",
+        "Japan Privacy Notice",
+        "Australia Privacy Notice",
+        "Malaysian Privacy Policy",
+        "Avis de Confidentialité",
+        "Mexico Privacy Notice",
+        "Brazil Privacy Notice",
+        "Philippines Privacy Notice",
+        "California Consumer Privacy Rights",
+        "Privacy And Terms Of Use",
+        "Canada Privacy Notice",
+        "Privacy Brazil Pt",
+        "ComPsych Corporation Nondiscrimination Policy",
+        "Privacy China",
+        "ComPsych Participants' Rights and Responsibilities",
+        "Privacy UAE AR",
+        "Data Privacy Framework Policy"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 18,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/on-site-services/",
+            "href": "/on-site-services/",
+            "text": "Increase Employee Awareness and Engagement Through On-Site Services"
+          }
+        },
+        {
+          "template": "press-release",
+          "count": 15,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "href": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "text": "ComPsych Launches 22nd Annual Health at Work Awards"
+          }
+        },
+        {
+          "template": "privacy",
+          "count": 10,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/privacy/annex-to-eea-and-uk-data-protection-notice/",
+            "href": "/privacy/annex-to-eea-and-uk-data-protection-notice/",
+            "text": "Annex to EEA and UK Data Protection Notice"
+          }
+        },
+        {
+          "template": "compsych-in-the-news",
+          "count": 8,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+            "href": "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+            "text": "The Staggering Rise of Mental Health Leave"
+          }
+        },
+        {
+          "template": "industry",
+          "count": 5,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/industry/manufacturing-mining-and-industrial/",
+            "href": "/industry/manufacturing-mining-and-industrial/",
+            "text": "Manufacturing, Mining, and Industrial"
+          }
+        },
+        {
+          "template": "service",
+          "count": 4,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "href": "/services/mental-health-and-well-being-programs/",
+            "text": "Mental Health and Well-Being Programs"
+          }
+        },
+        {
+          "template": "region",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/region/asia-pacific/",
+            "href": "/region/asia-pacific/",
+            "text": "Asia-Pacific"
+          }
+        },
+        {
+          "template": "insight",
+          "count": 2,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/insights/all-insights/",
+            "href": "/insights/all-insights/",
+            "text": "All Insights"
+          }
+        },
+        {
+          "template": "accessibility",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/accessibility/",
+            "href": "/accessibility/",
+            "text": "Accessibility"
+          }
+        },
+        {
+          "template": "region-canada-north-america",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/region/canada-north-america/",
+            "href": "/region/canada-north-america/",
+            "text": "Canada / North America"
+          }
+        },
+        {
+          "template": "guided-imagery-video",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/guided-imagery-video/",
+            "href": "/guided-imagery-video/",
+            "text": "Guided Imagery Video"
+          }
+        },
+        {
+          "template": "newsroom-all-news",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/newsroom/all-news/",
+            "href": "/newsroom/all-news/",
+            "text": "All News"
+          }
+        },
+        {
+          "template": "progressive-muscle-relaxation-video",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/progressive-muscle-relaxation-video/",
+            "href": "/progressive-muscle-relaxation-video/",
+            "text": "Progressive Muscle Relaxation Video"
+          }
+        },
+        {
+          "template": "guided-breathing-video",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/guided-breathing-video/",
+            "href": "/guided-breathing-video/",
+            "text": "Guided Breathing Video"
+          }
+        },
+        {
+          "template": "mindfulness-practice-video",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/mindfulness-practice-video/",
+            "href": "/mindfulness-practice-video/",
+            "text": "Mindfulness Practice Video"
+          }
+        },
+        {
+          "template": "gratitude-practice-video",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/gratitude-practice-video/",
+            "href": "/gratitude-practice-video/",
+            "text": "Gratitude Practice Video"
+          }
+        },
+        {
+          "template": "informedconsent",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/sitemap/",
+            "to": "https://www.compsych.com/informedconsent/",
+            "href": "/informedconsent/",
+            "text": "Informed Consent"
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /insights/insights-downloads-form/, shares 84% of its layout and 1% of its headings)"
+      }
+    },
+    {
+      "id": "terms-of-use",
+      "name": "TermsOfUsePage",
+      "urlPatterns": [
+        "/terms-of-use/"
+      ],
+      "pages": [
+        "https://www.compsych.com/terms-of-use/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Terms of Use | ComPsych",
+      "sharedHeadings": [
+        "Terms of Use",
+        "Introduction",
+        "Copyright",
+        "Trademarks",
+        "No Warranty",
+        "Privacy Statement",
+        "Security",
+        "Registration and Submission of Personal Information",
+        "Anonymous Information",
+        "E-mail Privacy Policy",
+        "SMS Messaging",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /accessibility/, shares 93% of its layout and 29% of its headings)"
+      }
+    },
+    {
+      "id": "privacy-policy",
+      "name": "PrivacyPolicyPage",
+      "urlPatterns": [
+        "/privacy-policy/"
+      ],
+      "pages": [
+        "https://www.compsych.com/privacy-policy/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Privacy Policy | ComPsych",
+      "sharedHeadings": [
+        "Privacy Policy",
+        "US Privacy Policies",
+        "Global Privacy Policies",
+        "Legal Notice",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "privacy",
+          "count": 9,
+          "example": {
+            "from": "https://www.compsych.com/privacy-policy/",
+            "to": "https://www.compsych.com/privacy/privacy-usa/",
+            "href": "/privacy/privacy-usa/",
+            "text": "U.S. Privacy Policy and Notice"
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /accessibility/, shares 95% of its layout and 50% of its headings)"
+      }
+    },
+    {
+      "id": "services-global-organizational-support",
+      "name": "ServicesGlobalOrganizationalSupportPage",
+      "urlPatterns": [
+        "/services/global-organizational-support/"
+      ],
+      "pages": [
+        "https://www.compsych.com/services/global-organizational-support/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Global Organizational Support",
+      "sharedHeadings": [
+        "Behavioral health & EAP built for the world's workforce",
+        "Clinical Excellence, Global Expertise",
+        "Localization that goes deeper than translation.",
+        "Comprehensive care, scaled globally",
+        "Localization at the delivery layer",
+        "One experience. Every country.",
+        "Privacy-compliant by design",
+        "Organizational support, built for every workforce",
+        "Global trends in behavioral health and EAP",
+        "Ready to bring equitable, owned-delivery care to your global workforce?",
+        "Frequently asked questions",
+        "Does ComPsych's owned model include access to trained in-country providers?",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-imagery-video/, shares 46% of its layout and 29% of its headings)"
+      }
+    },
+    {
+      "id": "service",
+      "name": "ServicePage",
+      "urlPatterns": [
+        "/services/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+        "https://www.compsych.com/services/organizational-resiliency/",
+        "https://www.compsych.com/services/health-navigation-and-advocacy/",
+        "https://www.compsych.com/services/work-life-services/"
+      ],
+      "repeated": true,
+      "knownUrls": 5,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "19s",
+        "<3 days",
+        "91%",
+        "83%",
+        "Our Offerings",
+        "Our Values",
+        "Demonstrated Experience and Scalability",
+        "Clinical-First Approach",
+        "Holistic Approach to Care",
+        "Multimodal Access",
+        "Culturally Responsive Care",
+        "Strategic Integration and Hub For Benefits",
+        "Global Reach and Consistency",
+        "Proven Results and Outcomes",
+        "Our industries",
+        "Manufacturing, mining & industrial",
+        "Retail and hospitality",
+        "Technology",
+        "Public administration & government",
+        "Education",
+        "Higher education",
+        "With 40 years of experience",
+        "Our Results",
+        "94",
+        "Clinical Case Resolution",
+        "Everyone's journey is different. We're here to help you on yours.",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "industry",
+          "count": 16,
+          "example": {
+            "from": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "to": "https://www.compsych.com/industry/healthcare/",
+            "href": "/industry/healthcare/",
+            "text": "Healthcare"
+          }
+        },
+        {
+          "template": "region",
+          "count": 12,
+          "example": {
+            "from": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "to": "https://www.compsych.com/region/asia-pacific/",
+            "href": "/region/asia-pacific/",
+            "text": "Asia Pacific"
+          }
+        },
+        {
+          "template": "region-canada-north-america",
+          "count": 4,
+          "example": {
+            "from": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "to": "https://www.compsych.com/region/canada-north-america/",
+            "href": "/region/canada-north-america/",
+            "text": "North America"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[1]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[2]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[3]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[4]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[5]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[6]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[7]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[8]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Read more"
+          ],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Read more'])[9]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Previous slide"
+          ],
+          "region": "main",
+          "xpath": "(//div[@aria-label='Previous slide'])[1]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Next slide"
+          ],
+          "region": "main",
+          "xpath": "(//div[@aria-label='Next slide'])[1]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Previous slide"
+          ],
+          "region": "main",
+          "xpath": "(//div[@aria-label='Previous slide'])[2]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Next slide"
+          ],
+          "region": "main",
+          "xpath": "(//div[@aria-label='Next slide'])[2]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/services/mental-health-and-well-being-programs/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 4 pages read look alike (layout 96% the same, headings 66%) and share the address pattern /services/*; joined by: the headings agree, with some layout shared (6 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-compliance-corner-list",
+      "name": "BlogComplianceCornerListPage",
+      "urlPatterns": [
+        "/blog/compliance-corner/"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/compliance-corner/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Compliance Corner - ComPsych",
+      "sharedHeadings": [
+        "Compliance Corner: A Chair, a Cashier, and a Federal Lawsuit",
+        "Compliance Corner: Taylor v. IHC Health Services and the ADA Interactive Process",
+        "Compliance Corner: Your ADA Duties to Job Applicants",
+        "Compliance Corner: When a Customer Makes a Discriminatory Request",
+        "Compliance Corner: The First PUMP Act Jury Verdict",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "blog-compliance-corner2",
+          "count": 2,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/",
+            "to": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+            "href": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+            "text": ""
+          }
+        },
+        {
+          "template": "blog-compliance-corner",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/",
+            "to": "https://www.compsych.com/blog/compliance-corner/4/",
+            "href": "https://www.compsych.com/blog/compliance-corner/4/",
+            "text": "Page 4"
+          }
+        },
+        {
+          "template": "blog-compliance-corner-list2",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/",
+            "to": "https://www.compsych.com/blog/compliance-corner/2/",
+            "href": "https://www.compsych.com/blog/compliance-corner/2/",
+            "text": "Page 2"
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /blog/compliance-corner/4/, shares 95% of its layout and 42% of its headings)"
+      }
+    },
+    {
+      "id": "webinar-status",
+      "name": "WebinarStatusPage",
+      "urlPatterns": [
+        "/webinar-status/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/webinar-status/upcoming/",
+        "https://www.compsych.com/webinar-status/past/"
+      ],
+      "repeated": true,
+      "knownUrls": 2,
+      "titlePattern": "{name} Archives - ComPsych",
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": true,
+      "linksTo": [
+        {
+          "template": "webinar",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/webinar-status/past/",
+            "to": "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/",
+            "href": "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/",
+            "text": "",
+            "hidden": true
+          }
+        },
+        {
+          "template": "webinar-status",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/webinar-status/upcoming/",
+            "to": "https://www.compsych.com/webinar-status/past/",
+            "href": "/webinar-status/past/",
+            "text": "On-Demand"
+          }
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 2 pages read look alike (layout 81% the same, headings 42%) and share the address pattern /webinar-status/*; joined by: the layouts agree, with some headings shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "press-release",
+      "name": "PressReleasePage",
+      "urlPatterns": [
+        "/press-release/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+        "https://www.compsych.com/press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
+        "https://www.compsych.com/press-release/compsych-unveils-refreshed-brand-dedicated-to-igniting-human-potential-in-workplaces-worldwide/",
+        "https://www.compsych.com/press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/",
+        "https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
+        "https://www.compsych.com/press-release/more-employers-contemplate-mandating-vaccinations-and-masks-as-delta-variant-cases-and-fears-increase/",
+        "https://www.compsych.com/press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
+        "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+        "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+        "https://www.compsych.com/press-release/employee-mental-health-issues-intensify/",
+        "https://www.compsych.com/press-release/compsych-named-inc-2024-best-in-business-mental-health-honoree/",
+        "https://www.compsych.com/press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/",
+        "https://www.compsych.com/press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/",
+        "https://www.compsych.com/press-release/new-compsych-report-available-the-pandemics-effect-on-fmla-ada-a-perfect-storm-of-changing-rules/",
+        "https://www.compsych.com/press-release/depression-cases-explode-among-young-people-and-women-according-to-new-compsych-data/"
+      ],
+      "repeated": true,
+      "knownUrls": 55,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Other press release",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "press-release",
+          "count": 14,
+          "example": {
+            "from": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+            "to": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "href": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "text": "ComPsych Launches 22nd Annual Health at Work Awards October 13, 2026"
+          }
+        },
+        {
+          "template": "service",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+            "to": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "href": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+            "text": "EAP"
+          }
+        },
+        {
+          "template": "consumer-guide-to-ai",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
+            "to": "https://www.compsych.com/consumer-guide-to-ai/",
+            "href": "https://www.compsych.com/consumer-guide-to-ai/",
+            "text": "“Well-being in the Age of AI: Four Paths to Healthy Use,”",
+            "newTab": true
+          }
+        },
+        {
+          "template": "power-of-integration-outcomes",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/",
+            "to": "https://www.compsych.com/power-of-integration-outcomes/",
+            "href": "https://www.compsych.com/power-of-integration-outcomes/",
+            "text": "a new report",
+            "newTab": true
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "(//button[normalize-space()='Copied!'])[1]",
+          "stability": "Fragile",
+          "positional": true,
+          "pages": 15,
+          "seenOn": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 15 pages read look alike (layout 96% the same, headings 58%) and share the address pattern /press-release/*; joined by: the headings agree, with some layout shared (68 comparisons); the layouts agree, with some headings shared (37 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 68
+          },
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy",
+      "name": "PrivacyPage",
+      "urlPatterns": [
+        "/privacy/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/privacy/switzerland-data-protection-notice/",
+        "https://www.compsych.com/privacy/participant-rights/",
+        "https://www.compsych.com/privacy/mexico-data-privacy-notice/",
+        "https://www.compsych.com/privacy/huddlestermsofuse/",
+        "https://www.compsych.com/privacy/privacy-usa/",
+        "https://www.compsych.com/privacy/japan-privacy-policy/",
+        "https://www.compsych.com/privacy/south-korea-privacy-policy/",
+        "https://www.compsych.com/privacy/privacy-notice-canada/",
+        "https://www.compsych.com/privacy/washington-consumer-health-data-privacy-policy/",
+        "https://www.compsych.com/privacy/annex-to-eea-and-uk-data-protection-notice/",
+        "https://www.compsych.com/privacy/singapore-privacy-policy/"
+      ],
+      "repeated": true,
+      "knownUrls": 37,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "privacy",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/privacy/washington-consumer-health-data-privacy-policy/",
+            "to": "https://www.compsych.com/privacy/privacy-usa/",
+            "href": "https://www.compsych.com/privacy/privacy-usa/",
+            "text": "U.S. Privacy Notice."
+          }
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 11 pages read look alike (layout 90% the same, headings 43%) and share the address pattern /privacy/*; joined by: the headings agree, with some layout shared (35 comparisons); the layouts agree, with some headings shared (20 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 35
+          },
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "compsych-in-the-news",
+      "name": "CompsychInTheNewsPage",
+      "urlPatterns": [
+        "/compsych-in-the-news/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+        "https://www.compsych.com/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/",
+        "https://www.compsych.com/compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/",
+        "https://www.compsych.com/compsych-in-the-news/9-gratitude-exercises-to-help-you-reflect-on-this-year-start-the-next/",
+        "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+        "https://www.compsych.com/compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/",
+        "https://www.compsych.com/compsych-in-the-news/why-you-feel-so-compelled-to-make-resolutions-every-single-year-even-if-you-fail/",
+        "https://www.compsych.com/compsych-in-the-news/navigating-intermittent-leaves-4-key-strategies-to-stay-compliant/"
+      ],
+      "repeated": true,
+      "knownUrls": 32,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Compliance Corner: A Chair, a Cashier, and a Federal Lawsuit",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "author-compsych-user",
+          "count": 8,
+          "example": {
+            "from": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+            "to": "https://www.compsych.com/author/compsych-user/",
+            "href": "https://www.compsych.com/author/compsych-user/",
+            "text": "ComPsych",
+            "hidden": true
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div[normalize-space()='Author: ComPsych']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 8,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 8 pages read look alike (layout 100% the same, headings 76%) and share the address pattern /compsych-in-the-news/*; joined by: the headings agree, with some layout shared (28 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 28
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-compliance-corner",
+      "name": "BlogComplianceCornerPage",
+      "urlPatterns": [
+        "/blog/compliance-corner/*",
+        "/blog/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/12/",
+        "https://www.compsych.com/blog/compliance-corner/4/"
+      ],
+      "repeated": true,
+      "knownUrls": 2,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 8,
+          "example": {
+            "from": "https://www.compsych.com/blog/12/",
+            "to": "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+            "href": "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+            "text": "Simone Biles on a Balance Beam"
+          }
+        },
+        {
+          "template": "blog-compliance-corner-list2",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/4/",
+            "to": "https://www.compsych.com/blog/compliance-corner/2/",
+            "href": "https://www.compsych.com/blog/compliance-corner/2/",
+            "text": "Page 2"
+          }
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 2 pages read look alike (layout 66% the same, headings 50%) and share the address pattern /blog/compliance-corner/*; joined by: the headings agree, with some layout shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "industry",
+      "name": "IndustryPage",
+      "urlPatterns": [
+        "/industry/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/industry/technology/",
+        "https://www.compsych.com/industry/public-administration-and-government/",
+        "https://www.compsych.com/industry/manufacturing-mining-and-industrial/",
+        "https://www.compsych.com/industry/healthcare/"
+      ],
+      "repeated": true,
+      "knownUrls": 8,
+      "titlePattern": "{name} Industry Mental Health Support",
+      "sharedHeadings": [
+        "Everyone's journey is different. We're here to help you on yours.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 4 pages read look alike (layout 98% the same, headings 53%) and share the address pattern /industry/*; joined by: the headings agree, with some layout shared (3 comparisons); the layouts agree, with some headings shared (3 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 3
+          },
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-post",
+      "name": "BlogPostPage",
+      "urlPatterns": [
+        "/blog/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/7/",
+        "https://www.compsych.com/blog/4/",
+        "https://www.compsych.com/blog/11/",
+        "https://www.compsych.com/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/",
+        "https://www.compsych.com/blog/compliance-corner-ada-job-reassignment/",
+        "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+        "https://www.compsych.com/blog/compliance-corner-remember-the-importance-of-interactive-process/",
+        "https://www.compsych.com/blog/creating-mental-health-or-well-being-champion-program/",
+        "https://www.compsych.com/blog/circadian-health/",
+        "https://www.compsych.com/blog/four-strategies-to-beat-holiday-stress/",
+        "https://www.compsych.com/blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/",
+        "https://www.compsych.com/blog/maternity-and-parental-leave-programs-part-1/",
+        "https://www.compsych.com/blog/caregiving-cliff/",
+        "https://www.compsych.com/blog/celebrating-world-mental-health-day/",
+        "https://www.compsych.com/blog/increase-employee-engagement-with-well-being-coaching/",
+        "https://www.compsych.com/blog/health-at-work-award-winners/",
+        "https://www.compsych.com/blog/supporting-retail-workers/",
+        "https://www.compsych.com/blog/now-and-then-the-world-in-1984-vs-2024/",
+        "https://www.compsych.com/blog/empowered-leadership-coaching-experience/",
+        "https://www.compsych.com/blog/on-site-services/",
+        "https://www.compsych.com/blog/stay-active-winter/",
+        "https://www.compsych.com/blog/empowering-workplaces-through-learning/",
+        "https://www.compsych.com/blog/certified-mental-health-supporter/",
+        "https://www.compsych.com/blog/blog-interpreting-fmla-claims/",
+        "https://www.compsych.com/blog/parential-leave-programs-part-2/",
+        "https://www.compsych.com/blog/complete-behavioral-health/",
+        "https://www.compsych.com/blog/trends-bht/"
+      ],
+      "repeated": true,
+      "knownUrls": 48,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 41,
+          "example": {
+            "from": "https://www.compsych.com/blog/7/",
+            "to": "https://www.compsych.com/blog/blog-interpreting-fmla-claims/",
+            "href": "https://www.compsych.com/blog/blog-interpreting-fmla-claims/",
+            "text": ""
+          }
+        },
+        {
+          "template": "author-compsych-user",
+          "count": 10,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/",
+            "to": "https://www.compsych.com/author/compsych-user/",
+            "href": "https://www.compsych.com/author/compsych-user/",
+            "text": "ComPsych",
+            "hidden": true
+          }
+        },
+        {
+          "template": "author",
+          "count": 9,
+          "example": {
+            "from": "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+            "to": "https://www.compsych.com/author/jennifer-birdsall/",
+            "href": "https://www.compsych.com/author/jennifer-birdsall/",
+            "text": "Jennifer Birdsall",
+            "hidden": true
+          }
+        },
+        {
+          "template": "service",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/blog/caregiving-cliff/",
+            "to": "https://www.compsych.com/services/work-life-services/",
+            "href": "https://www.compsych.com/services/work-life-services/",
+            "text": "work-life services"
+          }
+        },
+        {
+          "template": "blog-compliance-corner",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/blog/7/",
+            "to": "https://www.compsych.com/blog/12/",
+            "href": "https://www.compsych.com/blog/12/",
+            "text": "Page 12"
+          }
+        },
+        {
+          "template": "certified-mental-health-supporter",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+            "to": "https://www.compsych.com/certified-mental-health-supporter-program/",
+            "href": "https://www.compsych.com/certified-mental-health-supporter-program/",
+            "text": "Certified Mental Health Supporter Program",
+            "newTab": true
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div[normalize-space()='Author: ComPsych']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 10,
+          "seenOn": "https://www.compsych.com/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Jennifer Birdsall']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 4,
+          "seenOn": "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Kenny Zuckerberg']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 2,
+          "seenOn": "https://www.compsych.com/blog/creating-mental-health-or-well-being-champion-program/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Beth Brown']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/blog/four-strategies-to-beat-holiday-stress/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Malissa Owen']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 2,
+          "seenOn": "https://www.compsych.com/blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Stephany Correa']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 2,
+          "seenOn": "https://www.compsych.com/blog/maternity-and-parental-leave-programs-part-1/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div[normalize-space()='Author: Paige McCullough']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/blog/empowered-leadership-coaching-experience/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Emily Sandalow']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/blog/empowering-workplaces-through-learning/"
+        },
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div/div/span[normalize-space()='Paige McCullough']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/blog/certified-mental-health-supporter/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 27 pages read look alike (layout 68% the same, headings 40%) and share the address pattern /blog/*; joined by: the layouts agree, with some headings shared (146 comparisons); the headings agree, with some layout shared (133 comparisons); 72 comparisons held by no rule",
+        "joinedBy": [
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 146
+          },
+          {
+            "rule": "headings-agree",
+            "pairs": 133
+          }
+        ],
+        "apart": 72
+      }
+    },
+    {
+      "id": "region",
+      "name": "RegionPage",
+      "urlPatterns": [
+        "/region/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/region/europe/",
+        "https://www.compsych.com/region/asia-pacific/",
+        "https://www.compsych.com/region/latin-america/"
+      ],
+      "repeated": true,
+      "knownUrls": 4,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Our Offerings",
+        "Employee Assistance Programs",
+        "Management Support Services",
+        "Dedicated and Specialized Solutions",
+        "Our Results",
+        "Everyone's journey is different. We're here to help you on yours.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 3 pages read look alike (layout 100% the same, headings 48%) and share the address pattern /region/*; joined by: the layouts agree, with some headings shared (2 comparisons); the headings agree, with some layout shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 2
+          },
+          {
+            "rule": "headings-agree",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-compliance-corner2",
+      "name": "BlogComplianceCorner2Page",
+      "urlPatterns": [
+        "/blog/compliance-corner/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+        "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/"
+      ],
+      "repeated": true,
+      "knownUrls": 10,
+      "titlePattern": "{name}: {name} - ComPsych",
+      "sharedHeadings": [
+        "What happened",
+        "How it resolved",
+        "Key takeaways for employers",
+        "What 1,000+ K–12 Workshops Reveal About Employee Well-Being",
+        "From Awareness to Action: Why Workplace Mental Health Needs Trained Supporters",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 2,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+            "to": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+            "href": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+            "text": ""
+          }
+        },
+        {
+          "template": "author-compsych-user",
+          "count": 2,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+            "to": "https://www.compsych.com/author/compsych-user/",
+            "href": "https://www.compsych.com/author/compsych-user/",
+            "text": "ComPsych",
+            "hidden": true
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "button",
+          "words": [],
+          "region": "main",
+          "xpath": "//div[div[normalize-space()='Author: ComPsych']]//button[normalize-space()='Copied!']",
+          "stability": "OK",
+          "pages": 2,
+          "seenOn": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 2 pages read look alike (layout 100% the same, headings 92%) and share the address pattern /blog/compliance-corner/*; joined by: the headings agree, with some layout shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "insight",
+      "name": "InsightPage",
+      "urlPatterns": [
+        "/insights/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/insights/insights-downloads-form/",
+        "https://www.compsych.com/insights/all-insights/"
+      ],
+      "repeated": true,
+      "knownUrls": 3,
+      "titlePattern": "{name} - ComPsych",
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "controls": [
+        {
+          "kind": "text field",
+          "words": [
+            "Search"
+          ],
+          "region": "main",
+          "xpath": "//input[@placeholder='Search']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/insights/all-insights/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 2 pages read look alike (layout 68% the same, headings 71%) and share the address pattern /insights/*; joined by: the headings agree, with some layout shared (1 comparison)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "accessibility",
+      "name": "AccessibilityPage",
+      "urlPatterns": [
+        "/accessibility/"
+      ],
+      "pages": [
+        "https://www.compsych.com/accessibility/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Accessibility - ComPsych",
+      "sharedHeadings": [
+        "Accessibility",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /author/kennyzuckerberg/, shares 87% of its layout and 83% of its headings)"
+      }
+    },
+    {
+      "id": "applications-are-temporarily-unavailable",
+      "name": "ApplicationsAreTemporarilyUnavailablePage",
+      "urlPatterns": [
+        "/applications-are-temporarily-unavailable/"
+      ],
+      "pages": [
+        "https://www.compsych.com/applications-are-temporarily-unavailable/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Applications are temporarily unavailable - ComPsych",
+      "sharedHeadings": [
+        "Applications are temporarily unavailable",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-breathing-video/, shares 97% of its layout and 71% of its headings)"
+      }
+    },
+    {
+      "id": "region-canada-north-america",
+      "name": "RegionCanadaNorthAmericaPage",
+      "urlPatterns": [
+        "/region/canada-north-america/"
+      ],
+      "pages": [
+        "https://www.compsych.com/region/canada-north-america/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "EAP Program Provider in Canada",
+      "sharedHeadings": [
+        "Support when your people need it most, across Canada and around the world",
+        "An experienced partner with an extensive global footprint",
+        "Why employers choose ComPsych for mental health and well-being",
+        "Personalized mental health and well-being journeys",
+        "Expert-Led Organizational Support to Empower a Culture of Well-Being",
+        "Mental Health Trends in Canada",
+        "Canada: top presenting issues",
+        "FAQs",
+        "Let's build support for your workforce, across Canada and beyond",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "certified-mental-health-supporter",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/region/canada-north-america/",
+            "to": "https://www.compsych.com/certified-mental-health-supporter-program/",
+            "href": "https://www.compsych.com/certified-mental-health-supporter-program/",
+            "text": "Explore the CMHSP"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "expander",
+          "words": [
+            "Care that fits"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Care that fits']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Communications that connect"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Communications that connect']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Support for leaders"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Support for leaders']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Organizational resilience"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Organizational resilience']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Counselling"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Counselling']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Health and well-being coaching"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Health and well-being coaching']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Work-life services"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Work-life services']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What mental health trends are affecting Canadian employees?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What mental health trends are affecting')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What should Canadian employers look for in an EAP provider?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'What should Canadian employers look for')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "How can managers support employee mental health?"
+          ],
+          "region": "main",
+          "xpath": "//summary[starts-with(normalize-space(),'How can managers support employee mental')]",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/region/canada-north-america/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /author/kennyzuckerberg/, shares 58% of its layout and 36% of its headings)"
+      }
+    },
+    {
+      "id": "guided-imagery-video",
+      "name": "GuidedImageryVideoPage",
+      "urlPatterns": [
+        "/guided-imagery-video/"
+      ],
+      "pages": [
+        "https://www.compsych.com/guided-imagery-video/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Guided Imagery Video - ComPsych",
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /mindfulness-practice-video/, shares 98% of its layout and 100% of its headings)"
+      }
+    },
+    {
+      "id": "author",
+      "name": "AuthorPage",
+      "urlPatterns": [
+        "/author/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/author/kennyzuckerberg/",
+        "https://www.compsych.com/author/jennifer-birdsall/",
+        "https://www.compsych.com/author/stephanycorrea/",
+        "https://www.compsych.com/author/beth-brown/"
+      ],
+      "repeated": true,
+      "knownUrls": 7,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 4 pages read look alike (layout 100% the same, headings 100%) and share the address pattern /author/*; joined by: the headings agree, with some layout shared (6 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "blog-compliance-corner-list2",
+      "name": "BlogComplianceCornerList2Page",
+      "urlPatterns": [
+        "/blog/compliance-corner/2/"
+      ],
+      "pages": [
+        "https://www.compsych.com/blog/compliance-corner/2/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Compliance Corner - ComPsych",
+      "sharedHeadings": [
+        "Compliance Corner: EEOC Mental Health Leave Case and the ADA",
+        "Compliance Corner: The Last-Minute FMLA Request",
+        "Absence Trends for 2026: What Employers Need to Know",
+        "Compliance Corner: Can You Cap Intermittent Leave?",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "blog-compliance-corner",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/blog/compliance-corner/2/",
+            "to": "https://www.compsych.com/blog/compliance-corner/4/",
+            "href": "https://www.compsych.com/blog/compliance-corner/4/",
+            "text": "Page 4"
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /blog/compliance-corner/4/, shares 98% of its layout and 45% of its headings)"
+      }
+    },
+    {
+      "id": "newsroom-all-news",
+      "name": "NewsroomAllNewsPage",
+      "urlPatterns": [
+        "/newsroom/all-news/"
+      ],
+      "pages": [
+        "https://www.compsych.com/newsroom/all-news/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "All News - ComPsych",
+      "sharedHeadings": [
+        "All News",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /accessibility/, shares 96% of its layout and 71% of its headings)"
+      }
+    },
+    {
+      "id": "progressive-muscle-relaxation-video",
+      "name": "ProgressiveMuscleRelaxationVideoPage",
+      "urlPatterns": [
+        "/progressive-muscle-relaxation-video/"
+      ],
+      "pages": [
+        "https://www.compsych.com/progressive-muscle-relaxation-video/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Progressive Muscle Relaxation Video - ComPsych",
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-imagery-video/, shares 82% of its layout and 100% of its headings)"
+      }
+    },
+    {
+      "id": "author-compsych-user",
+      "name": "AuthorCompsychUserPage",
+      "urlPatterns": [
+        "/author/compsych-user/"
+      ],
+      "pages": [
+        "https://www.compsych.com/author/compsych-user/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "ComPsych, Author at ComPsych",
+      "sharedHeadings": [],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /author/kennyzuckerberg/, shares 65% of its layout)"
+      }
+    },
+    {
+      "id": "guided-breathing-video",
+      "name": "GuidedBreathingVideoPage",
+      "urlPatterns": [
+        "/guided-breathing-video/"
+      ],
+      "pages": [
+        "https://www.compsych.com/guided-breathing-video/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Guided Breathing Video - ComPsych",
+      "sharedHeadings": [
+        "Guided Breathing Video",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /gratitude-practice-video/, shares 100% of its layout and 100% of its headings)"
+      }
+    },
+    {
+      "id": "mindfulness-practice-video",
+      "name": "MindfulnessPracticeVideoPage",
+      "urlPatterns": [
+        "/mindfulness-practice-video/"
+      ],
+      "pages": [
+        "https://www.compsych.com/mindfulness-practice-video/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Mindfulness Practice Video - ComPsych",
+      "sharedHeadings": [
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-imagery-video/, shares 98% of its layout and 100% of its headings)"
+      }
+    },
+    {
+      "id": "compsych-in-the-news-list",
+      "name": "CompsychInTheNewsListPage",
+      "urlPatterns": [
+        "/compsych-in-the-news/"
+      ],
+      "pages": [
+        "https://www.compsych.com/compsych-in-the-news/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "ComPsych in the News - ComPsych",
+      "sharedHeadings": [
+        "A voice that matters",
+        "ComPsych in the News",
+        "As String of Outages Drive Employee Anxiety, Employers Can Step In",
+        "AI is making a mess of how humans interact at work",
+        "The Staggering Rise of Mental Health Leave",
+        "Employers see 507% ROI from behavioral healthcare, new study shows",
+        "Get in touch",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "controls": [
+        {
+          "kind": "text field",
+          "words": [
+            "First",
+            "First Name(Required)",
+            "First name*"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Last",
+            "Last name*",
+            "input_8.6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "email field",
+          "words": [
+            "Email(Required)",
+            "Email*",
+            "input_2"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_2']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Media Outlet(Required)",
+            "Media outlet*",
+            "input_5"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_5']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "text area",
+          "words": [
+            "Query(Required)",
+            "Let us know what's on your mind. Have a question for us?...",
+            "input_3"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//textarea[@id='input_4_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Deadline (if applicable)",
+            "input_6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Deadline (if applicable): Choose date on calendar"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='datepicker_toggle_input_4_6']",
+          "stability": "Strong",
+          "covered": true,
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Submit"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='gform_submit_button_4']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/compsych-in-the-news/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /newsroom/, shares 72% of its layout and 53% of its headings)"
+      }
+    },
+    {
+      "id": "certified-mental-health-supporter",
+      "name": "CertifiedMentalHealthSupporterPage",
+      "urlPatterns": [
+        "/certified-mental-health-supporter-program/"
+      ],
+      "pages": [
+        "https://www.compsych.com/certified-mental-health-supporter-program/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "- ComPsych",
+      "sharedHeadings": [
+        "Awareness is the first step.Certification is the next one.",
+        "Most people overestimate how ready they are to help.",
+        "Certified supporters learn to:",
+        "Hear what the CMHSP is all about.",
+        "Measurable outcomes, across industries.",
+        "Certification is just the beginning.",
+        "Part of your EAP, not a standalone certification.",
+        "Pick the package that fits your organization.",
+        "Questions?",
+        "Turn awareness into action. Build a stronger workplace.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "controls": [
+        {
+          "kind": "expander",
+          "words": [
+            "Who is the CMHSP for?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Who is the CMHSP for?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/certified-mental-health-supporter-program/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What’s the time commitment?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='What’s the time commitment?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/certified-mental-health-supporter-program/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "How do participants get certified?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='How do participants get certified?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/certified-mental-health-supporter-program/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "What happens after certification?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='What happens after certification?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/certified-mental-health-supporter-program/"
+        },
+        {
+          "kind": "expander",
+          "words": [
+            "Is the CMHSP a standalone certification?"
+          ],
+          "region": "main",
+          "xpath": "//summary[normalize-space()='Is the CMHSP a standalone certification?']",
+          "stability": "OK",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/certified-mental-health-supporter-program/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /applications-are-temporarily-unavailable/, shares 60% of its layout and 31% of its headings)"
+      }
+    },
+    {
+      "id": "all-press-releases",
+      "name": "AllPressReleasesPage",
+      "urlPatterns": [
+        "/all-press-releases/"
+      ],
+      "pages": [
+        "https://www.compsych.com/all-press-releases/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "All Press Releases - ComPsych",
+      "sharedHeadings": [
+        "All press releases",
+        "ComPsych Recognized by Gallagher as a U.S. Best-in-Class Employer",
+        "ComPsych Launches 22nd Annual Health at Work Awards",
+        "ComPsych Introduces AI-Powered Well-Being Navigator",
+        "ComPsych Unveils “Well-being in the Age of AI: Four Paths to Healthy Use”",
+        "ComPsych Launches 21st Annual Health at Work Awards",
+        "ComPsych Relocates Global Headquarters to Prudential Plaza in Chicago",
+        "Get in touch",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "press-release",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/all-press-releases/",
+            "to": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "href": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+            "text": "ComPsych Launches 22nd Annual Health at Work Awards"
+          }
+        },
+        {
+          "template": "all-press-release",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/all-press-releases/",
+            "to": "https://www.compsych.com/all-press-releases/2/",
+            "href": "https://www.compsych.com/all-press-releases/2/",
+            "text": "Page 2"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "text field",
+          "words": [
+            "First",
+            "First Name(Required)",
+            "First name*"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Last",
+            "Last name*",
+            "input_8.6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "email field",
+          "words": [
+            "Email(Required)",
+            "Email*",
+            "input_2"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_2']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Media Outlet(Required)",
+            "Media outlet*",
+            "input_5"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_5']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "text area",
+          "words": [
+            "Query(Required)",
+            "Let us know what's on your mind. Have a question for us?...",
+            "input_3"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//textarea[@id='input_4_3']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Deadline (if applicable)",
+            "input_6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_6']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Deadline (if applicable): Choose date on calendar"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='datepicker_toggle_input_4_6']",
+          "stability": "Strong",
+          "covered": true,
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Submit"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='gform_submit_button_4']",
+          "stability": "Strong",
+          "pages": 1,
+          "seenOn": "https://www.compsych.com/all-press-releases/"
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /all-press-releases/5/, shares 97% of its layout and 35% of its headings)"
+      }
+    },
+    {
+      "id": "all-press-release",
+      "name": "AllPressReleasePage",
+      "urlPatterns": [
+        "/all-press-releases/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/all-press-releases/5/",
+        "https://www.compsych.com/all-press-releases/3/",
+        "https://www.compsych.com/all-press-releases/2/"
+      ],
+      "repeated": true,
+      "knownUrls": 4,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "All press releases",
+        "Get in touch",
+        "Services",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "press-release",
+          "count": 9,
+          "example": {
+            "from": "https://www.compsych.com/all-press-releases/5/",
+            "to": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+            "href": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+            "text": "Crisis Counseling Related to Shootings Increased 300 Percent from 2015 to 2017,…"
+          }
+        },
+        {
+          "template": "all-press-release",
+          "count": 6,
+          "example": {
+            "from": "https://www.compsych.com/all-press-releases/5/",
+            "to": "https://www.compsych.com/all-press-releases/2/",
+            "href": "https://www.compsych.com/all-press-releases/2/",
+            "text": "Page 2"
+          }
+        },
+        {
+          "template": "all-press-releases",
+          "count": 3,
+          "example": {
+            "from": "https://www.compsych.com/all-press-releases/5/",
+            "to": "https://www.compsych.com/all-press-releases/",
+            "href": "https://www.compsych.com/all-press-releases/",
+            "text": "Page 1"
+          }
+        }
+      ],
+      "controls": [
+        {
+          "kind": "text field",
+          "words": [
+            "First",
+            "First Name(Required)",
+            "First name*"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_3']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Last",
+            "Last name*",
+            "input_8.6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_8_6']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "email field",
+          "words": [
+            "Email(Required)",
+            "Email*",
+            "input_2"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_2']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Media Outlet(Required)",
+            "Media outlet*",
+            "input_5"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_5']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "text area",
+          "words": [
+            "Query(Required)",
+            "Let us know what's on your mind. Have a question for us?...",
+            "input_3"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "required": true,
+          "noValidate": true,
+          "xpath": "//textarea[@id='input_4_3']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "text field",
+          "words": [
+            "Deadline (if applicable)",
+            "input_6"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//input[@id='input_4_6']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Deadline (if applicable): Choose date on calendar"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='datepicker_toggle_input_4_6']",
+          "stability": "Strong",
+          "covered": true,
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        },
+        {
+          "kind": "button",
+          "words": [
+            "Submit"
+          ],
+          "region": "main",
+          "form": "Name(Required)",
+          "noValidate": true,
+          "xpath": "//button[@id='gform_submit_button_4']",
+          "stability": "Strong",
+          "pages": 3,
+          "seenOn": "https://www.compsych.com/all-press-releases/5/"
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "layout-and-some-headings",
+            "pairs": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "gratitude-practice-video",
+      "name": "GratitudePracticeVideoPage",
+      "urlPatterns": [
+        "/gratitude-practice-video/"
+      ],
+      "pages": [
+        "https://www.compsych.com/gratitude-practice-video/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Gratitude Practice Video - ComPsych",
+      "sharedHeadings": [
+        "Gratitude Practice Video",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-breathing-video/, shares 100% of its layout and 100% of its headings)"
+      }
+    },
+    {
+      "id": "informedconsent",
+      "name": "InformedconsentPage",
+      "urlPatterns": [
+        "/informedconsent/"
+      ],
+      "pages": [
+        "https://www.compsych.com/informedconsent/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Informed Consent - ComPsych",
+      "sharedHeadings": [
+        "Informed Consent for Employee Assistance Program Services",
+        "In-person and Telehealth",
+        "Employee Assistance Program Services",
+        "Confidentiality",
+        "Mandatory Referrals/Management Referral",
+        "Cost",
+        "Telehealth Services",
+        "Client Satisfaction",
+        "ComPsych Corporation Notice of Privacy Practices (Effective August 1, 2022)",
+        "Uses and Disclosure of PHI without your authorization",
+        "Uses and Disclosure of PHI that require your authorization",
+        "Your Patient Rights",
+        "Contact",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /progressive-muscle-relaxation-video/, shares 83% of its layout and 28% of its headings)"
+      }
+    },
+    {
+      "id": "webinar",
+      "name": "WebinarPage",
+      "urlPatterns": [
+        "/webinars/*"
+      ],
+      "pages": [
+        "https://www.compsych.com/webinars/supporting-employee-well-being-what-can-you-do-as-a-manager/",
+        "https://www.compsych.com/webinars/ask-the-experts-absence-management-trends-best-practices-and-building-a-resilient-workforce/",
+        "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/"
+      ],
+      "repeated": true,
+      "knownUrls": 12,
+      "titlePattern": null,
+      "sharedHeadings": [
+        "Related Posts",
+        "Final Answer: Your 2027 Playbook for Leave, Compliance & Mental Health",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "webinar",
+          "count": 2,
+          "example": {
+            "from": "https://www.compsych.com/webinars/supporting-employee-well-being-what-can-you-do-as-a-manager/",
+            "to": "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/",
+            "href": "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/",
+            "text": ""
+          }
+        }
+      ],
+      "why": {
+        "rule": "family-by-address",
+        "says": "its 3 pages read look alike (layout 100% the same, headings 65%) and share the address pattern /webinars/*; joined by: the headings agree, with some layout shared (3 comparisons)",
+        "joinedBy": [
+          {
+            "rule": "headings-agree",
+            "pairs": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "consumer-guide-to-ai",
+      "name": "ConsumerGuideToAiPage",
+      "urlPatterns": [
+        "/consumer-guide-to-ai-2/"
+      ],
+      "pages": [
+        "https://www.compsych.com/consumer-guide-to-ai-2/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Consumer Guide to AI - ComPsych",
+      "sharedHeadings": [
+        "Well-Being in the Age of AI Four Ways to Thrive",
+        "What's your relationshipwith AI?",
+        "Four pillars.One complete guide.",
+        "A practicalroadmap.",
+        "The story behindthe guide.",
+        "A guide to the guide.",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /guided-imagery-video/, shares 37% of its layout and 45% of its headings)"
+      }
+    },
+    {
+      "id": "power-of-integration-outcomes",
+      "name": "PowerOfIntegrationOutcomesPage",
+      "urlPatterns": [
+        "/power-of-integration-outcomes/"
+      ],
+      "pages": [
+        "https://www.compsych.com/power-of-integration-outcomes/"
+      ],
+      "repeated": false,
+      "knownUrls": 1,
+      "titlePattern": "Integrating Behavioral Health and Absence Management to Drive Improved Outcomes - ComPsych",
+      "sharedHeadings": [
+        "Integrating Behavioral Health and Absence Management to Drive Improved Outcomes",
+        "About ComPsych",
+        "Services",
+        "Company",
+        "Other",
+        "(800) 851-1714",
+        "info1@compsych.com"
+      ],
+      "inMenu": false,
+      "linksTo": [
+        {
+          "template": "blog-post",
+          "count": 1,
+          "example": {
+            "from": "https://www.compsych.com/power-of-integration-outcomes/",
+            "to": "https://www.compsych.com/parential-leave-programs-part-2/",
+            "href": "https://www.compsych.com/parential-leave-programs-part-2/",
+            "text": "stress and strain",
+            "newTab": true
+          }
+        }
+      ],
+      "why": {
+        "rule": "unlike-others",
+        "says": "no other page read is enough like it (the closest, /applications-are-temporarily-unavailable/, shares 95% of its layout and 63% of its headings)"
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "url": "https://www.compsych.com/contact-form-progressive-muscle-relaxation/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/compliance-corner-employee-pay-job-reassignment/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-gratitude/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/resources/",
+      "reason": "duplicate of https://www.compsych.com/insights/"
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-guided-breathing-exercise/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/insights/all-blog-posts/",
+      "reason": "duplicate of https://www.compsych.com/blog/"
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-mindfulness-practice/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/mindfulness-activities/",
+      "reason": "answered 404 (a broken link)"
+    },
+    {
+      "url": "https://www.compsych.com/newsroom/all-press-releases/",
+      "reason": "duplicate of https://www.compsych.com/all-press-releases/"
+    },
+    {
+      "url": "https://www.compsych.com/insights-downloads-form?cp_download=2026-Global-Trends-Whitepaper.pdf",
+      "reason": "duplicate of https://www.compsych.com/insights/insights-downloads-form/"
+    },
+    {
+      "url": "https://www.compsych.com/privacy/switzerland-data-protection-notice/info@movis.ch",
+      "reason": "answered 404 (a broken link)"
+    }
+  ],
+  "consent": "#cn-accept-cookie",
+  "userAgent": "Mozilla/5.0 (compatible; SuiteBuilder/1.0; +https://github.com/Ghost-in-the-Kernel-Labs/Ghost-in-the-Kernel-Labs-suite-builder-docs)",
+  "brokenLinks": [
+    {
+      "url": "https://www.compsych.com/contact-form-progressive-muscle-relaxation/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/compliance-corner-employee-pay-job-reassignment/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-gratitude/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-guided-breathing-exercise/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/contact-form-mindfulness-practice/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/mindfulness-activities/",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.compsych.com/privacy/switzerland-data-protection-notice/info@movis.ch",
+      "status": 404,
+      "linkedFrom": [
+        "https://www.compsych.com/privacy/switzerland-data-protection-notice/"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "code": "SITE-02",
+      "severity": "major",
+      "listed": [
+        "link",
+        "links"
+      ],
+      "title": "7 broken links: the site links to addresses that answer an error",
+      "where": [
+        {
+          "url": "https://www.compsych.com/contact-form-progressive-muscle-relaxation/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/contact-form-progressive-muscle-relaxation/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/compliance-corner-employee-pay-job-reassignment/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/compliance-corner-employee-pay-job-reassignment/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/contact-form-gratitude/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/contact-form-gratitude/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/contact-form-guided-breathing-exercise/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/contact-form-guided-breathing-exercise/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/contact-form-mindfulness-practice/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/contact-form-mindfulness-practice/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/mindfulness-activities/",
+          "says": "answered 404; linked from /sitemap/",
+          "link": {
+            "paths": [
+              "/mindfulness-activities/"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/sitemap/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        },
+        {
+          "url": "https://www.compsych.com/privacy/switzerland-data-protection-notice/info@movis.ch",
+          "says": "answered 404; linked from /privacy/switzerland-data-protection-notice/",
+          "link": {
+            "paths": [
+              "/privacy/switzerland-data-protection-notice/info@movis.ch"
+            ],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/privacy/switzerland-data-protection-notice/"
+            ],
+            "more": 0,
+            "why": "broken"
+          }
+        }
+      ],
+      "why": "A visitor who follows one of these links reaches an error instead of the page promised.",
+      "fix": "Point each link at a page that exists, or bring the page back (or redirect its old address to where it went)."
+    },
+    {
+      "code": "SITE-07",
+      "severity": "major",
+      "title": "At least 64 links and buttons on 122 pages have nothing for a screen reader to say",
+      "where": [
+        {
+          "url": "https://www.compsych.com/",
+          "says": "`<a href=\"https://www.compsych.com\">`, on every page but /author/compsych-user/"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+          "says": "`<a href=\"https://www.linkedin.com/shareArticle?mini=true&ur…`, on 49 pages: /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/, /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /press-release/compsych-corp-announces-2022-health-at-work-award-winners/ and 46 more"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+          "says": "`<a href=\"https://www.compsych.com/blog/k-12-employee-well-b…`, on 34 pages: /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/, /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/ and 31 more"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+          "says": "`<a href=\"https://www.compsych.com/blog/compliance-corner-a-…`, on 26 pages: /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/, /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/, /blog/compliance-corner-ada-job-reassignment/ and 23 more"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "`<a href=\"https://www.shrm.org/topics-tools/news/benefits-co…`, on 9 pages: /newsroom/, /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/ and 6 more"
+        },
+        {
+          "url": "https://www.compsych.com/insights/",
+          "says": "`<a href=\"/insights-downloads-form?cp_download=2026-Global-T…`, on 2 pages: /insights/, /insights/all-insights/"
+        },
+        {
+          "url": "https://www.compsych.com/insights/",
+          "says": "`<a href=\"/insights-downloads-form?cp_download=Absence-Buyer…`, on 2 pages: /insights/, /insights/all-insights/"
+        },
+        {
+          "url": "https://www.compsych.com/insights/",
+          "says": "`<a href=\"/insights-downloads-form?cp_download=Well-Being-in…`, on 2 pages: /insights/, /insights/all-insights/"
+        },
+        {
+          "url": "https://www.compsych.com/insights/",
+          "says": "`<a href=\"/insights-downloads-form?cp_download=LOE-Industry-…`, on 2 pages: /insights/, /insights/all-insights/"
+        },
+        {
+          "url": "https://www.compsych.com/contact-us/",
+          "says": "`<a href=\"mailto:hmoyer@compsych.com\">`"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "`<a href=\"https://www.cnbc.com/2026/08/20/gatekeeping-bots-p…`"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "`<a href=\"https://www.realsimple.com/after-dinner-habits-tha…`"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "`<a href=\"https://www.psychologytoday.com/us/blog/preparing-…`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych® Corp. Announces 2016 Health a…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Why Are Workers So Sad? These Researche…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Corp. Announces 2022 Health at…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-unveils-refreshed-brand-dedicated-to-igniting-human-potential-in-workplaces-worldwide/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Unveils Refreshed Brand Dedica…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Workers Taking Mental Health Leaves Hav…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Iran Conflict Highlights Need for Emplo…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: When a Customer Make…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: ADA and Direct Threa…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner-ada-job-reassignment/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: Job Reassignment as …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: Pregnancy Accommodat…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Simone Biles Has Destigmatized Mental H…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner-remember-the-importance-of-interactive-process/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: Remember the Importa…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/creating-mental-health-or-well-being-champion-program/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Creating A Mental Health or Well-Being …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/circadian-health/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"What is Circadian Health and Why Does I…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/four-strategies-to-beat-holiday-stress/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Four Strategies to Make the Holidays th…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Empowering Your Journey: Well-Being Tip…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/maternity-and-parental-leave-programs-part-1/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Maternity and Parental Leave Programs: …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/caregiving-cliff/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"The ‘Caregiving Cliff’ is Coming for th…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/celebrating-world-mental-health-day/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Celebrating World Mental Health Day\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/increase-employee-engagement-with-well-being-coaching/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Increase Employee Engagement with Well-…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/health-at-work-award-winners/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Congratulating This Year’s Health at Wo…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/supporting-retail-workers/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Supporting Retail Workers During the Ho…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/now-and-then-the-world-in-1984-vs-2024/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Now and Then: The World in 1984 vs. 2024\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/empowered-leadership-coaching-experience/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Launching with Impact: A Leadership Coa…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/on-site-services/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Increase Employee Awareness and Engagem…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/stay-active-winter/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Strategies to Maintain Your Motivation …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/webinar-status/past/",
+          "says": "`<a href=\"https://www.compsych.com/webinars/from-the-field-t…`"
+        },
+        {
+          "url": "https://www.compsych.com/webinar-status/past/",
+          "says": "`<a href=\"https://www.compsych.com/webinars/beyond-productiv…`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"U.S. Employees’ Biggest COVID-19 Fear I…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Unveils “Well-being in the Age…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/more-employers-contemplate-mandating-vaccinations-and-masks-as-delta-variant-cases-and-fears-increase/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"More Employers Contemplate Mandating Va…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/9-gratitude-exercises-to-help-you-reflect-on-this-year-start-the-next/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"9 Gratitude Exercises to Help You Refle…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Mental Health Leaves of Absence Continu…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/empowering-workplaces-through-learning/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Empowering Workplaces Through Learning\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Crisis Counseling Related to Shootings …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"The Staggering Rise of Mental Health Le…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Launches 22nd Annual Health at…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"From Awareness to Action: Why Workplace…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/employee-mental-health-issues-intensify/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Employee Mental Health Issues Intensify\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Taking a mental health leave from work …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-named-inc-2024-best-in-business-mental-health-honoree/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Named to Inc.’s 2024 Best in B…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/blog-interpreting-fmla-claims/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Compliance Corner: Interpreting and Res…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych® Corp. Announces 2019 Health a…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-you-feel-so-compelled-to-make-resolutions-every-single-year-even-if-you-fail/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Why You Feel So Compelled To Make Resol…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"ComPsych Data Uncovers a “New Normal” i…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/parential-leave-programs-part-2/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"How to Create a Supportive Program for …\"`"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/navigating-intermittent-leaves-4-key-strategies-to-stay-compliant/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Navigating Intermittent Leaves: 4 Key S…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/new-compsych-report-available-the-pandemics-effect-on-fmla-ada-a-perfect-storm-of-changing-rules/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"New ComPsych® Report Available: The Pan…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/complete-behavioral-health/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Complete Behavioral Health: Closing the…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/trends-bht/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Inside BHT2025: Top Trends and Takeaway…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/depression-cases-explode-among-young-people-and-women-according-to-new-compsych-data/",
+          "says": "`<button class=\"cursor-pointer\"> beside \"Depression Cases Explode Among Young Pe…\"`"
+        }
+      ],
+      "listed": [
+        "link or button",
+        "links and buttons"
+      ],
+      "unlisted": "Up to 51 more may not be listed: the crawl notes the first 5 different ones on each page (/newsroom/ showed 15, 5 listed; /insights/all-insights/ showed 10, 5 listed; /insights/ showed 7, 5 listed; and 34 more pages).",
+      "why": "A blind visitor hears only \"link\" or \"button\", with no idea where it goes or what it does. Accessibility audits flag it under WCAG 4.1.2 (Name, Role, Value), the standard that laws such as the ADA and the European Accessibility Act are commonly measured by; an automated read shows a likely barrier, not a legal finding, so a person confirms each one.",
+      "fix": "Give each one words: visible text, an aria-label, or an alt on the image inside it (an icon link to a cart: aria-label=\"Cart\")."
+    },
+    {
+      "code": "SITE-33",
+      "severity": "major",
+      "listed": [
+        "link",
+        "links"
+      ],
+      "title": "1 link to another site leads nowhere: the page is gone",
+      "where": [
+        {
+          "url": "https://www.aetnainternational.com/en/about-us/explore/future-health/employee-perceptions-mental-health-physical-health-workplace.html",
+          "says": "answered 404; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "link": {
+            "paths": [],
+            "status": 404,
+            "answer": "answered 404",
+            "from": [
+              "/blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/"
+            ],
+            "more": 0,
+            "why": "broken"
+          },
+          "offSite": true
+        }
+      ],
+      "why": "Sites move and close: a visitor who follows one of these links meets an error page, or nothing at all, on someone else's site, reached from this one.",
+      "fix": "Point each link at where the page lives now, or take it out. The suite's link report asks every one again on each run, and fails when one that answered stops."
+    },
+    {
+      "code": "SITE-21",
+      "severity": "major",
+      "title": "The site's own scripts throw 1 error on 6 pages",
+      "where": [
+        {
+          "url": "https://www.compsych.com/",
+          "says": "Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'., on 6 pages: /, /careers/, /services/organizational-resiliency/ and 3 more"
+        }
+      ],
+      "listed": [
+        "error",
+        "errors"
+      ],
+      "why": "An error nothing catches stops the script that threw it: whatever it was doing (a form's checks, a cart, tracking) is left undone. Visitors never report it; it is seen only in the browser's console.",
+      "fix": "Open the page with the browser's developer tools, read the console, and fix each error where its stack points."
+    },
+    {
+      "code": "SITE-17",
+      "severity": "minor",
+      "title": "71 pages have no description for search results",
+      "where": [
+        {
+          "url": "https://www.compsych.com/absence-resources/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/events/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/sitemap/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/services/health-navigation-and-advocacy/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/webinar-status/upcoming/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/switzerland-data-protection-notice/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-unveils-refreshed-brand-dedicated-to-igniting-human-potential-in-workplaces-worldwide/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/participant-rights/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/mexico-data-privacy-notice/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/12/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/4/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/7/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/4/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/insights/insights-downloads-form/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/accessibility/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-pregnancy-accommodations-and-the-cost-of-skipping-the-interactive-process/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/huddlestermsofuse/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/applications-are-temporarily-unavailable/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/guided-imagery-video/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/author/kennyzuckerberg/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/2/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/all-news/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/progressive-muscle-relaxation-video/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/author/jennifer-birdsall/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/author/compsych-user/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/guided-breathing-video/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/author/stephanycorrea/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/mindfulness-practice-video/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/author/beth-brown/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/certified-mental-health-supporter-program/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/5/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/3/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/2/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/gratitude-practice-video/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/informedconsent/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/insights/all-insights/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/webinar-status/past/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/webinars/supporting-employee-well-being-what-can-you-do-as-a-manager/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/webinars/ask-the-experts-absence-management-trends-best-practices-and-building-a-resilient-workforce/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/webinars/beyond-productivity-the-impact-of-ai-on-human-well-being/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/consumer-guide-to-ai-2/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/privacy-usa/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/9-gratitude-exercises-to-help-you-reflect-on-this-year-start-the-next/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/japan-privacy-policy/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/south-korea-privacy-policy/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/privacy-notice-canada/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-you-feel-so-compelled-to-make-resolutions-every-single-year-even-if-you-fail/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/washington-consumer-health-data-privacy-policy/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/blog/11/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/power-of-integration-outcomes/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/annex-to-eea-and-uk-data-protection-notice/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/navigating-intermittent-leaves-4-key-strategies-to-stay-compliant/",
+          "says": "no meta description"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/singapore-privacy-policy/",
+          "says": "no meta description"
+        }
+      ],
+      "why": "Search results show the description under the title; without one, the search engine picks a line of the page, often the menu or a cookie notice.",
+      "fix": "Give each page a <meta name=\"description\"> of a sentence or two saying what it offers."
+    },
+    {
+      "code": "SITE-03",
+      "severity": "minor",
+      "listed": [
+        "link",
+        "links"
+      ],
+      "title": "31 of the site's own links redirect before they arrive",
+      "where": [
+        {
+          "url": "https://www.compsych.com/services/mental-health-and-well-being-programs",
+          "says": "301 to /services/mental-health-and-well-being-programs/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/services/organizational-resiliency",
+          "says": "301 to /services/organizational-resiliency/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/services/health-navigation-and-advocacy",
+          "says": "301 to /services/health-navigation-and-advocacy/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/services/work-life-services",
+          "says": "301 to /services/work-life-services/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/",
+          "says": "301 to /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/; linked from /sitemap/, /blog/compliance-corner/4/"
+        },
+        {
+          "url": "https://www.compsych.com/compliance-corner-ada-job-reassignment/",
+          "says": "301 to /blog/compliance-corner-ada-job-reassignment/; linked from /sitemap/, /blog/compliance-corner/4/"
+        },
+        {
+          "url": "https://www.compsych.com/huddlestermsofuse/",
+          "says": "301 to /privacy/huddlestermsofuse/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "says": "301 to /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/; linked from /sitemap/, /blog/12/"
+        },
+        {
+          "url": "https://www.compsych.com/compliance-corner-remember-the-importance-of-interactive-process/",
+          "says": "301 to /blog/compliance-corner-remember-the-importance-of-interactive-process/; linked from /sitemap/, /blog/compliance-corner/4/"
+        },
+        {
+          "url": "https://www.compsych.com/creating-mental-health-or-well-being-champion-program/",
+          "says": "301 to /blog/creating-mental-health-or-well-being-champion-program/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/circadian-health/",
+          "says": "301 to /blog/circadian-health/; linked from /sitemap/, /blog/11/"
+        },
+        {
+          "url": "https://www.compsych.com/resources/",
+          "says": "301 to /insights/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/four-strategies-to-beat-holiday-stress/",
+          "says": "301 to /blog/four-strategies-to-beat-holiday-stress/; linked from /sitemap/, /blog/11/"
+        },
+        {
+          "url": "https://www.compsych.com/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/",
+          "says": "301 to /blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/maternity-and-parental-leave-programs-part-1/",
+          "says": "301 to /blog/maternity-and-parental-leave-programs-part-1/; linked from /sitemap/, /blog/parential-leave-programs-part-2/"
+        },
+        {
+          "url": "https://www.compsych.com/caregiving-cliff/",
+          "says": "301 to /blog/caregiving-cliff/; linked from /sitemap/, /blog/11/, /blog/trends-bht/"
+        },
+        {
+          "url": "https://www.compsych.com/insights/all-blog-posts/",
+          "says": "301, 301 to /blog/; linked from /, /cookie-policy/, /about-us/ and 126 more"
+        },
+        {
+          "url": "https://www.compsych.com/celebrating-world-mental-health-day/",
+          "says": "301 to /blog/celebrating-world-mental-health-day/; linked from /sitemap/, /blog/12/"
+        },
+        {
+          "url": "https://www.compsych.com/increase-employee-engagement-with-well-being-coaching/",
+          "says": "301 to /blog/increase-employee-engagement-with-well-being-coaching/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/healthcare/",
+          "says": "301 to /industry/healthcare/; linked from /sitemap/, /services/mental-health-and-well-being-programs/, /services/organizational-resiliency/ and 2 more"
+        },
+        {
+          "url": "https://www.compsych.com/health-at-work-award-winners/",
+          "says": "301 to /blog/health-at-work-award-winners/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/supporting-retail-workers/",
+          "says": "301 to /blog/supporting-retail-workers/; linked from /sitemap/, /blog/11/"
+        },
+        {
+          "url": "https://www.compsych.com/now-and-then-the-world-in-1984-vs-2024/",
+          "says": "301 to /blog/now-and-then-the-world-in-1984-vs-2024/; linked from /sitemap/, /blog/11/"
+        },
+        {
+          "url": "https://www.compsych.com/empowered-leadership-coaching-experience/",
+          "says": "301 to /blog/empowered-leadership-coaching-experience/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/on-site-services/",
+          "says": "301 to /blog/on-site-services/; linked from /sitemap/"
+        },
+        {
+          "url": "https://www.compsych.com/stay-active-winter/",
+          "says": "301 to /blog/stay-active-winter/; linked from /sitemap/, /blog/11/"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/all-press-releases/",
+          "says": "301 to /all-press-releases/; linked from /contact-us/, /newsroom/, /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/ and 17 more"
+        },
+        {
+          "url": "https://www.compsych.com/insights-downloads-form?cp_download=2026-Global-Trends-Whitepaper.pdf",
+          "says": "301 to /insights/insights-downloads-form/?cp_download=2026-Global-Trends-Whitepaper.pdf; linked from /insights/, /insights/all-insights/"
+        },
+        {
+          "url": "https://www.compsych.com/consumer-guide-to-ai/",
+          "says": "301 to /consumer-guide-to-ai-2/; linked from /press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/"
+        },
+        {
+          "url": "https://www.compsych.com/parential-leave-programs-part-2/",
+          "says": "301 to /blog/parential-leave-programs-part-2/; linked from /power-of-integration-outcomes/"
+        },
+        {
+          "url": "https://www.compsych.com/trends-bht/",
+          "says": "301 to /blog/trends-bht/; linked from /blog/complete-behavioral-health/"
+        }
+      ],
+      "why": "Every click on one of these links costs an extra round trip before the page starts loading, and search engines see one page at two addresses.",
+      "fix": "Link to each page's final address (with or without its trailing slash, as the server serves it)."
+    },
+    {
+      "code": "SITE-15",
+      "severity": "minor",
+      "title": "22 pages have no main heading; 4 pages have several main headings (h1)",
+      "where": [
+        {
+          "url": "https://www.compsych.com/",
+          "says": "3 h1: `Igniting`, `Human`, `Potential`"
+        },
+        {
+          "url": "https://www.compsych.com/about-us/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/blog/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/careers/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/mexico-data-privacy-notice/",
+          "says": "2 h1: `Mexico Privacy Notice`, `Data Protection Notice`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/12/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/blog/7/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/blog/4/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/huddlestermsofuse/",
+          "says": "2 h1: `Huddles Terms of Use`, `Terms and Code of Conduct Relating to Huddles`"
+        },
+        {
+          "url": "https://www.compsych.com/guided-imagery-video/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/author/kennyzuckerberg/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/progressive-muscle-relaxation-video/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/author/jennifer-birdsall/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/author/compsych-user/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/author/stephanycorrea/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/mindfulness-practice-video/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/author/beth-brown/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/5/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/3/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/all-press-releases/2/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/insights/all-insights/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/blog/11/",
+          "says": "no h1 with words shown"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/annex-to-eea-and-uk-data-protection-notice/",
+          "says": "2 h1: `Annex to EEA and UK Data Protection Notice`, `Annex –Global Partners`"
+        }
+      ],
+      "why": "Screen reader users jump to the h1 to learn what a page is, and search engines read it as the page's subject; none, or several competing, says neither.",
+      "fix": "Give each page one h1 naming what it shows; the site's name in the header is not it."
+    },
+    {
+      "code": "SITE-35",
+      "severity": "minor",
+      "listed": [
+        "host",
+        "hosts"
+      ],
+      "title": "Requests to 2 hosts of other sites failed during the crawl, as seen from the crawler's machine and network",
+      "where": [
+        {
+          "url": "https://www.compsych.com/",
+          "says": "`epsilon.6sense.com`: 123 pages asked it for data and the request failed (402); the name resolves from here, so the request failed for another reason",
+          "ofSite": true
+        },
+        {
+          "url": "https://www.compsych.com/guided-breathing-video/",
+          "says": "`cdn.synthesia.io`: 2 pages asked it for data and the request failed (ERR_FAILED); the name resolves from here, so the request failed for another reason",
+          "ofSite": true
+        }
+      ],
+      "why": "A script on the page asked another site's host for data (a third party's logging, analytics or a widget) and got an error or no answer. This was seen from the crawler's own machine and network only: an ad blocker, the region, DNS filtering or the crawler's own network can cause the same failure, and it may not fail for real visitors. The crawl cannot tell whether a page needs the answer. Where the crawl looked the name up from here, the line says so; \"does not resolve\" is stronger than \"the request failed\" (the host is probably gone), but it too is seen from here. It stops no build and no test.",
+      "fix": "If a name does not resolve, the host is probably gone: remove its snippet or tag from the site. Otherwise open the page from an ordinary browser and network; if the request works there, there is nothing to fix."
+    },
+    {
+      "code": "SITE-41",
+      "severity": "minor",
+      "title": "1 form field on 1 page has no visible label, only a placeholder",
+      "where": [
+        {
+          "url": "https://www.compsych.com/insights/all-insights/",
+          "says": "`<input type=\"text\">`"
+        }
+      ],
+      "listed": [
+        "form field",
+        "form fields"
+      ],
+      "why": "A screen reader reads the placeholder out, so the field is named; but the placeholder vanishes once typing starts, so a visitor who looks back cannot see what the field was for, and placeholder text is often too faint to read. Accessibility audits flag it.",
+      "fix": "Give each field a visible <label for=\"its id\">; keep the placeholder, if at all, as an example of what to type."
+    },
+    {
+      "code": "SITE-18",
+      "severity": "minor",
+      "title": "1 address goes through a chain of redirects",
+      "where": [
+        {
+          "url": "https://www.compsych.com/blog/",
+          "says": "/insights/all-blog-posts/ → /insights/blog/ → /blog/ (301, 301)"
+        }
+      ],
+      "why": "Each redirect is another round trip before the page starts to load, and search engines may give up on a long chain.",
+      "fix": "Redirect each old address straight to the final one, and link to the final address.",
+      "listed": [
+        "address",
+        "addresses"
+      ]
+    },
+    {
+      "code": "SITE-22",
+      "severity": "major",
+      "unconfirmed": true,
+      "title": "3 pages are slow: the slowest took 2.6 s, without its images: unconfirmed (one run from one machine)",
+      "where": [
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+          "says": "first byte after 2.1 s, loaded after 2.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/participant-rights/",
+          "says": "first byte after 2.1 s, loaded after 2.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/employee-mental-health-issues-intensify/",
+          "says": "first byte after 2.0 s, loaded after 2.5 s"
+        }
+      ],
+      "why": "Visitors leave a page that takes more than a few seconds, and search engines rank slow pages lower. The crawl fetches no images, fonts or video, so a visitor waits longer than this.",
+      "fix": "A slow first byte is the server: cache the page, or find the slow query behind it. A slow load is what the page asks for: fewer and smaller scripts, deferred until needed."
+    },
+    {
+      "code": "SITE-24",
+      "severity": "minor",
+      "unconfirmed": true,
+      "listed": [
+        "missing header",
+        "missing headers"
+      ],
+      "title": "1 security header no page sends: unconfirmed (what every free site checker reports)",
+      "where": [
+        {
+          "url": "https://www.compsych.com/",
+          "says": "no page of the site sends Content-Security-Policy (without it, nothing limits which scripts a page may run)",
+          "ofSite": true
+        }
+      ],
+      "why": "Each header closes off one way the site could be misused (a script slipped in). A missing one is a weaker defence, not a sign the site has been attacked; security reviews ask for them, and each costs a line of server configuration.",
+      "fix": "Add the missing header in the web server or the CDN (one setting each)."
+    },
+    {
+      "code": "SITE-29",
+      "severity": "minor",
+      "unconfirmed": true,
+      "listed": [
+        "address",
+        "addresses"
+      ],
+      "title": "The site publishes no security.txt, the file that tells security researchers whom to contact: unconfirmed (what every free site checker reports)",
+      "where": [
+        {
+          "url": "https://www.compsych.com/.well-known/security.txt",
+          "says": "answered 404"
+        }
+      ],
+      "why": "Researchers who find a security problem look for /.well-known/security.txt to know whom to tell (RFC 9116); without it they may not report it, or report it publicly.",
+      "fix": "Publish /.well-known/security.txt with a Contact line (an email address or a form) and an Expires line."
+    },
+    {
+      "code": "SITE-40",
+      "severity": "info",
+      "unconfirmed": true,
+      "title": "Other sites' scripts threw 11 errors, and 11 errors came from a source the crawl could not tell, on 7 pages, as seen by an automated visitor: unconfirmed (other sites may block automated visitors); check in a browser",
+      "where": [
+        {
+          "url": "https://www.compsych.com/services/mental-health-and-well-being-programs/",
+          "says": "2 errors: Cannot read properties of undefined (reading 'startsWith') and 1 more; 2 errors of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/services/organizational-resiliency/",
+          "says": "2 errors: Cannot read properties of undefined (reading 'startsWith') and 1 more; 2 errors of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/services/health-navigation-and-advocacy/",
+          "says": "2 errors: Cannot read properties of undefined (reading 'startsWith') and 1 more; 2 errors of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/services/work-life-services/",
+          "says": "2 errors: Cannot read properties of undefined (reading 'startsWith') and 1 more; 2 errors of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/region/europe/",
+          "says": "1 error: Cannot read properties of undefined (reading 'startsWith'); 1 error of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/region/asia-pacific/",
+          "says": "1 error: Cannot read properties of undefined (reading 'startsWith'); 1 error of no known source: Thumbnail failed to load"
+        },
+        {
+          "url": "https://www.compsych.com/region/latin-america/",
+          "says": "1 error: Cannot read properties of undefined (reading 'startsWith'); 1 error of no known source: Thumbnail failed to load"
+        }
+      ],
+      "why": "Another site's script or style sheet (a video player, a widget, an analytics tag) failed while the crawler read the page. Many such services refuse or slow an automated visitor while they serve a person, so this is not said as a fact about the site; when it also fails in a browser, the part of the page that uses it does not work. An error whose stack names no script cannot be traced to the site or to another site: \"A network error occurred.\" is the browser's own word for a request that failed, and the crawler blocks fonts, video and ad hosts, and meets bot challenges, that a person's browser does not, so it is not said as the site's.",
+      "fix": "Open the page in an ordinary browser with the developer tools' network tab and console. If the request fails there too, check the embed's address and the account with that service, or remove the embed. An error that shows in the console there too names its script there: fix it at that line."
+    },
+    {
+      "code": "SITE-39",
+      "severity": "info",
+      "unconfirmed": true,
+      "listed": [
+        "link",
+        "links"
+      ],
+      "title": "5 links to other sites did not answer the crawler: unconfirmed (many sites block automated visitors); open each in a browser",
+      "where": [
+        {
+          "url": "https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year",
+          "says": "no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
+          "offSite": true
+        },
+        {
+          "url": "https://www.businesswire.com/",
+          "says": "no answer in time, asked twice; linked from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
+          "offSite": true
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data",
+          "says": "no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "offSite": true
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers",
+          "says": "no answer in time, asked twice; linked from /blog/caregiving-cliff/",
+          "offSite": true
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners",
+          "says": "no answer in time, asked twice; linked from /blog/health-at-work-award-winners/",
+          "offSite": true
+        }
+      ],
+      "why": "Many sites block an automated visitor, or answer it slowly, while they answer a person: the crawler cannot tell a site that turned it away from one that is down, so this is not said as a fact.",
+      "fix": "Open each in a browser. If it does not load there either, point the link at where the page lives now, or take it out."
+    }
+  ]
+}

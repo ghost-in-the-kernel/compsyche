@@ -1,0 +1,605 @@
+{
+  "tool": "suite-builder",
+  "ledgerVersion": 1,
+  "entities": [
+    {
+      "id": "type:/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "HomePage",
+      "patterns": [
+        "/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/cookie-policy/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "CookiePolicyPage",
+      "patterns": [
+        "/cookie-policy/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/about-us/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AboutUsPage",
+      "patterns": [
+        "/about-us/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ItemPage",
+      "patterns": [
+        "/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/insights/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "InsightsPage",
+      "patterns": [
+        "/insights/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogPage",
+      "patterns": [
+        "/blog/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/events/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "EventsPage",
+      "patterns": [
+        "/events/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/careers/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "CareersPage",
+      "patterns": [
+        "/careers/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/contact-us/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ContactUsPage",
+      "patterns": [
+        "/contact-us/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/newsroom/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "NewsroomPage",
+      "patterns": [
+        "/newsroom/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/sitemap/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "SitemapPage",
+      "patterns": [
+        "/sitemap/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/terms-of-use/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "TermsOfUsePage",
+      "patterns": [
+        "/terms-of-use/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/privacy-policy/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "PrivacyPolicyPage",
+      "patterns": [
+        "/privacy-policy/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/services/global-organizational-support/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ServicesGlobalOrganizationalSupportPage",
+      "patterns": [
+        "/services/global-organizational-support/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/services/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ServicePage",
+      "patterns": [
+        "/services/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/compliance-corner/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogComplianceCornerListPage",
+      "patterns": [
+        "/blog/compliance-corner/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/webinar-status/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "WebinarStatusPage",
+      "patterns": [
+        "/webinar-status/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/press-release/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "PressReleasePage",
+      "patterns": [
+        "/press-release/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/privacy/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "PrivacyPage",
+      "patterns": [
+        "/privacy/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/compsych-in-the-news/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "CompsychInTheNewsPage",
+      "patterns": [
+        "/compsych-in-the-news/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/compliance-corner/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogComplianceCornerPage",
+      "patterns": [
+        "/blog/compliance-corner/*",
+        "/blog/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/industry/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "IndustryPage",
+      "patterns": [
+        "/industry/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogPostPage",
+      "patterns": [
+        "/blog/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/region/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "RegionPage",
+      "patterns": [
+        "/region/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/compliance-corner/*#2",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogComplianceCorner2Page",
+      "patterns": [
+        "/blog/compliance-corner/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/insights/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "InsightPage",
+      "patterns": [
+        "/insights/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/accessibility/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AccessibilityPage",
+      "patterns": [
+        "/accessibility/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/applications-are-temporarily-unavailable/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ApplicationsAreTemporarilyUnavailablePage",
+      "patterns": [
+        "/applications-are-temporarily-unavailable/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/region/canada-north-america/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "RegionCanadaNorthAmericaPage",
+      "patterns": [
+        "/region/canada-north-america/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/guided-imagery-video/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "GuidedImageryVideoPage",
+      "patterns": [
+        "/guided-imagery-video/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/author/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AuthorPage",
+      "patterns": [
+        "/author/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/blog/compliance-corner/2/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "BlogComplianceCornerList2Page",
+      "patterns": [
+        "/blog/compliance-corner/2/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/newsroom/all-news/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "NewsroomAllNewsPage",
+      "patterns": [
+        "/newsroom/all-news/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/progressive-muscle-relaxation-video/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ProgressiveMuscleRelaxationVideoPage",
+      "patterns": [
+        "/progressive-muscle-relaxation-video/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/author/compsych-user/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AuthorCompsychUserPage",
+      "patterns": [
+        "/author/compsych-user/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/guided-breathing-video/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "GuidedBreathingVideoPage",
+      "patterns": [
+        "/guided-breathing-video/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/mindfulness-practice-video/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "MindfulnessPracticeVideoPage",
+      "patterns": [
+        "/mindfulness-practice-video/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/compsych-in-the-news/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "CompsychInTheNewsListPage",
+      "patterns": [
+        "/compsych-in-the-news/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/certified-mental-health-supporter-program/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "CertifiedMentalHealthSupporterPage",
+      "patterns": [
+        "/certified-mental-health-supporter-program/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/all-press-releases/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AllPressReleasesPage",
+      "patterns": [
+        "/all-press-releases/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/all-press-releases/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "AllPressReleasePage",
+      "patterns": [
+        "/all-press-releases/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/gratitude-practice-video/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "GratitudePracticeVideoPage",
+      "patterns": [
+        "/gratitude-practice-video/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/informedconsent/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "InformedconsentPage",
+      "patterns": [
+        "/informedconsent/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/webinars/*",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "WebinarPage",
+      "patterns": [
+        "/webinars/*"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/consumer-guide-to-ai-2/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "ConsumerGuideToAiPage",
+      "patterns": [
+        "/consumer-guide-to-ai-2/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    },
+    {
+      "id": "type:/power-of-integration-outcomes/",
+      "kind": "page-type",
+      "introducedAt": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b",
+      "cls": "PowerOfIntegrationOutcomesPage",
+      "patterns": [
+        "/power-of-integration-outcomes/"
+      ],
+      "lifecycle": {
+        "state": "present",
+        "lastSeenIn": "221267afcde2ff9154f3942a58e02e93f9471a770e5ba4538f4ff9b57c404c4b"
+      }
+    }
+  ]
+}

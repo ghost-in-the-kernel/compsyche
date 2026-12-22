@@ -1,0 +1,50 @@
+{
+  "tool": "suite-builder",
+  "version": "1.39.0",
+  "generator": {
+    "deterministic": true,
+    "models": "none"
+  },
+  "build": {
+    "commit": "dbd37ee5662edb29bfefbe842322d76ed4525e54",
+    "branch": "main"
+  },
+  "framework": "playwright",
+  "generatedAt": "2026-12-22T18:29:21.805Z",
+  "command": "suite-builder build https://www.compsych.com/ --playwright --cypress",
+  "templates": "crawl/www.compsych.com.templates.json",
+  "crawl": "crawl/www.compsych.com.crawl.json",
+  "crawlFileSaved": "2026-12-22T18:29:17.035Z",
+  "pages": {
+    "ship": "all",
+    "crawl": "221267afcde2ff91",
+    "signedIn": false,
+    "roles": []
+  },
+  "accounts": [
+    {
+      "role": "user",
+      "file": "secrets/user.login",
+      "environment": [
+        "SUITE_USER_USERNAME",
+        "SUITE_USER_PASSWORD"
+      ],
+      "docked": "<Suite Builder's secrets folder, DOCK.md's last line>/<site>/user.login"
+    },
+    {
+      "role": "admin",
+      "file": "secrets/admin.login",
+      "environment": [
+        "SUITE_ADMIN_USERNAME",
+        "SUITE_ADMIN_PASSWORD"
+      ],
+      "docked": "<Suite Builder's secrets folder, DOCK.md's last line>/<site>/admin.login"
+    }
+  ],
+  "classes": [
+    "audit"
+  ],
+  "flags": {},
+  "flagsBy": "1.39.0",
+  "flagsVersion": 1
+}
