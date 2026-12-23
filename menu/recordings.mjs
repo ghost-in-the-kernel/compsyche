@@ -34,7 +34,8 @@ export function testsByCrawl() {
   const found = new Map();
   if (!existsSync(TESTS)) return found;
   for (const file of filesIn(TESTS).filter((f) => /\.(java|ts)$/.test(f))) {
-    const code = readFileSync(file, 'utf8')
+    const text = readFileSync(file, 'utf8');
+    const code = text
       .split('\n')
       .filter((line) => !/^\s*(\/\/|\/?\*)/.test(line))
       .join('\n');

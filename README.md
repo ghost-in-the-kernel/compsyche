@@ -90,7 +90,8 @@ run back. `SuiteRulesTest` runs last in a whole run and reports each of the suit
 YOURS blocks); a broken rule says where, why the rule exists, and what to change. It never stops
 another test: a broken hard or story rule fails the run, an advisory one is a warning
 (`target/rules-report.md`). A page gets 30
-seconds to load and a check 10 seconds; no test runs longer than 2 minutes.
+seconds to load and a check 10 seconds; no test runs longer than 2 minutes,
+but for those that grow with the site (the link report, the page titles).
 
 The first run downloads Playwright's browsers (a minute or so). Before a demo, do that once ahead
 of time:

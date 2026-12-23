@@ -6,11 +6,11 @@
     "models": "none"
   },
   "build": {
-    "commit": "93cdbaa4fde9e25fef7f598cf3449aeb23842549",
+    "commit": "17ae94d33ba9f07ca3f899d152ff005f4894d2ae",
     "branch": "claude/relaxed-bohr-k4u0vc"
   },
   "framework": "playwright",
-  "generatedAt": "2026-12-23T01:51:41.403Z",
+  "generatedAt": "2026-12-23T02:53:25.520Z",
   "command": "suite-builder build compsyche",
   "templates": "crawl/www.compsych.com.templates.json",
   "crawl": "crawl/www.compsych.com.crawl.json",

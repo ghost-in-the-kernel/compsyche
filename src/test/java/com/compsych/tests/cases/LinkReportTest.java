@@ -11,11 +11,13 @@ import com.compsych.tests.framework.BaseTest;
 import com.compsych.tests.core.LinkReport;
 import com.compsych.tests.core.SiteConfig;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
@@ -33,6 +35,7 @@ import static org.junit.jupiter.api.Assumptions.assumeFalse;
 class LinkReportTest extends BaseTest implements BaseTest.WithoutBrowser {
 
     @Test
+    @Timeout(value = 670, unit = TimeUnit.SECONDS)
     @DisplayName("Every address the crawl requested answers as it did (target/link-report.md)")
     void linksAnswerAsInTheCrawl() {
         boolean disabled = false;
@@ -43,6 +46,7 @@ class LinkReportTest extends BaseTest implements BaseTest.WithoutBrowser {
     }
 
     @Test
+    @Timeout(value = 500, unit = TimeUnit.SECONDS)
     @DisplayName("Every link to another site that answered in the crawl still does (target/external-link-report.md)")
     void linksToOtherSitesStillAnswer() {
         boolean disabled = false;
