@@ -34,7 +34,7 @@ import java.util.Set;
  * failed test and why, one line each. The suite writes these files itself. Commit dashboard.html and dashboard/ to keep
  * the history. A line's kind reports what ran: "tests" here, or "load" for a load run,
  * which adds its line and its page the same way. Every text from a run is masked before it is written
- * (core/DashboardText). The masking covers the suite's own account values and every shape a secret takes.
+ * (core/DashboardText). The masking covers the suite's own passwords and every shape a secret takes.
  */
 public final class Dashboard {
     /** The page, its history, and the folder of the failed runs' pages. */
@@ -129,6 +129,10 @@ public final class Dashboard {
     private static final String REFUSED_HEADING = "A run the site's infrastructure refused, ";
     private static final String REFUSED_SAID = "this run's finding: ";
 
+    /** The options with which Maven runs some of the tests. */
+    private static final List<String> CHOOSE = List.of("groups", "excludedGroups", "test", "surefire.includes",
+            "surefire.excludes", "surefire.includesFile", "surefire.excludesFile");
+
     private Dashboard() {
     }
 
@@ -168,7 +172,7 @@ public final class Dashboard {
      */
     public static synchronized void record(String kind, String selection, int passed, int failed, int skipped,
             boolean failedRun, String note, List<String[]> failures, List<String> finding, List<String> notice) {
-        List<String> accounts = accounts();
+        Accounts accounts = accounts();
         List<String[]> history;
         try {
             history = history();
@@ -229,12 +233,11 @@ public final class Dashboard {
     }
 
     /**
-     * Whether this run chose all tests: no -Dgroups, -DexcludedGroups or -Dtest. Only such a run writes the dashboard
-     * and its history.
+     * Whether this run chose all tests: none of CHOOSE was given. Only such a run writes the dashboard and its history,
+     * and is recorded in runs/index.jsonl.
      */
     public static boolean wholeRun() {
-        return System.getProperty("groups", "").isBlank() && System.getProperty("excludedGroups", "").isBlank()
-                && System.getProperty("test", "").isBlank();
+        return CHOOSE.stream().allMatch(name -> System.getProperty(name, "").isBlank());
     }
 
     /**
@@ -311,8 +314,7 @@ public final class Dashboard {
      * it
      * shows where the evidence is, and each failed test with its reason, one line each.
      */
-    private static String failurePage(String[] r, List<String[]> failures, List<String> finding,
-            List<String> accounts) {
+    private static String failurePage(String[] r, List<String[]> failures, List<String> finding, Accounts accounts) {
         boolean refused = r[3].equals(REFUSED);
         StringBuilder html = new StringBuilder(HEAD).append("<title>").append(refused ? REFUSED_TITLE : "Failed run ")
                 .append(escape(r[0])).append("</title><style>").append(STYLE)
@@ -339,15 +341,21 @@ public final class Dashboard {
         return r[4] + " passed, " + r[5] + " failed" + (r[6].equals("0") ? "" : ", " + r[6] + " skipped");
     }
 
+    /** Returns a text with the suite's own passwords and every secret shape masked, as the dashboard masks it. */
+    static String masked(String text) {
+        Accounts accounts = accounts();
+        return DashboardText.masked(text, accounts.passwords(), accounts.usernames());
+    }
+
     /**
      * Returns a text as one masked line of at most WHY_MAX characters. A cut falls between two characters, never inside
      * one.
      */
-    private static String why(String text, List<String> accounts) {
+    private static String why(String text, Accounts accounts) {
         String line = text == null ? "" : text.strip();
         for (char end : new char[] {'\n', '\r'}) if (line.indexOf(end) >= 0) line = line.substring(0,
                 line.indexOf(end));
-        line = DashboardText.masked(cut(line, READ_MAX), accounts);
+        line = DashboardText.masked(cut(line, READ_MAX), accounts.passwords(), accounts.usernames());
         return line.codePointCount(0, line.length()) > WHY_MAX ? cut(line, WHY_MAX) + "..." : line;
     }
 
@@ -359,34 +367,41 @@ public final class Dashboard {
         return text.codePointCount(0, text.length()) <= max ? text : text.substring(0, text.offsetByCodePoints(0, max));
     }
 
+    /** The suite's accounts: the passwords, which no line or page shows, and the usernames, which stay as they are. */
+    private record Accounts(List<String> passwords, List<String> usernames) {
+    }
+
     /**
-     * The suite's own account values, which no line or page shows. They come from the environment's SUITE_..._USERNAME
-     * and
+     * The suite's own accounts. They come from the environment's SUITE_..._USERNAME and
      * _PASSWORD variables, every account file in secrets/, and the site's account files in Suite Builder's store. That
      * store
      * is SUITE_BUILDER_SECRETS, or the dock's store.
      */
-    private static List<String> accounts() {
-        List<String> values = new ArrayList<>();
+    private static Accounts accounts() {
+        Accounts accounts = new Accounts(new ArrayList<>(), new ArrayList<>());
         for (Map.Entry<String, String> e : System.getenv().entrySet()) {
             String name = e.getKey();
-            if (name.startsWith("SUITE_") && (name.endsWith("_USERNAME") || name.endsWith("_PASSWORD"))) values.add(
-                    e.getValue());
+            if (!name.startsWith("SUITE_")) continue;
+            // A database's username is masked, as its password is.
+            if (name.endsWith("_PASSWORD") || name.endsWith("_DB_USERNAME")) accounts.passwords().add(e.getValue());
+            else if (name.endsWith("_USERNAME")) accounts.usernames().add(e.getValue());
         }
-        loginFiles(Path.of("secrets"), values);
+        loginFiles(Path.of("secrets"), accounts);
         Path store = store();
-        if (store != null) loginFiles(store.resolve(STORE_SITE), values);
-        return values;
+        if (store != null) loginFiles(store.resolve(STORE_SITE), accounts);
+        return accounts;
     }
 
     /** Adds the values of each .login file in a folder. A value is everything after the first colon of a line. */
-    private static void loginFiles(Path folder, List<String> values) {
+    private static void loginFiles(Path folder, Accounts accounts) {
         if (!Files.isDirectory(folder)) return;
         try (DirectoryStream<Path> files = Files.newDirectoryStream(folder, "*.login")) {
             for (Path file : files) {
                 for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
                     int colon = line.indexOf(':');
-                    if (colon >= 0) values.add(line.substring(colon + 1));
+                    if (colon < 0) continue;
+                    boolean username = line.substring(0, colon).trim().equalsIgnoreCase("username");
+                    (username ? accounts.usernames() : accounts.passwords()).add(line.substring(colon + 1));
                 }
             }
         } catch (IOException | RuntimeException e) {

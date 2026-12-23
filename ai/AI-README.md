@@ -69,8 +69,8 @@ You do not need to read everything. Context sits next to what it describes:
   **crawl/pages/** has each page read, as the crawl saw it (its HTML: find elements there, and check
   a locator with `suite locate compsych-com-tests <page> "<locator>"` where Suite Builder is installed).
 - **crawl/recordings/** (when it is here) holds paths a person walked on the site and recorded, one file
-  each: what each step did, on which element, and the fields the page showed then. A page or a state the crawl
-  never saw is known from one: stories/AI-INSTRUCTIONS.md, "A recording".
+  each: what each step did, on which element, the fields the page showed then, and what was sent and received. A page or a state the crawl
+  never saw is known from one. Each becomes tests with no story: ai/recipes/test-a-manual-crawl.md.
 - **File names are plain ASCII on purpose** (A-Z a-z 0-9 . _ - =), a page's as crawled too: the suite is zipped and
   unzipped on Windows, whose zip refuses some names. Name a file you add the same way: `pack` stops on one that is not.
 
@@ -205,8 +205,12 @@ test `@Family.Audit`, never edit an item's line in bugs/open/ or bugs/FIXED.md (
 ## Safety
 
 - **The live site is real.** A test that sends a form, orders, signs up or emails someone does it
-  for real. Ask before writing one, and point it at a test copy: `-DbaseUrl=https://staging...`.
-  See ai/recipes/forms-and-test-data.md.
+  for real. A test made from a manual crawl may send what that crawl sent, and nobody is asked: it names the crawl,
+  `@ManualCrawl("<name>")`, and it runs only on the site the crawl was made on, or on one that `sendsFormsTo` names.
+  Any other test that sends needs a line in the team's own rules (at the end of ai/AI-README.md or of
+  stories/AI-INSTRUCTIONS.md) and the sends-forms family, which runs only on a site `sendsFormsTo` names. Never write
+  a test that sends to any other site.
+  See ai/recipes/test-a-manual-crawl.md and ai/recipes/forms-and-test-data.md.
 - **Secrets never go into code**, a saved page or a log: `SiteConfig.secret("password")` and
   `UserActions.typeSecret(...)`.
 - **Saved pages can hold personal data** (names, addresses, order numbers). Never copy it into
@@ -219,7 +223,7 @@ The main crawl follows links only, logged out, and sends no form (a journey's wa
 anything behind a login, a button that is not a link, or a form's result is unknown to this suite
 until someone saves that page, or records the path to it (crawl/recordings/).
 
-Not read: 15 the same page with another query string; 1 sign-in and account pages (public pages only); 9 files (PDFs, images); 138 more pages of a type it already had enough of. Details: crawl/README.md.
+Not read: 12 the same page with another query string; 1 sign-in and account pages (public pages only); 9 files (PDFs, images); 141 stopped. Details: crawl/README.md.
 
 ## Site map
 

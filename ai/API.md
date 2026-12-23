@@ -80,6 +80,7 @@ the page object's browser session.
 - `WaitActions.waitForTitle(Page page, String startsWith, String endsWith)` returns `boolean`: Waits for a title that starts and ends like this (the page's own name goes in between).
 - `WaitActions.waitForVisibilityOf(Page page, PageElement element)` returns `boolean`: Waits until the element is visible.
 - `WaitActions.waitForVisibilityOf(Page page, PageElement element, long timeoutMs)` returns `boolean`: Waits up to timeoutMs until the element is visible.
+- `WaitActions.notVisible(Page page, PageElement element)` returns `String`: What a failure says of an element that did not show. It gives its name, the heading it looked for and the headings on the page.
 - `WaitActions.waitForPresenceOf(Page page, PageElement element)` returns `boolean`: Waits until the element is in the page, visible or not.
 - `WaitActions.waitForInvisibilityOf(Page page, PageElement element)` returns `boolean`: Waits until the element is gone or hidden: a spinner, an overlay, a "Loading..." message.
 - `WaitActions.waitForInvisibilityOf(Page page, PageElement element, long timeoutMs)` returns `boolean`: Waits up to timeoutMs until the element is gone or hidden.
@@ -99,6 +100,8 @@ the page object's browser session.
 ## SiteConfig
 
 - `SiteConfig.settings()` returns `String`: The run's first line: each setting given, its value and where it came from. The other settings use the code's defaults.
+- `SiteConfig.given()` returns `Map<String, String>`: The settings that this run was given with -D or in an environment variable, for the command that runs a failed test again. The path of a browser's driver given with -D is one of them. The values are as they were given: print one only once it holds no login (hasLogin) and no password.
+- `SiteConfig.hasLogin(String a)` returns `boolean`: True when an @ comes before the host: before the first /, ? or #, or, if // comes first, before the next of those after it.
 - `SiteConfig.baseUrl()` returns `String`: Where the site under test lives: the baseUrl setting, otherwise the environment's URL (the crawl's if no environment is named).
 - `SiteConfig.apiUrl()` returns `String`: Where the site's API lives: the API URL of the environment that the run is on, or the given URL when a URL was given outright (baseUrl). If the environment has no API recorded, every API call fails and reports how to record the API.
 - `SiteConfig.apiKey()` returns `String`: The API key of the environment that the run is on, for Api.site(). Its variable comes first. That is SUITE_QA2_API_KEY, the name in capitals, with _ in place of every character that is not a letter or a digit. Otherwise the key is the line "API key:" of its file in secrets/ (secrets/qa2.login). Returns null when neither has a key, or when a URL was given outright.
@@ -111,6 +114,7 @@ the page object's browser session.
 - `SiteConfig.forgetSecrets()`: A test starts (core/Credentials.startTest). The secrets that the last test read are not masked in this test's evidence.
 - `SiteConfig.value(String name, String fallback)` returns `String`: Test data that may differ between copies of the site, such as a product that exists on staging. It comes from -Dname=... or the environment variable SUITE_VALUE_NAME, otherwise the fallback. It never reads the bare NAME.
 - `SiteConfig.sendsFormsRefused()` returns `String`: Why a test that sends a form may not run on this run's site, or null when it may. It may when the sendsFormsTo setting (a comma-separated list of sites) names the site, compared by scheme, host and port.
+- `SiteConfig.manualCrawlRefused(String name)` returns `String`: Why a test made from a manual crawl may not run on this run's site, or null when it may. It may run on the site that the crawl was made on, which the crawl's file names, and on a site that sendsFormsTo names. Two sites are the same when the scheme, the host and the port are the same. A name with no file in crawl/recordings/ fails the test.
 
 ## StepLog
 
@@ -127,6 +131,7 @@ the page object's browser session.
 - `StepLog.way(String reason)` returns `String`: Returns how a test failed: its reason with the things it names taken out, which are URLs and paths, quoted text and numbers. Two tests that failed the same way on different pages then have the same way (StopEarly). Every failure to reach the site counts as one way, whatever the test tried: "the site cannot be reached".
 - `StepLog.runOf(String displayName)` returns `String`: Returns the suffix for one run of a parameterized test, from its display name: "-2" for "[2] PokedexPage loads pikachu". Each run then keeps its own evidence folder. Any other test gets "".
 - `StepLog.failure(Throwable cause)` returns `String`: What BaseTest prints when a test fails: the step it failed at, and why.
+- `StepLog.failedStep(String words)` returns `String`: The step a failed test failed at, after these words, whose {n} is the step's number; "" when it took no step. What the step typed or read is masked.
 - `StepLog.failedAgain()` returns `String`: What BaseTest prints when a second try fails the same way as the first. It is one short line. The reason is printed just above it, with the first try.
 
 ## For the generated code only

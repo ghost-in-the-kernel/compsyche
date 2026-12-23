@@ -37,16 +37,16 @@ The crawl followed each of these links and got an error or no answer. Open each 
 - /mindfulness-activities/: answered 404; linked from /sitemap/
 - /privacy/switzerland-data-protection-notice/info@movis.ch: answered 404; linked from /privacy/switzerland-data-protection-notice/
 
-### MAJOR SITE-07: At least 64 links and buttons on 122 pages have nothing for a screen reader to say
+### MAJOR SITE-07: At least 67 links and buttons on 54 pages have nothing for a screen reader to say
 
 **Why it matters:** A blind visitor hears only "link" or "button", with no idea where it goes or what it does. Accessibility audits flag it under WCAG 4.1.2 (Name, Role, Value), the standard that laws such as the ADA and the European Accessibility Act are commonly measured by; an automated read shows a likely barrier, not a legal finding, so a person confirms each one.
 
 **Likely fix:** Give each one words: visible text, an aria-label, or an alt on the image inside it (an icon link to a cart: aria-label="Cart").
 
-- /: `<a href="https://www.compsych.com">`, on every page but /author/compsych-user/
 - /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/: `<a href="https://www.linkedin.com/shareArticle?mini=true&ur…`, on 49 pages: /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/, /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /press-release/compsych-corp-announces-2022-health-at-work-award-winners/ and 46 more
 - /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/: `<a href="https://www.compsych.com/blog/k-12-employee-well-b…`, on 34 pages: /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/, /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/ and 31 more
-- /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/: `<a href="https://www.compsych.com/blog/compliance-corner-a-…`, on 26 pages: /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/, /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/, /blog/compliance-corner-ada-job-reassignment/ and 23 more
+- /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/: `<a href="https://www.compsych.com/blog/compliance-corner-a-…`, on 34 pages: /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/, /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/ and 31 more
+- /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/: `<a href="https://www.compsych.com/blog/certified-mental-hea…`, on 25 pages: /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/, /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/, /blog/compliance-corner-ada-job-reassignment/ and 22 more
 - /newsroom/: `<a href="https://www.shrm.org/topics-tools/news/benefits-co…`, on 9 pages: /newsroom/, /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/ and 6 more
 - /insights/: `<a href="/insights-downloads-form?cp_download=2026-Global-T…`, on 2 pages: /insights/, /insights/all-insights/
 - /insights/: `<a href="/insights-downloads-form?cp_download=Absence-Buyer…`, on 2 pages: /insights/, /insights/all-insights/
@@ -56,6 +56,7 @@ The crawl followed each of these links and got an error or no answer. Open each 
 - /newsroom/: `<a href="https://www.cnbc.com/2026/08/20/gatekeeping-bots-p…`
 - /newsroom/: `<a href="https://www.realsimple.com/after-dinner-habits-tha…`
 - /newsroom/: `<a href="https://www.psychologytoday.com/us/blog/preparing-…`
+- /newsroom/: `<a href="https://www.mensjournal.com/health-fitness/registe…`
 - /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/: `<button class="cursor-pointer"> beside "ComPsych® Corp. Announces 2016 Health a…"`
 - /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/: `<button class="cursor-pointer"> beside "Why Are Workers So Sad? These Researche…"`
 - /press-release/compsych-corp-announces-2022-health-at-work-award-winners/: `<button class="cursor-pointer"> beside "ComPsych Corp. Announces 2022 Health at…"`
@@ -82,6 +83,7 @@ The crawl followed each of these links and got an error or no answer. Open each 
 - /blog/empowered-leadership-coaching-experience/: `<button class="cursor-pointer"> beside "Launching with Impact: A Leadership Coa…"`
 - /blog/on-site-services/: `<button class="cursor-pointer"> beside "Increase Employee Awareness and Engagem…"`
 - /blog/stay-active-winter/: `<button class="cursor-pointer"> beside "Strategies to Maintain Your Motivation …"`
+- /insights/all-insights/: `<a href="/insights-downloads-form?cp_download=BH_WP_ROI-Stu…`
 - /webinar-status/past/: `<a href="https://www.compsych.com/webinars/from-the-field-t…`
 - /webinar-status/past/: `<a href="https://www.compsych.com/webinars/beyond-productiv…`
 - /press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/: `<button class="cursor-pointer"> beside "U.S. Employees’ Biggest COVID-19 Fear I…"`
@@ -94,6 +96,7 @@ The crawl followed each of these links and got an error or no answer. Open each 
 - /compsych-in-the-news/the-staggering-rise-of-mental-health-leave/: `<button class="cursor-pointer"> beside "The Staggering Rise of Mental Health Le…"`
 - /press-release/compsych-launches-22nd-annual-health-at-work-awards/: `<button class="cursor-pointer"> beside "ComPsych Launches 22nd Annual Health at…"`
 - /blog/certified-mental-health-supporter/: `<button class="cursor-pointer"> beside "From Awareness to Action: Why Workplace…"`
+- /blog/certified-mental-health-supporter/: `<a href="https://www.compsych.com/blog/financial-wellness/">`
 - /press-release/employee-mental-health-issues-intensify/: `<button class="cursor-pointer"> beside "Employee Mental Health Issues Intensify"`
 - /compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/: `<button class="cursor-pointer"> beside "Taking a mental health leave from work …"`
 - /press-release/compsych-named-inc-2024-best-in-business-mental-health-honoree/: `<button class="cursor-pointer"> beside "ComPsych Named to Inc.’s 2024 Best in B…"`
@@ -298,15 +301,37 @@ The crawl followed each of these links and got an error or no answer. Open each 
 
 - /blog/: /insights/all-blog-posts/ → /insights/blog/ → /blog/ (301, 301)
 
-### MAJOR SITE-22: 3 pages are slow: the slowest took 2.6 s, without its images: unconfirmed (one run from one machine)
+### MAJOR SITE-22: 25 pages are slow: the slowest took 10.6 s, without its images: unconfirmed (one run from one machine)
 
 **Why it matters:** Visitors leave a page that takes more than a few seconds, and search engines rank slow pages lower. The crawl fetches no images, fonts or video, so a visitor waits longer than this.
 
 **Likely fix:** A slow first byte is the server: cache the page, or find the slow query behind it. A slow load is what the page asks for: fewer and smaller scripts, deferred until needed.
 
-- /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/: first byte after 2.1 s, loaded after 2.6 s
-- /privacy/participant-rights/: first byte after 2.1 s, loaded after 2.6 s
-- /press-release/employee-mental-health-issues-intensify/: first byte after 2.0 s, loaded after 2.5 s
+- /press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/: first byte after 9.3 s, loaded after 10.6 s
+- /blog/12/: first byte after 8.2 s, loaded after 9.7 s
+- /blog/compliance-corner/4/: first byte after 8.1 s, loaded after 9.6 s
+- /insights/all-insights/: first byte after 6.4 s, loaded after 7.8 s
+- /compsych-in-the-news/the-staggering-rise-of-mental-health-leave/: first byte after 6.5 s, loaded after 7.8 s
+- /gratitude-practice-video/: first byte after 5.6 s, loaded after 7.6 s
+- /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/: first byte after 5.9 s, loaded after 7.3 s
+- /industry/technology/: first byte after 4.9 s, loaded after 6.7 s
+- /privacy/washington-consumer-health-data-privacy-policy/: first byte after 4.1 s, loaded after 5.2 s
+- /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/: first byte after 2.8 s, loaded after 5.0 s
+- /privacy/participant-rights/: first byte after 3.8 s, loaded after 4.9 s
+- /industry/public-administration-and-government/: first byte after 2.8 s, loaded after 4.7 s
+- /webinar-status/past/: first byte after 3.4 s, loaded after 4.6 s
+- /insights/insights-downloads-form/: first byte after 2.7 s, loaded after 4.3 s
+- /blog/7/: first byte after 2.7 s, loaded after 4.2 s
+- /accessibility/: first byte after 2.5 s, loaded after 4.2 s
+- /press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/: first byte after 2.9 s, loaded after 4.0 s
+- /privacy/annex-to-eea-and-uk-data-protection-notice/: first byte after 2.3 s, loaded after 3.9 s
+- /blog/compliance-corner/2/: first byte after 2.7 s, loaded after 3.8 s
+- /press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/: first byte after 2.5 s, loaded after 3.6 s
+- /consumer-guide-to-ai-2/: first byte after 2.0 s, loaded after 3.5 s
+- /blog/certified-mental-health-supporter/: first byte after 2.2 s, loaded after 3.5 s
+- /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/: first byte after 2.1 s, loaded after 3.3 s
+- /webinars/supporting-employee-well-being-what-can-you-do-as-a-manager/: first byte after 2.1 s, loaded after 3.3 s
+- /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/: first byte after 2.1 s, loaded after 3.2 s
 
 ### MINOR SITE-24: 1 security header no page sends: unconfirmed (what every free site checker reports)
 
@@ -344,11 +369,11 @@ The crawl followed each of these links and got an error or no answer. Open each 
 
 **Likely fix:** Open each in a browser. If it does not load there either, point the link at where the page lives now, or take it out.
 
-- https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year: no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/
-- https://www.businesswire.com/: no answer in time, asked twice; linked from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/
-- https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data: no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/
-- https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers: no answer in time, asked twice; linked from /blog/caregiving-cliff/
-- https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners: no answer in time, asked twice; linked from /blog/health-at-work-award-winners/
+- https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year: answered 503, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/
+- https://www.businesswire.com/: answered 503, asked twice; linked from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/
+- https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data: answered 503, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/
+- https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers: answered 503, asked twice; linked from /blog/caregiving-cliff/
+- https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners: answered 503, asked twice; linked from /blog/health-at-work-award-winners/
 
 ### Also from the crawl
 

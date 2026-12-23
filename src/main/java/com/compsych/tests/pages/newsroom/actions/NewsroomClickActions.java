@@ -59,15 +59,6 @@ public class NewsroomClickActions {
     }
 
     /**
-     * Clicks the button "Deadline (if applicable): Choose date on calendar". The crawl did not see where it leads, so
-     * this method returns this page without checking it. A story checks where it lands.
-     */
-    public NewsroomPage deadlineIfApplicableChooseDate() {
-        UserActions.click(page, NewsroomElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
-        return new NewsroomPage(page);
-    }
-
-    /**
      * Clicks the button "Submit". The crawl did not see where it leads, so this method returns this page without
      * checking it. A story checks where it lands.
      */

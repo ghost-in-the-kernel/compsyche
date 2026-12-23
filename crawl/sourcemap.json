@@ -2,7 +2,7 @@
   "version": 2,
   "crawl": {
     "file": "crawl/www.compsych.com.crawl.json",
-    "sha256": "61c62aa1669aab31af216c0146b8a2b57537b0ed482191020e3348aafde395a4"
+    "sha256": "7a5de9d98e52dfde24010c6257dde56d19bf78b2998965a382c1613104b33a12"
   },
   "entities": {
     "type:/": {
@@ -2800,34 +2800,6 @@
         }
       ]
     },
-    "control:/newsroom/:DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON": {
-      "kind": "control",
-      "why": "seen on /newsroom/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)",
-      "facts": [
-        "page NewsroomPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-        "page NewsroomPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
-      ],
-      "evidence": [
-        {
-          "url": "https://www.compsych.com/newsroom/",
-          "snapshot": "crawl/pages/newsroom.html"
-        }
-      ],
-      "generated": [
-        {
-          "file": "src/main/java/com/compsych/tests/pages/newsroom/NewsroomElements.java",
-          "line": 74,
-          "fact": "page NewsroomPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-          "why": "seen on /newsroom/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)"
-        },
-        {
-          "file": "src/main/java/com/compsych/tests/pages/newsroom/actions/NewsroomClickActions.java",
-          "line": 65,
-          "fact": "page NewsroomPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
-          "why": "seen on /newsroom/: button \"Deadline (if applicable): Choose date on calendar\""
-        }
-      ]
-    },
     "control:/newsroom/:SUBMIT_BUTTON": {
       "kind": "control",
       "why": "seen on /newsroom/: button \"Submit\"; the crawl trusts its locator (button)",
@@ -2844,13 +2816,13 @@
       "generated": [
         {
           "file": "src/main/java/com/compsych/tests/pages/newsroom/NewsroomElements.java",
-          "line": 77,
+          "line": 74,
           "fact": "page NewsroomPage element SUBMIT_BUTTON role button \"Submit\"",
           "why": "seen on /newsroom/: button \"Submit\"; the crawl trusts its locator (button)"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/newsroom/actions/NewsroomClickActions.java",
-          "line": 74,
+          "line": 65,
           "fact": "page NewsroomPage click submit on SUBMIT_BUTTON",
           "why": "seen on /newsroom/: button \"Submit\""
         }
@@ -2861,7 +2833,7 @@
       "why": "the form \"Name(Required)\" the crawl saw; filled, never sent",
       "facts": [
         "page NewsroomPage task fillNameRequiredForm takes NameRequired enters first, last, email, mediaOutlet, query, deadlineIfApplicable",
-        "page NewsroomPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\""
+        "page NewsroomPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\""
       ],
       "evidence": [
         {
@@ -2879,7 +2851,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/newsroom/NameRequired.java",
           "line": 15,
-          "fact": "page NewsroomPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\"",
+          "fact": "page NewsroomPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\"",
           "why": "the form \"Name(Required)\"'s fields in page order, each sample plausible for its kind"
         }
       ]
@@ -3088,7 +3060,7 @@
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/newsroom/NewsroomElements.java",
-          "line": 114,
+          "line": 111,
           "fact": "page NewsroomPage helper getPressReleaseLink href \"/press-release/\" + name + \"/\" match \"//a[@href=\" + literal(href) + \" or @href=\" + literal(decoded) + \" or (contains(@href, '//') and (substring-after(substring-after(@href, '//'), '/')=\" + literal(tail) + \" or substring-after(substring-after(@href, '//'), '/')=\" + literal(decodedTail) + \"))]\"",
           "why": "seen on /newsroom/: \"ComPsych Launches 22nd Annual Health at Work Awards October 13, 2026\" (https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/); its address holds name"
         }
@@ -9177,7 +9149,7 @@
         "page GuidedImageryVideoPage opens ()",
         "page GuidedImageryVideoPage url-shapes /guided-imagery-video/",
         "page GuidedImageryVideoPage doors read, verify",
-        "page GuidedImageryVideoPage settles 3000",
+        "page GuidedImageryVideoPage settles 3300",
         "page GuidedImageryVideoPage title is \"Guided Imagery Video - ComPsych\""
       ],
       "evidence": [
@@ -9214,7 +9186,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/guidedimageryvideo/GuidedImageryVideoPage.java",
           "line": 96,
-          "fact": "page GuidedImageryVideoPage settles 3000",
+          "fact": "page GuidedImageryVideoPage settles 3300",
           "why": "the median of its pages read, after their load event, the crawl's quiet windows taken out"
         },
         {
@@ -10257,34 +10229,6 @@
         }
       ]
     },
-    "control:/compsych-in-the-news/:DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON": {
-      "kind": "control",
-      "why": "seen on /compsych-in-the-news/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)",
-      "facts": [
-        "page CompsychInTheNewsListPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-        "page CompsychInTheNewsListPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
-      ],
-      "evidence": [
-        {
-          "url": "https://www.compsych.com/compsych-in-the-news/",
-          "snapshot": "crawl/pages/compsych-in-the-news.html"
-        }
-      ],
-      "generated": [
-        {
-          "file": "src/main/java/com/compsych/tests/pages/compsychinthenewslist/CompsychInTheNewsListElements.java",
-          "line": 53,
-          "fact": "page CompsychInTheNewsListPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-          "why": "seen on /compsych-in-the-news/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)"
-        },
-        {
-          "file": "src/main/java/com/compsych/tests/pages/compsychinthenewslist/actions/CompsychInTheNewsListClickActions.java",
-          "line": 26,
-          "fact": "page CompsychInTheNewsListPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
-          "why": "seen on /compsych-in-the-news/: button \"Deadline (if applicable): Choose date on calendar\""
-        }
-      ]
-    },
     "control:/compsych-in-the-news/:SUBMIT_BUTTON": {
       "kind": "control",
       "why": "seen on /compsych-in-the-news/: button \"Submit\"; the crawl trusts its locator (button)",
@@ -10301,13 +10245,13 @@
       "generated": [
         {
           "file": "src/main/java/com/compsych/tests/pages/compsychinthenewslist/CompsychInTheNewsListElements.java",
-          "line": 56,
+          "line": 53,
           "fact": "page CompsychInTheNewsListPage element SUBMIT_BUTTON role button \"Submit\"",
           "why": "seen on /compsych-in-the-news/: button \"Submit\"; the crawl trusts its locator (button)"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/compsychinthenewslist/actions/CompsychInTheNewsListClickActions.java",
-          "line": 35,
+          "line": 26,
           "fact": "page CompsychInTheNewsListPage click submit on SUBMIT_BUTTON",
           "why": "seen on /compsych-in-the-news/: button \"Submit\""
         }
@@ -10318,7 +10262,7 @@
       "why": "the form \"Name(Required)\" the crawl saw; filled, never sent",
       "facts": [
         "page CompsychInTheNewsListPage task fillNameRequiredForm takes NameRequired enters first, last, email, mediaOutlet, query, deadlineIfApplicable",
-        "page CompsychInTheNewsListPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\""
+        "page CompsychInTheNewsListPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\""
       ],
       "evidence": [
         {
@@ -10336,7 +10280,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/compsychinthenewslist/NameRequired.java",
           "line": 16,
-          "fact": "page CompsychInTheNewsListPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\"",
+          "fact": "page CompsychInTheNewsListPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\"",
           "why": "the form \"Name(Required)\"'s fields in page order, each sample plausible for its kind"
         }
       ]
@@ -11083,34 +11027,6 @@
         }
       ]
     },
-    "control:/all-press-releases/:DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON": {
-      "kind": "control",
-      "why": "seen on /all-press-releases/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)",
-      "facts": [
-        "page AllPressReleasesPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-        "page AllPressReleasesPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
-      ],
-      "evidence": [
-        {
-          "url": "https://www.compsych.com/all-press-releases/",
-          "snapshot": "crawl/pages/all-press-releases.html"
-        }
-      ],
-      "generated": [
-        {
-          "file": "src/main/java/com/compsych/tests/pages/allpressreleases/AllPressReleasesElements.java",
-          "line": 50,
-          "fact": "page AllPressReleasesPage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-          "why": "seen on /all-press-releases/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)"
-        },
-        {
-          "file": "src/main/java/com/compsych/tests/pages/allpressreleases/actions/AllPressReleasesClickActions.java",
-          "line": 73,
-          "fact": "page AllPressReleasesPage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
-          "why": "seen on /all-press-releases/: button \"Deadline (if applicable): Choose date on calendar\""
-        }
-      ]
-    },
     "control:/all-press-releases/:SUBMIT_BUTTON": {
       "kind": "control",
       "why": "seen on /all-press-releases/: button \"Submit\"; the crawl trusts its locator (button)",
@@ -11127,13 +11043,13 @@
       "generated": [
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressreleases/AllPressReleasesElements.java",
-          "line": 53,
+          "line": 50,
           "fact": "page AllPressReleasesPage element SUBMIT_BUTTON role button \"Submit\"",
           "why": "seen on /all-press-releases/: button \"Submit\"; the crawl trusts its locator (button)"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressreleases/actions/AllPressReleasesClickActions.java",
-          "line": 82,
+          "line": 73,
           "fact": "page AllPressReleasesPage click submit on SUBMIT_BUTTON",
           "why": "seen on /all-press-releases/: button \"Submit\""
         }
@@ -11144,7 +11060,7 @@
       "why": "the form \"Name(Required)\" the crawl saw; filled, never sent",
       "facts": [
         "page AllPressReleasesPage task fillNameRequiredForm takes NameRequired enters first, last, email, mediaOutlet, query, deadlineIfApplicable",
-        "page AllPressReleasesPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\""
+        "page AllPressReleasesPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\""
       ],
       "evidence": [
         {
@@ -11162,7 +11078,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressreleases/NameRequired.java",
           "line": 15,
-          "fact": "page AllPressReleasesPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\"",
+          "fact": "page AllPressReleasesPage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\"",
           "why": "the form \"Name(Required)\"'s fields in page order, each sample plausible for its kind"
         }
       ]
@@ -11266,7 +11182,7 @@
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressreleases/AllPressReleasesElements.java",
-          "line": 90,
+          "line": 87,
           "fact": "page AllPressReleasesPage helper getPressReleaseLink href \"/press-release/\" + name + \"/\" match \"//a[@href=\" + literal(href) + \" or @href=\" + literal(decoded) + \" or (contains(@href, '//') and (substring-after(substring-after(@href, '//'), '/')=\" + literal(tail) + \" or substring-after(substring-after(@href, '//'), '/')=\" + literal(decodedTail) + \"))]\"",
           "why": "seen on /all-press-releases/: \"ComPsych Launches 22nd Annual Health at Work Awards\" (https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/); its address holds name"
         }
@@ -11294,7 +11210,7 @@
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressreleases/AllPressReleasesElements.java",
-          "line": 103,
+          "line": 100,
           "fact": "page AllPressReleasesPage helper getAllPressReleaseLink href \"/all-press-releases/\" + name + \"/\" match \"//a[@href=\" + literal(href) + \" or @href=\" + literal(decoded) + \" or (contains(@href, '//') and (substring-after(substring-after(@href, '//'), '/')=\" + literal(tail) + \" or substring-after(substring-after(@href, '//'), '/')=\" + literal(decodedTail) + \"))]\"",
           "why": "seen on /all-press-releases/: \"Page 2\" (https://www.compsych.com/all-press-releases/2/); its address holds name"
         }
@@ -11302,7 +11218,7 @@
     },
     "type:/all-press-releases/*": {
       "kind": "type",
-      "why": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]",
+      "why": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]",
       "facts": [
         "page AllPressReleasePage",
         "page AllPressReleasePage opens (name)",
@@ -11330,25 +11246,25 @@
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleasePage.java",
           "line": 43,
           "fact": "page AllPressReleasePage",
-          "why": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
+          "why": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleasePage.java",
           "line": 87,
           "fact": "page AllPressReleasePage opens (name)",
-          "why": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
+          "why": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleasePage.java",
           "line": 54,
           "fact": "page AllPressReleasePage url-shapes /all-press-releases/*",
-          "why": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
+          "why": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleasePage.java",
           "line": 59,
           "fact": "page AllPressReleasePage read /all-press-releases/5/ | /all-press-releases/3/ | /all-press-releases/2/",
-          "why": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
+          "why": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons) [rules: family-by-address; layout-and-some-headings x3]"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleasePage.java",
@@ -11574,34 +11490,6 @@
         }
       ]
     },
-    "control:/all-press-releases/*:DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON": {
-      "kind": "control",
-      "why": "seen on /all-press-releases/5/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)",
-      "facts": [
-        "page AllPressReleasePage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-        "page AllPressReleasePage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
-      ],
-      "evidence": [
-        {
-          "url": "https://www.compsych.com/all-press-releases/5/",
-          "snapshot": "crawl/pages/all-press-releases/5.html"
-        }
-      ],
-      "generated": [
-        {
-          "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleaseElements.java",
-          "line": 59,
-          "fact": "page AllPressReleasePage element DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON xpath //button[@id='datepicker_toggle_input_4_6']",
-          "why": "seen on /all-press-releases/5/: button \"Deadline (if applicable): Choose date on calendar\"; the crawl trusts its locator (button)"
-        },
-        {
-          "file": "src/main/java/com/compsych/tests/pages/allpressrelease/actions/AllPressReleaseClickActions.java",
-          "line": 80,
-          "fact": "page AllPressReleasePage click deadlineIfApplicableChooseDate on DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
-          "why": "seen on /all-press-releases/5/: button \"Deadline (if applicable): Choose date on calendar\""
-        }
-      ]
-    },
     "control:/all-press-releases/*:SUBMIT_BUTTON": {
       "kind": "control",
       "why": "seen on /all-press-releases/5/: button \"Submit\"; the crawl trusts its locator (button)",
@@ -11618,13 +11506,13 @@
       "generated": [
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleaseElements.java",
-          "line": 62,
+          "line": 59,
           "fact": "page AllPressReleasePage element SUBMIT_BUTTON role button \"Submit\"",
           "why": "seen on /all-press-releases/5/: button \"Submit\"; the crawl trusts its locator (button)"
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/actions/AllPressReleaseClickActions.java",
-          "line": 89,
+          "line": 80,
           "fact": "page AllPressReleasePage click submit on SUBMIT_BUTTON",
           "why": "seen on /all-press-releases/5/: button \"Submit\""
         }
@@ -11635,7 +11523,7 @@
       "why": "the form \"Name(Required)\" the crawl saw; filled, never sent",
       "facts": [
         "page AllPressReleasePage task fillNameRequiredForm takes NameRequired enters first, last, email, mediaOutlet, query, deadlineIfApplicable",
-        "page AllPressReleasePage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\""
+        "page AllPressReleasePage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\""
       ],
       "evidence": [
         {
@@ -11661,7 +11549,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/NameRequired.java",
           "line": 15,
-          "fact": "page AllPressReleasePage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"Test Deadline (if applicable)\"",
+          "fact": "page AllPressReleasePage record NameRequired first=\"Test First\" last=\"Test Last\" email=\"test@example.com\" mediaOutlet=\"Test Media Outlet\" query=\"A test from the suite: please ignore.\" deadlineIfApplicable=\"01/15/2030\"",
           "why": "the form \"Name(Required)\"'s fields in page order, each sample plausible for its kind"
         }
       ]
@@ -11803,7 +11691,7 @@
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleaseElements.java",
-          "line": 99,
+          "line": 96,
           "fact": "page AllPressReleasePage helper getPressReleaseLink href \"/press-release/\" + name + \"/\" match \"//a[@href=\" + literal(href) + \" or @href=\" + literal(decoded) + \" or (contains(@href, '//') and (substring-after(substring-after(@href, '//'), '/')=\" + literal(tail) + \" or substring-after(substring-after(@href, '//'), '/')=\" + literal(decodedTail) + \"))]\"",
           "why": "seen on /all-press-releases/5/: \"Crisis Counseling Related to Shootings Increased 300 Percent from 2015 to 2017,…\" (https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/); its address holds name"
         }
@@ -11831,7 +11719,7 @@
         },
         {
           "file": "src/main/java/com/compsych/tests/pages/allpressrelease/AllPressReleaseElements.java",
-          "line": 112,
+          "line": 109,
           "fact": "page AllPressReleasePage helper getAllPressReleaseLink href \"/all-press-releases/\" + name + \"/\" match \"//a[@href=\" + literal(href) + \" or @href=\" + literal(decoded) + \" or (contains(@href, '//') and (substring-after(substring-after(@href, '//'), '/')=\" + literal(tail) + \" or substring-after(substring-after(@href, '//'), '/')=\" + literal(decodedTail) + \"))]\"",
           "why": "seen on /all-press-releases/5/: \"Page 2\" (https://www.compsych.com/all-press-releases/2/); its address holds name"
         }
@@ -11866,7 +11754,7 @@
         "page GratitudePracticeVideoPage opens ()",
         "page GratitudePracticeVideoPage url-shapes /gratitude-practice-video/",
         "page GratitudePracticeVideoPage doors read, verify",
-        "page GratitudePracticeVideoPage settles 3000",
+        "page GratitudePracticeVideoPage settles 3300",
         "page GratitudePracticeVideoPage title is \"Gratitude Practice Video - ComPsych\""
       ],
       "evidence": [
@@ -11903,7 +11791,7 @@
         {
           "file": "src/main/java/com/compsych/tests/pages/gratitudepracticevideo/GratitudePracticeVideoPage.java",
           "line": 98,
-          "fact": "page GratitudePracticeVideoPage settles 3000",
+          "fact": "page GratitudePracticeVideoPage settles 3300",
           "why": "the median of its pages read, after their load event, the crawl's quiet windows taken out"
         },
         {
@@ -16073,9 +15961,9 @@
     },
     "test:menu:header:/services/mental-health-and-well-being-programs": {
       "kind": "test",
-      "why": "the header link \"Mental health & cwell-being programs\", inside a dropdown: opened, then followed",
+      "why": "the header link \"Mental health & cwell-being programs\", hidden, and nothing that opens it was seen: its address is asked",
       "facts": [
-        "test menu dropdown HomePage() mentalHealthCwellBeingPrograms then loaded"
+        "test menu answer /services/mental-health-and-well-being-programs or landing on /services/mental-health-and-well-being-programs/"
       ],
       "evidence": [
         {
@@ -16086,17 +15974,17 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 71,
-          "fact": "test menu dropdown HomePage() mentalHealthCwellBeingPrograms then loaded",
-          "why": "the header link \"Mental health & cwell-being programs\", inside a dropdown: opened, then followed"
+          "line": 95,
+          "fact": "test menu answer /services/mental-health-and-well-being-programs or landing on /services/mental-health-and-well-being-programs/",
+          "why": "the header link \"Mental health & cwell-being programs\", hidden, and nothing that opens it was seen: its address is asked"
         }
       ]
     },
     "test:menu:header:/services/organizational-resiliency": {
       "kind": "test",
-      "why": "the header link \"Organizational resiliency\", inside a dropdown: opened, then followed",
+      "why": "the header link \"Organizational resiliency\", hidden, and nothing that opens it was seen: its address is asked",
       "facts": [
-        "test menu dropdown HomePage() organizationalResiliency then loaded"
+        "test menu answer /services/organizational-resiliency or landing on /services/organizational-resiliency/"
       ],
       "evidence": [
         {
@@ -16107,17 +15995,17 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 79,
-          "fact": "test menu dropdown HomePage() organizationalResiliency then loaded",
-          "why": "the header link \"Organizational resiliency\", inside a dropdown: opened, then followed"
+          "line": 104,
+          "fact": "test menu answer /services/organizational-resiliency or landing on /services/organizational-resiliency/",
+          "why": "the header link \"Organizational resiliency\", hidden, and nothing that opens it was seen: its address is asked"
         }
       ]
     },
     "test:menu:header:/services/health-navigation-and-advocacy": {
       "kind": "test",
-      "why": "the header link \"Health navigation and advocacy\", inside a dropdown: opened, then followed",
+      "why": "the header link \"Health navigation and advocacy\", hidden, and nothing that opens it was seen: its address is asked",
       "facts": [
-        "test menu dropdown HomePage() healthNavigationAndAdvocacy then loaded"
+        "test menu answer /services/health-navigation-and-advocacy or landing on /services/health-navigation-and-advocacy/"
       ],
       "evidence": [
         {
@@ -16128,17 +16016,17 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 88,
-          "fact": "test menu dropdown HomePage() healthNavigationAndAdvocacy then loaded",
-          "why": "the header link \"Health navigation and advocacy\", inside a dropdown: opened, then followed"
+          "line": 112,
+          "fact": "test menu answer /services/health-navigation-and-advocacy or landing on /services/health-navigation-and-advocacy/",
+          "why": "the header link \"Health navigation and advocacy\", hidden, and nothing that opens it was seen: its address is asked"
         }
       ]
     },
     "test:menu:header:/services/global-organizational-support": {
       "kind": "test",
-      "why": "the header link \"Global support & response\", inside a dropdown: opened, then followed",
+      "why": "the header link \"Global support & response\", hidden, and nothing that opens it was seen: its address is asked",
       "facts": [
-        "test menu dropdown HomePage() globalSupportResponse then loaded"
+        "test menu answer /services/global-organizational-support, never read: a redirect is noted"
       ],
       "evidence": [
         {
@@ -16149,9 +16037,9 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 98,
-          "fact": "test menu dropdown HomePage() globalSupportResponse then loaded",
-          "why": "the header link \"Global support & response\", inside a dropdown: opened, then followed"
+          "line": 120,
+          "fact": "test menu answer /services/global-organizational-support, never read: a redirect is noted",
+          "why": "the header link \"Global support & response\", hidden, and nothing that opens it was seen: its address is asked"
         }
       ]
     },
@@ -16170,7 +16058,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 106,
+          "line": 69,
           "fact": "test menu dropdown HomePage() blogComplianceCornerList then loaded",
           "why": "the header link \"Compliance Corner\", inside a dropdown: opened, then followed"
         }
@@ -16178,9 +16066,9 @@
     },
     "test:menu:header:/services/work-life-services": {
       "kind": "test",
-      "why": "the header link \"Work-life-services\", inside a dropdown: opened, then followed",
+      "why": "the header link \"Work-life-services\", hidden, and nothing that opens it was seen: its address is asked",
       "facts": [
-        "test menu dropdown HomePage() workLifeServices then loaded"
+        "test menu answer /services/work-life-services or landing on /services/work-life-services/"
       ],
       "evidence": [
         {
@@ -16191,9 +16079,9 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 114,
-          "fact": "test menu dropdown HomePage() workLifeServices then loaded",
-          "why": "the header link \"Work-life-services\", inside a dropdown: opened, then followed"
+          "line": 128,
+          "fact": "test menu answer /services/work-life-services or landing on /services/work-life-services/",
+          "why": "the header link \"Work-life-services\", hidden, and nothing that opens it was seen: its address is asked"
         }
       ]
     },
@@ -16212,7 +16100,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 122,
+          "line": 77,
           "fact": "test menu dropdown HomePage() webinars then loaded",
           "why": "the header link \"Webinars\", inside a dropdown: opened, then followed"
         }
@@ -16233,7 +16121,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 130,
+          "line": 85,
           "fact": "test menu dropdown HomePage() events then loaded",
           "why": "the header link \"Events\", inside a dropdown: opened, then followed"
         }
@@ -16422,7 +16310,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/MenuTest.java",
-          "line": 138,
+          "line": 136,
           "fact": "test menu answer /",
           "why": "the header link \"/\", hidden, and nothing that opens it was seen: its address is asked"
         }
@@ -16432,7 +16320,7 @@
       "kind": "test",
       "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent",
       "facts": [
-        "test form NewsroomPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
+        "test form NewsroomPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON"
       ],
       "evidence": [
         {
@@ -16444,7 +16332,7 @@
         {
           "file": "src/test/java/com/compsych/tests/framework/GeneratedSmokeTest.java",
           "line": 541,
-          "fact": "test form NewsroomPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
+          "fact": "test form NewsroomPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON",
           "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent"
         }
       ]
@@ -16453,7 +16341,7 @@
       "kind": "test",
       "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent",
       "facts": [
-        "test form CompsychInTheNewsListPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
+        "test form CompsychInTheNewsListPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON"
       ],
       "evidence": [
         {
@@ -16465,7 +16353,7 @@
         {
           "file": "src/test/java/com/compsych/tests/framework/GeneratedSmokeTest.java",
           "line": 556,
-          "fact": "test form CompsychInTheNewsListPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
+          "fact": "test form CompsychInTheNewsListPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON",
           "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent"
         }
       ]
@@ -16474,7 +16362,7 @@
       "kind": "test",
       "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent",
       "facts": [
-        "test form AllPressReleasesPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
+        "test form AllPressReleasesPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON"
       ],
       "evidence": [
         {
@@ -16486,7 +16374,7 @@
         {
           "file": "src/test/java/com/compsych/tests/framework/GeneratedSmokeTest.java",
           "line": 571,
-          "fact": "test form AllPressReleasesPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
+          "fact": "test form AllPressReleasesPage() empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON",
           "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent"
         }
       ]
@@ -16495,7 +16383,7 @@
       "kind": "test",
       "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent",
       "facts": [
-        "test form AllPressReleasePage(\"5\") empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON"
+        "test form AllPressReleasePage(\"5\") empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON"
       ],
       "evidence": [
         {
@@ -16515,7 +16403,7 @@
         {
           "file": "src/test/java/com/compsych/tests/framework/GeneratedSmokeTest.java",
           "line": 586,
-          "fact": "test form AllPressReleasePage(\"5\") empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON",
+          "fact": "test form AllPressReleasePage(\"5\") empty FIRST_INPUT, LAST_INPUT, EMAIL_INPUT, MEDIA_OUTLET_INPUT, QUERY_INPUT, DEADLINE_IF_APPLICABLE_INPUT shows SUBMIT_BUTTON",
           "why": "the form \"Name(Required)\" the crawl saw: shown and empty; nothing typed or sent"
         }
       ]
@@ -17729,7 +17617,7 @@
       "generated": [
         {
           "file": ".github/workflows/suite.yml",
-          "line": 45,
+          "line": 46,
           "fact": "ci github quick http,smoke in chromium, started on manual",
           "why": "on every push and pull request: the link report and every page type opening, in one browser"
         }
@@ -17761,7 +17649,7 @@
       "generated": [
         {
           "file": ".github/workflows/suite.yml",
-          "line": 73,
+          "line": 75,
           "fact": "ci github full chromium,firefox nightly never",
           "why": "when started by hand: every test, in each browser (no nightly run)"
         }
@@ -17793,7 +17681,7 @@
       "generated": [
         {
           "file": ".gitlab-ci.yml",
-          "line": 31,
+          "line": 32,
           "fact": "ci gitlab quick http,smoke in chromium, started on manual",
           "why": "on every push and pull request: the link report and every page type opening, in one browser"
         }
@@ -17809,7 +17697,7 @@
       "generated": [
         {
           "file": ".gitlab-ci.yml",
-          "line": 56,
+          "line": 58,
           "fact": "ci gitlab full chromium,firefox nightly never",
           "why": "when started by hand: every test, in each browser (no nightly run)"
         }
@@ -17825,7 +17713,7 @@
       "generated": [
         {
           "file": ".gitlab-ci.yml",
-          "line": 135,
+          "line": 137,
           "fact": "ci gitlab audit in chromium",
           "why": "the audit's items asked again: a pipeline of its own, started by a person, in one browser, never on a push, a timer or the full run"
         }
@@ -17841,7 +17729,7 @@
       "generated": [
         {
           "file": "azure-pipelines.yml",
-          "line": 40,
+          "line": 41,
           "fact": "ci azure quick http,smoke in chromium, started on manual",
           "why": "on every push and pull request: the link report and every page type opening, in one browser"
         }
@@ -17857,7 +17745,7 @@
       "generated": [
         {
           "file": "azure-pipelines.yml",
-          "line": 74,
+          "line": 76,
           "fact": "ci azure full chromium,firefox nightly never",
           "why": "when started by hand: every test, in each browser (no nightly run)"
         }
@@ -18519,6 +18407,22 @@
         }
       ]
     },
+    "audit:SITE-07-464b2d31": {
+      "kind": "audit",
+      "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected",
+      "facts": [
+        "audit SITE-07-464b2d31 \"<a href=\\\"https://www.mensjournal.com/health-fitness/registe…\" \"SITE-07 <a href=\\\"https://www.mensjournal.com/health-fitness/registe… has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.mensjournal.com/health-fitness/registe…; on /newsroom/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
+          "line": 58,
+          "fact": "audit SITE-07-464b2d31 \"<a href=\\\"https://www.mensjournal.com/health-fitness/registe…\" \"SITE-07 <a href=\\\"https://www.mensjournal.com/health-fitness/registe… has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.mensjournal.com/health-fitness/registe…; on /newsroom/",
+          "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
+        }
+      ]
+    },
     "audit:SITE-07-54bb9077": {
       "kind": "audit",
       "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected",
@@ -18529,25 +18433,25 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 58,
+          "line": 71,
           "fact": "audit SITE-07-54bb9077 \"<a href=\\\"https://www.compsych.com/webinars/from-the-field-t…\" \"SITE-07 <a href=\\\"https://www.compsych.com/webinars/from-the-field-t… has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.compsych.com/webinars/from-the-field-t…; on /webinar-status/past/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
       ]
     },
-    "audit:SITE-07-6970cabf": {
+    "audit:SITE-07-6ba86d96": {
       "kind": "audit",
-      "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected",
+      "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected",
       "facts": [
-        "audit SITE-07-6970cabf \"<a href=\\\"https://www.compsych.com\\\">\" \"SITE-07 <a href=\\\"https://www.compsych.com\\\"> has nothing for a screen reader to say (on 122 pages)\": markup unnamed <a href=\"https://www.compsych.com\">; on / /cookie-policy/ /about-us/; of 122; softer"
+        "audit SITE-07-6ba86d96 \"<a href=\\\"https://www.compsych.com/blog/financial-wellness/\\\">\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/financial-wellness/\\\"> has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.compsych.com/blog/financial-wellness/\">; on /blog/certified-mental-health-supporter/"
       ],
       "evidence": [],
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 69,
-          "fact": "audit SITE-07-6970cabf \"<a href=\\\"https://www.compsych.com\\\">\" \"SITE-07 <a href=\\\"https://www.compsych.com\\\"> has nothing for a screen reader to say (on 122 pages)\": markup unnamed <a href=\"https://www.compsych.com\">; on / /cookie-policy/ /about-us/; of 122; softer",
-          "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
+          "line": 84,
+          "fact": "audit SITE-07-6ba86d96 \"<a href=\\\"https://www.compsych.com/blog/financial-wellness/\\\">\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/financial-wellness/\\\"> has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.compsych.com/blog/financial-wellness/\">; on /blog/certified-mental-health-supporter/",
+          "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
       ]
     },
@@ -18555,14 +18459,14 @@
       "kind": "audit",
       "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected",
       "facts": [
-        "audit SITE-07-6c8e1f5f \"<a href=\\\"https://www.compsych.com/blog/compliance-corner-a-…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader to say (on 26 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/compliance-corner-a-…; on /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/ /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/ /blog/compliance-corner-ada-job-reassignment/; of 26; softer"
+        "audit SITE-07-6c8e1f5f \"<a href=\\\"https://www.compsych.com/blog/compliance-corner-a-…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader to say (on 34 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/compliance-corner-a-…; on /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/ /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/ /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/; of 34; softer"
       ],
       "evidence": [],
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 82,
-          "fact": "audit SITE-07-6c8e1f5f \"<a href=\\\"https://www.compsych.com/blog/compliance-corner-a-…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader to say (on 26 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/compliance-corner-a-…; on /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/ /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/ /blog/compliance-corner-ada-job-reassignment/; of 26; softer",
+          "line": 97,
+          "fact": "audit SITE-07-6c8e1f5f \"<a href=\\\"https://www.compsych.com/blog/compliance-corner-a-…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader to say (on 34 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/compliance-corner-a-…; on /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/ /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/ /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/; of 34; softer",
           "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
         }
       ]
@@ -18577,7 +18481,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 95,
+          "line": 110,
           "fact": "audit SITE-07-7bc612cd \"<a href=\\\"mailto:hmoyer@compsych.com\\\">\" \"SITE-07 <a href=\\\"mailto:hmoyer@compsych.com\\\"> has nothing for a screen reader to say\": markup unnamed <a href=\"mailto:hmoyer@compsych.com\">; on /contact-us/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
@@ -18593,7 +18497,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 105,
+          "line": 120,
           "fact": "audit SITE-07-7dd545d2 \"<button class=\\\"cursor-pointer\\\">\" \"SITE-07 <button class=\\\"cursor-pointer\\\"> has nothing for a screen reader to say\": markup unnamed <button class=\"cursor-pointer\">; on /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
@@ -18609,7 +18513,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 118,
+          "line": 133,
           "fact": "audit SITE-07-8cd334d8 \"<a href=\\\"https://www.compsych.com/blog/k-12-employee-well-b…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/k-12-employee-well-b… has nothing for a screen reader to say (on 34 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/k-12-employee-well-b…; on /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/ /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/ /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/; of 34; softer",
           "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
         }
@@ -18625,7 +18529,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 131,
+          "line": 146,
           "fact": "audit SITE-07-9fb6ea18 \"<a href=\\\"/insights-downloads-form?*\" \"SITE-07 <a href=\\\"/insights-downloads-form?* has nothing for a screen reader to say (on 2 pages)\": markup unnamed <a href=\"/insights-downloads-form?*; on /insights/ /insights/all-insights/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
@@ -18641,7 +18545,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 144,
+          "line": 159,
           "fact": "audit SITE-07-aca55229 \"<a href=\\\"https://www.cnbc.com/2026/08/20/gatekeeping-bots-p…\" \"SITE-07 <a href=\\\"https://www.cnbc.com/2026/08/20/gatekeeping-bots-p… has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.cnbc.com/2026/08/20/gatekeeping-bots-p…; on /newsroom/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
@@ -18657,7 +18561,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 157,
+          "line": 172,
           "fact": "audit SITE-07-b5410a7e \"<a href=\\\"https://www.realsimple.com/after-dinner-habits-tha…\" \"SITE-07 <a href=\\\"https://www.realsimple.com/after-dinner-habits-tha… has nothing for a screen reader to say\": markup unnamed <a href=\"https://www.realsimple.com/after-dinner-habits-tha…; on /newsroom/",
           "why": "the crawl found it (SITE-07); a test re-checks it firmly, and the ledger says what is expected"
         }
@@ -18673,8 +18577,24 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 170,
+          "line": 185,
           "fact": "audit SITE-07-ba00d5e8 \"<a href=\\\"https://www.shrm.org/topics-tools/news/benefits-co…\" \"SITE-07 <a href=\\\"https://www.shrm.org/topics-tools/news/benefits-co… has nothing for a screen reader to say (on 9 pages)\": markup unnamed <a href=\"https://www.shrm.org/topics-tools/news/benefits-co…; on /newsroom/ /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/ /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/; of 9; softer",
+          "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
+        }
+      ]
+    },
+    "audit:SITE-07-ccb02b88": {
+      "kind": "audit",
+      "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected",
+      "facts": [
+        "audit SITE-07-ccb02b88 \"<a href=\\\"https://www.compsych.com/blog/certified-mental-hea…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/certified-mental-hea… has nothing for a screen reader to say (on 25 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/certified-mental-hea…; on /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/ /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/ /blog/compliance-corner-ada-job-reassignment/; of 25; softer"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
+          "line": 201,
+          "fact": "audit SITE-07-ccb02b88 \"<a href=\\\"https://www.compsych.com/blog/certified-mental-hea…\" \"SITE-07 <a href=\\\"https://www.compsych.com/blog/certified-mental-hea… has nothing for a screen reader to say (on 25 pages)\": markup unnamed <a href=\"https://www.compsych.com/blog/certified-mental-hea…; on /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/ /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/ /blog/compliance-corner-ada-job-reassignment/; of 25; softer",
           "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
         }
       ]
@@ -18689,7 +18609,7 @@
       "generated": [
         {
           "file": "src/test/java/com/compsych/tests/cases/audit/Site07AuditTest.java",
-          "line": 186,
+          "line": 216,
           "fact": "audit SITE-07-d7c51255 \"<a href=\\\"https://www.linkedin.com/shareArticle?*\" \"SITE-07 <a href=\\\"https://www.linkedin.com/shareArticle?* has nothing for a screen reader to say (on 49 pages)\": markup unnamed <a href=\"https://www.linkedin.com/shareArticle?*; on /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/ /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/ /press-release/compsych-corp-announces-2022-health-at-work-award-winners/; of 49; softer",
           "why": "the crawl found it (SITE-07); a test re-checks it softly, and the ledger says what is expected"
         }
@@ -20464,8 +20384,8 @@
       "evidence": [],
       "generated": [
         {
-          "file": "src/test/java/com/compsych/tests/cases/signin/UserSignInTest.java",
-          "line": 28,
+          "file": "src/test/java/com/compsych/tests/framework/GeneratedSmokeTest.java",
+          "line": 83,
           "fact": "tests switch disabled false",
           "why": "every test carries a boolean disabled, written false: flipped to true, the test is skipped, never passed; a rebuild writes it false again"
         }
@@ -22983,6 +22903,22 @@
         }
       ]
     },
+    "test:external:https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year": {
+      "kind": "test",
+      "why": "it answered 503 after the crawl: already broken, listed as known",
+      "facts": [
+        "test external link https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year was 503 broken from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/resources/link-report/external.tsv",
+          "line": 26,
+          "fact": "test external link https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year was 503 broken from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
+          "why": "it answered 503 after the crawl: already broken, listed as known"
+        }
+      ]
+    },
     "test:external:https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/compliance-corner-remember-the-importance-of-interactive-process/": {
       "kind": "test",
       "why": "it answered 200 after the crawl; the link report fails when it is gone",
@@ -22993,7 +22929,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 26,
+          "line": 27,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/compliance-corner-remember-the-importance-of-interactive-process/ was 200 alive from /blog/compliance-corner-remember-the-importance-of-interactive-process/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23009,7 +22945,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 27,
+          "line": 28,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/creating-mental-health-or-well-being-champion-program/ was 200 alive from /blog/creating-mental-health-or-well-being-champion-program/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23025,7 +22961,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 28,
+          "line": 29,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/circadian-health/ was 200 alive from /blog/circadian-health/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23041,7 +22977,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 29,
+          "line": 30,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/four-strategies-to-beat-holiday-stress/ was 200 alive from /blog/four-strategies-to-beat-holiday-stress/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23057,7 +22993,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 30,
+          "line": 31,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/ was 200 alive from /blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23073,7 +23009,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 31,
+          "line": 32,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/maternity-and-parental-leave-programs-part-1/ was 200 alive from /blog/maternity-and-parental-leave-programs-part-1/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23089,7 +23025,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 32,
+          "line": 33,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/caregiving-cliff/ was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23105,7 +23041,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 33,
+          "line": 34,
           "fact": "test external link https://www.guardianlife.com/reports/caregiving-in-america was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23121,7 +23057,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 34,
+          "line": 35,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/celebrating-world-mental-health-day/ was 200 alive from /blog/celebrating-world-mental-health-day/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23137,7 +23073,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 35,
+          "line": 36,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/increase-employee-engagement-with-well-being-coaching/ was 200 alive from /blog/increase-employee-engagement-with-well-being-coaching/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23153,7 +23089,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 36,
+          "line": 37,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/health-at-work-award-winners/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23169,7 +23105,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 37,
+          "line": 38,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/supporting-retail-workers/ was 200 alive from /blog/supporting-retail-workers/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23185,7 +23121,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 38,
+          "line": 39,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/now-and-then-the-world-in-1984-vs-2024/ was 200 alive from /blog/now-and-then-the-world-in-1984-vs-2024/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23201,7 +23137,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 39,
+          "line": 40,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/empowered-leadership-coaching-experience/ was 200 alive from /blog/empowered-leadership-coaching-experience/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23217,7 +23153,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 40,
+          "line": 41,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/on-site-services/ was 200 alive from /blog/on-site-services/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23233,7 +23169,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 41,
+          "line": 42,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/stay-active-winter/ was 200 alive from /blog/stay-active-winter/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23249,7 +23185,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 42,
+          "line": 43,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/ was 200 alive from /press-release/u-s-employees-biggest-covid-19-fear-is-related-to-the-economy-jobs/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23265,7 +23201,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 43,
+          "line": 44,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/ was 200 alive from /press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23281,7 +23217,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 44,
+          "line": 45,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/more-employers-contemplate-mandating-vaccinations-and-masks-as-delta-variant-cases-and-fears-increase/ was 200 alive from /press-release/more-employers-contemplate-mandating-vaccinations-and-masks-as-delta-variant-cases-and-fears-increase/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23297,7 +23233,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 45,
+          "line": 46,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/compsych-in-the-news/9-gratitude-exercises-to-help-you-reflect-on-this-year-start-the-next/ was 200 alive from /compsych-in-the-news/9-gratitude-exercises-to-help-you-reflect-on-this-year-start-the-next/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23313,7 +23249,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 46,
+          "line": 47,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/ was 200 alive from /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23329,7 +23265,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 47,
+          "line": 48,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/empowering-workplaces-through-learning/ was 200 alive from /blog/empowering-workplaces-through-learning/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23345,7 +23281,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 48,
+          "line": 49,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/ was 200 alive from /press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23361,7 +23297,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 49,
+          "line": 50,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/ was 200 alive from /compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23377,7 +23313,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 50,
+          "line": 51,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/compsych-launches-22nd-annual-health-at-work-awards/ was 200 alive from /press-release/compsych-launches-22nd-annual-health-at-work-awards/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23393,7 +23329,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 51,
+          "line": 52,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/certified-mental-health-supporter/ was 200 alive from /blog/certified-mental-health-supporter/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23409,7 +23345,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 52,
+          "line": 53,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/employee-mental-health-issues-intensify/ was 200 alive from /press-release/employee-mental-health-issues-intensify/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23425,7 +23361,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 53,
+          "line": 54,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/ was 200 alive from /compsych-in-the-news/taking-a-mental-health-leave-from-work-is-an-option-most-people-dont-know-about/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23441,7 +23377,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 54,
+          "line": 55,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/compsych-named-inc-2024-best-in-business-mental-health-honoree/ was 200 alive from /press-release/compsych-named-inc-2024-best-in-business-mental-health-honoree/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23457,7 +23393,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 55,
+          "line": 56,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/blog-interpreting-fmla-claims/ was 200 alive from /blog/blog-interpreting-fmla-claims/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23473,7 +23409,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 56,
+          "line": 57,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/ was 200 alive from /press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23489,7 +23425,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 57,
+          "line": 58,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/compsych-in-the-news/why-you-feel-so-compelled-to-make-resolutions-every-single-year-even-if-you-fail/ was 200 alive from /compsych-in-the-news/why-you-feel-so-compelled-to-make-resolutions-every-single-year-even-if-you-fail/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23505,7 +23441,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 58,
+          "line": 59,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/ was 200 alive from /press-release/compsych-data-uncovers-a-new-normal-in-the-covid-19-pandemic/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23521,7 +23457,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 59,
+          "line": 60,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/parential-leave-programs-part-2/ was 200 alive from /blog/parential-leave-programs-part-2/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23537,7 +23473,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 60,
+          "line": 61,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/compsych-in-the-news/navigating-intermittent-leaves-4-key-strategies-to-stay-compliant/ was 200 alive from /compsych-in-the-news/navigating-intermittent-leaves-4-key-strategies-to-stay-compliant/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23553,7 +23489,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 61,
+          "line": 62,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/new-compsych-report-available-the-pandemics-effect-on-fmla-ada-a-perfect-storm-of-changing-rules/ was 200 alive from /press-release/new-compsych-report-available-the-pandemics-effect-on-fmla-ada-a-perfect-storm-of-changing-rules/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23569,7 +23505,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 62,
+          "line": 63,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/complete-behavioral-health/ was 200 alive from /blog/complete-behavioral-health/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23585,7 +23521,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 63,
+          "line": 64,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/blog/trends-bht/ was 200 alive from /blog/trends-bht/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23601,7 +23537,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 64,
+          "line": 65,
           "fact": "test external link https://www.linkedin.com/shareArticle?mini=true&url=https://www.compsych.com/press-release/depression-cases-explode-among-young-people-and-women-according-to-new-compsych-data/ was 200 alive from /press-release/depression-cases-explode-among-young-people-and-women-according-to-new-compsych-data/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23617,7 +23553,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 65,
+          "line": 66,
           "fact": "test external link https://www.google.com/intl/en/policies/privacy/key-terms/ was 200 alive from /cookie-policy/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23633,7 +23569,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 66,
+          "line": 67,
           "fact": "test external link http://compsych.com/ was 200 alive from /careers/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23649,7 +23585,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 67,
+          "line": 68,
           "fact": "test external link https://lp.compsych.com/contact-us-absence was 200 alive from /contact-us/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23665,7 +23601,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 68,
+          "line": 69,
           "fact": "test external link https://providers.compsych.com/providers/login/login.xhtml was 200 alive from /contact-us/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23681,7 +23617,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 69,
+          "line": 70,
           "fact": "test external link https://lp.compsych.com/compsych-global-guidance was 200 alive from /services/global-organizational-support/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23697,9 +23633,25 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 70,
+          "line": 71,
           "fact": "test external link https://www.edoeb.admin.ch/ was 200 alive from /privacy/switzerland-data-protection-notice/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
+        }
+      ]
+    },
+    "test:external:https://www.businesswire.com/": {
+      "kind": "test",
+      "why": "it answered 503 after the crawl: already broken, listed as known",
+      "facts": [
+        "test external link https://www.businesswire.com/ was 503 broken from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/resources/link-report/external.tsv",
+          "line": 72,
+          "fact": "test external link https://www.businesswire.com/ was 503 broken from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
+          "why": "it answered 503 after the crawl: already broken, listed as known"
         }
       ]
     },
@@ -23713,7 +23665,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 71,
+          "line": 73,
           "fact": "test external link https://www.mercommawards.com/astrid/awardWinners/categoryWinners.htm was 200 alive from /press-release/compsych-unveils-refreshed-brand-dedicated-to-igniting-human-potential-in-workplaces-worldwide/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23721,17 +23673,17 @@
     },
     "test:external:https://www.linkedin.com/company/compsych/jobs": {
       "kind": "test",
-      "why": "it answered 200 after the crawl; the link report fails when it is gone",
+      "why": "it answered 999: the site keeps test tools out, so the link report lists it and judges nothing",
       "facts": [
-        "test external link https://www.linkedin.com/company/compsych/jobs was 200 alive from /applications-are-temporarily-unavailable/"
+        "test external link https://www.linkedin.com/company/compsych/jobs was 999 barred from /applications-are-temporarily-unavailable/"
       ],
       "evidence": [],
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 72,
-          "fact": "test external link https://www.linkedin.com/company/compsych/jobs was 200 alive from /applications-are-temporarily-unavailable/",
-          "why": "it answered 200 after the crawl; the link report fails when it is gone"
+          "line": 74,
+          "fact": "test external link https://www.linkedin.com/company/compsych/jobs was 999 barred from /applications-are-temporarily-unavailable/",
+          "why": "it answered 999: the site keeps test tools out, so the link report lists it and judges nothing"
         }
       ]
     },
@@ -23745,7 +23697,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 73,
+          "line": 75,
           "fact": "test external link https://www.linkedin.com/company/compsych was 999 barred from /applications-are-temporarily-unavailable/",
           "why": "it answered 999: the site keeps test tools out, so the link report lists it and judges nothing"
         }
@@ -23761,7 +23713,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 74,
+          "line": 76,
           "fact": "test external link https://lp.compsych.com/canadian-mental-health-and-well-being-support was 200 alive from /region/canada-north-america/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23777,7 +23729,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 75,
+          "line": 77,
           "fact": "test external link https://lp.compsych.com/compsych-global-guidance/ca was 200 alive from /region/canada-north-america/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23793,7 +23745,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 76,
+          "line": 78,
           "fact": "test external link https://fortune.com/company/olympic-steel/ was 200 alive from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23809,7 +23761,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 77,
+          "line": 79,
           "fact": "test external link https://www.nbcnews.com/sports/olympics/simone-biles-team-usa-gymnastics-wins-gold-medal-rcna164155 was 200 alive from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23825,9 +23777,25 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 78,
+          "line": 80,
           "fact": "test external link https://www.today.com/news/paris-olympics/live-blog/olympics-gymnastics-final-simone-biles-suni-lee-live-updates-rcna164472 was 200 alive from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
+        }
+      ]
+    },
+    "test:external:https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data": {
+      "kind": "test",
+      "why": "it answered 503 after the crawl: already broken, listed as known",
+      "facts": [
+        "test external link https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data was 503 broken from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/resources/link-report/external.tsv",
+          "line": 81,
+          "fact": "test external link https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data was 503 broken from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "why": "it answered 503 after the crawl: already broken, listed as known"
         }
       ]
     },
@@ -23841,7 +23809,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 79,
+          "line": 82,
           "fact": "test external link https://www.aetnainternational.com/en/about-us/explore/future-health/employee-perceptions-mental-health-physical-health-workplace.html was 404 broken from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 404 after the crawl: already broken, listed as known"
         }
@@ -23857,7 +23825,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 80,
+          "line": 83,
           "fact": "test external link https://fortune.com/company/aetna/ was 200 alive from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23873,7 +23841,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 81,
+          "line": 84,
           "fact": "test external link https://fortune.com/2024/08/02/simone-biles-destigmatized-mental-health-millions-women-olympics-careers/?abc123 was 200 alive from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23889,7 +23857,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 82,
+          "line": 85,
           "fact": "test external link https://menopause.org/patient-education/choosing-a-healthcare-practitioner was 200 alive from /blog/empowering-your-journey-well-being-tips-for-navigating-perimenopause-and-menopause/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23905,7 +23873,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 83,
+          "line": 86,
           "fact": "test external link https://dmec.org/resources/white-papers/2023-dmec-employer-leave-management-survey-white-paper/ was 200 alive from /blog/maternity-and-parental-leave-programs-part-1/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23921,7 +23889,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 84,
+          "line": 87,
           "fact": "test external link https://www.littler.com/news-analysis/littler-report/littler-annual-employer-survey-2024 was 200 alive from /blog/maternity-and-parental-leave-programs-part-1/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23937,7 +23905,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 85,
+          "line": 88,
           "fact": "test external link https://www.nimh.nih.gov/health/statistics/mental-illness was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23953,7 +23921,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 86,
+          "line": 89,
           "fact": "test external link https://www.aarp.org/home-family/friends-family/info-2018/census-baby-boomers-fd.html was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -23969,9 +23937,25 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 87,
+          "line": 90,
           "fact": "test external link https://hbr.org/2022/04/supporting-employee-caregivers-starts-with-better-data was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
+        }
+      ]
+    },
+    "test:external:https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers": {
+      "kind": "test",
+      "why": "it answered 503 after the crawl: already broken, listed as known",
+      "facts": [
+        "test external link https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers was 503 broken from /blog/caregiving-cliff/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/resources/link-report/external.tsv",
+          "line": 91,
+          "fact": "test external link https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers was 503 broken from /blog/caregiving-cliff/",
+          "why": "it answered 503 after the crawl: already broken, listed as known"
         }
       ]
     },
@@ -23985,7 +23969,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 88,
+          "line": 92,
           "fact": "test external link https://www.apa.org/monitor/2020/11/numbers-stress-caregivers was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24001,9 +23985,25 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 89,
+          "line": 93,
           "fact": "test external link https://fortune.com/2025/01/28/caregiving-boomers-caregivers-careers-work-life-balance/ was 200 alive from /blog/caregiving-cliff/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
+        }
+      ]
+    },
+    "test:external:https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners": {
+      "kind": "test",
+      "why": "it answered 503 after the crawl: already broken, listed as known",
+      "facts": [
+        "test external link https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners was 503 broken from /blog/health-at-work-award-winners/"
+      ],
+      "evidence": [],
+      "generated": [
+        {
+          "file": "src/test/resources/link-report/external.tsv",
+          "line": 94,
+          "fact": "test external link https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners was 503 broken from /blog/health-at-work-award-winners/",
+          "why": "it answered 503 after the crawl: already broken, listed as known"
         }
       ]
     },
@@ -24017,7 +24017,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 90,
+          "line": 95,
           "fact": "test external link https://venbrook.com/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24033,7 +24033,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 91,
+          "line": 96,
           "fact": "test external link https://www.mtnlaurel.org/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24049,7 +24049,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 92,
+          "line": 97,
           "fact": "test external link https://medrio.com/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24065,7 +24065,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 93,
+          "line": 98,
           "fact": "test external link https://www.erieinsurance.com/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24081,7 +24081,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 94,
+          "line": 99,
           "fact": "test external link https://www.childrenscolorado.org/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24097,7 +24097,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 95,
+          "line": 100,
           "fact": "test external link https://www.neisd.net/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24113,7 +24113,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 96,
+          "line": 101,
           "fact": "test external link https://www.norfolkhealthcareconsortium.com/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }
@@ -24129,7 +24129,7 @@
       "generated": [
         {
           "file": "src/test/resources/link-report/external.tsv",
-          "line": 97,
+          "line": 102,
           "fact": "test external link https://www.ajg.com/ was 200 alive from /blog/health-at-work-award-winners/",
           "why": "it answered 200 after the crawl; the link report fails when it is gone"
         }

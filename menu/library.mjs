@@ -634,8 +634,12 @@ const USAGE = `node menu/library.mjs: every family and test of this suite on one
   node menu/library.mjs --update     brings this copy up to date from the team's repository (never overwrites your work)
   node menu/library.mjs --help       this text`;
 
+const unknown = process.argv.slice(2).find((a) => !['--terminal', '--desktop', '--update', '--help', '-h'].includes(a));
 if (process.argv.includes('--help') || process.argv.includes('-h')) console.log(USAGE);
-else if (process.argv.includes('--desktop')) process.exitCode = toDesktop();
+else if (unknown !== undefined) {
+  console.error(`The test library does not take ${unknown}.\n${USAGE}`);
+  process.exitCode = 1;
+} else if (process.argv.includes('--desktop')) process.exitCode = toDesktop();
 else if (process.argv.includes('--update')) {
   const r = latest();
   for (const line of r.lines) console.log(line);

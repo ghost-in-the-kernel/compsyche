@@ -199,6 +199,20 @@ public abstract class BaseTest {
     };
 
     /**
+     * A test made from a manual crawl ({@link ManualCrawl}, on the method or the class) runs only on the site that the
+     * crawl was made on, or on a site that the sendsFormsTo setting names. On any other site it is skipped, with the
+     * reason.
+     */
+    @RegisterExtension
+    static final ExecutionCondition MANUAL_CRAWL_HERE = context -> {
+        ManualCrawl crawl = context.getElement().map(e -> e.getAnnotation(ManualCrawl.class)).orElse(null);
+        if (crawl == null) return ConditionEvaluationResult.enabled("it names no manual crawl");
+        String refused = SiteConfig.manualCrawlRefused(crawl.value());
+        return refused == null ? ConditionEvaluationResult.enabled(
+                "the manual crawl's site") : ConditionEvaluationResult.disabled(refused);
+    };
+
+    /**
      * The site responded with HTTP 429 in a suite that stops there (Pace.TooMany). The run stops here, and this is the
      * only place that stops it for a 429. The test that hit the limit is aborted: it is not run to its end, and it is
      * never failed. The tests left are not run.
@@ -400,6 +414,7 @@ public abstract class BaseTest {
             if (scripts != null) System.out.println(scripts);
             Path saved = SAVED.get();
             SAVED.remove();
+            FailedTests.seen(context.getUniqueId(), saved);
             if (saved != null) {
                 System.out.println("   evidence: " + saved
                         + " (screenshot, page.html, steps.txt; open trace.zip at https://trace.playwright.dev)");
@@ -410,8 +425,8 @@ public abstract class BaseTest {
     /**
      * Signs in as the role before a test of a page that the crawl read while signed in as that role. The
      * account comes from core/Credentials: the environment, Suite Builder's store when docked, or secrets/. It
-     * is typed through the role's sign-in page in pages/signin. What is typed is never logged and never appears
-     * in the evidence.
+     * is typed through the role's sign-in page in pages/signin. A step names the role and its username. The password is
+     * never logged and never appears in the evidence.
      */
     /**
      * The session of each role. A role signs in once a run, in a browser context of its own that is never traced. A
@@ -454,6 +469,7 @@ public abstract class BaseTest {
         if (way.method() == Roles.Method.PASSWORD) shared.put(role, cookies);
         // The session's cookie values are masked in this test's evidence, as the password is.
         if (evidence != null) evidence.signedIn(role, before, cookies);
+        StepLog.step("Signed in as " + (way.hasAccount() ? Credentials.named(role) : role));
     }
 
     /** The run's sessions that this test was given (signInAs), by role. */
@@ -490,6 +506,7 @@ public abstract class BaseTest {
             // The session's cookie values are masked in this test's evidence, as the password is.
             if (evidence != null) evidence.signedIn(role, before, after);
         }
+        StepLog.step("Signed in as " + Credentials.named(role));
     }
 
     /**

@@ -62,56 +62,11 @@ class MenuTest extends BaseTest {
     }
 
     @Test
-    @DisplayName(
-            "header \"Mental health & cwell-being programs\" lands on ServicePage "
-            + "(/services/mental-health-and-well-being-programs)")
-    void headerMentalHealthCwellBeingPrograms() {
-        boolean disabled = false;
-        assumeFalse(disabled, "This test is switched off (disabled = true).");
-        new HomePage(page).open().navigateTo().mentalHealthCwellBeingPrograms().verify().isLoaded();
-    }
-
-    @Test
-    @DisplayName("header \"Organizational resiliency\" lands on ServicePage (/services/organizational-resiliency)")
-    void headerOrganizationalResiliency() {
-        boolean disabled = false;
-        assumeFalse(disabled, "This test is switched off (disabled = true).");
-        new HomePage(page).open().navigateTo().organizationalResiliency().verify().isLoaded();
-    }
-
-    @Test
-    @DisplayName(
-            "header \"Health navigation and advocacy\" lands on ServicePage (/services/health-navigation-and-advocacy)")
-    void headerHealthNavigationAndAdvocacy() {
-        boolean disabled = false;
-        assumeFalse(disabled, "This test is switched off (disabled = true).");
-        new HomePage(page).open().navigateTo().healthNavigationAndAdvocacy().verify().isLoaded();
-    }
-
-    @Test
-    @DisplayName(
-            "header \"Global support & response\" lands on ServicesGlobalOrganizationalSupportPage "
-            + "(/services/global-organizational-support)")
-    void headerGlobalSupportResponse() {
-        boolean disabled = false;
-        assumeFalse(disabled, "This test is switched off (disabled = true).");
-        new HomePage(page).open().navigateTo().globalSupportResponse().verify().isLoaded();
-    }
-
-    @Test
     @DisplayName("header \"Compliance Corner\" lands on BlogComplianceCornerListPage (/blog/compliance-corner/)")
     void headerBlogComplianceCornerList() {
         boolean disabled = false;
         assumeFalse(disabled, "This test is switched off (disabled = true).");
         new HomePage(page).open().navigateTo().blogComplianceCornerList().verify().isLoaded();
-    }
-
-    @Test
-    @DisplayName("header \"Work-life-services\" lands on ServicePage (/services/work-life-services)")
-    void headerWorkLifeServices() {
-        boolean disabled = false;
-        assumeFalse(disabled, "This test is switched off (disabled = true).");
-        new HomePage(page).open().navigateTo().workLifeServices().verify().isLoaded();
     }
 
     @Test
@@ -128,6 +83,49 @@ class MenuTest extends BaseTest {
         boolean disabled = false;
         assumeFalse(disabled, "This test is switched off (disabled = true).");
         new HomePage(page).open().navigateTo().events().verify().isLoaded();
+    }
+
+    @Test
+    @DisplayName(
+            "header dropdown \"Mental health & cwell-being programs\": /services/mental-health-and-well-being-programs "
+            + "answers")
+    void headerMentalHealthCwellBeingProgramsAnswers() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        answers(HeaderElements.MENTAL_HEALTH_CWELL_BEING_PROGRAMS_LINK.path(),
+                "/services/mental-health-and-well-being-programs/");
+    }
+
+    @Test
+    @DisplayName("header dropdown \"Organizational resiliency\": /services/organizational-resiliency answers")
+    void headerOrganizationalResiliencyAnswers() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        answers(HeaderElements.ORGANIZATIONAL_RESILIENCY_LINK.path(), "/services/organizational-resiliency/");
+    }
+
+    @Test
+    @DisplayName("header dropdown \"Health navigation and advocacy\": /services/health-navigation-and-advocacy answers")
+    void headerHealthNavigationAndAdvocacyAnswers() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        answers(HeaderElements.HEALTH_NAVIGATION_AND_ADVOCACY_LINK.path(), "/services/health-navigation-and-advocacy/");
+    }
+
+    @Test
+    @DisplayName("header dropdown \"Global support & response\": /services/global-organizational-support answers")
+    void headerGlobalSupportResponseAnswers() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        answersUnread(HeaderElements.GLOBAL_SUPPORT_RESPONSE_LINK.path());
+    }
+
+    @Test
+    @DisplayName("header dropdown \"Work-life-services\": /services/work-life-services answers")
+    void headerWorkLifeServicesAnswers() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        answers(HeaderElements.WORK_LIFE_SERVICES_LINK.path(), "/services/work-life-services/");
     }
 
     @Test

@@ -22,9 +22,10 @@ workflow:
     # ==== END YOURS (triggers) ====
     - when: always
 quick:
-  # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+  # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
   variables:
     SUITE_JUDGE: commit
+    SUITE_RECORDS_RUN: ''
   rules:
     - if: $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"
   script:
@@ -39,9 +40,10 @@ quick:
     reports:
       junit: target/surefire-reports/TEST-*.xml
 full:
-  # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+  # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
   variables:
     SUITE_JUDGE: commit
+    SUITE_RECORDS_RUN: ''
   rules:
     - if: $SUITE_JOB == "stories"
       when: never

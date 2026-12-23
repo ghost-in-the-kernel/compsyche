@@ -4,8 +4,12 @@
 **Sending a form on the live site does it for real**: it signs someone up, sends an email, places
 an order. Before writing a test that sends one:
 
-- Ask the user whether it may run against the live site. Usually it must not: run it against a
-  test copy with `-DbaseUrl=https://staging.example.com`.
+- A test made from a manual crawl may send what that crawl sent, and nobody is asked: it names the crawl,
+  `@ManualCrawl("<name>")`, and it runs only on the site the crawl was made on, or on one that `sendsFormsTo` names.
+  Any other test that sends needs a line in the team's own rules (at the end of ai/AI-README.md or of
+  stories/AI-INSTRUCTIONS.md) and the sends-forms family, which runs only on a site `sendsFormsTo` names. Never write
+  a test that sends to any other site.
+  ai/recipes/test-a-manual-crawl.md is the whole job for a manual crawl; the next line is for any other test that sends.
 - Put it in the sends-forms family: `@Family.SendsForms` on the test (or its class). It then runs only
   on a site that the `sendsFormsTo` setting names (src/test/resources/suite.properties, a comma-separated
   list: `sendsFormsTo = https://staging.example.com`). On any other site it is skipped, with the reason,

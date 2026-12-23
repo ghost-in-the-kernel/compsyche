@@ -4,3 +4,6 @@
 Stories the AI implemented, each with a note at its end naming its test (in the tests' cases/ folder).
 SuiteRulesTest checks that every story here has a story test carrying its id. A story gone stale: delete
 its file here and its class in cases/. This README is not a story.
+
+Then run the whole suite on the commit that holds a story, `mvn test` in this folder or `suite test <project>` in the
+suite-builder folder: the run is recorded in runs/index.jsonl, and shows each story's test passed (SR-23). Commit runs/.

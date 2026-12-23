@@ -3,6 +3,7 @@ This suite was written by Suite Builder's generator, not by an AI. It carries AI
 
 Read ai/AI-README.md before changing anything in this project. Every file's first lines say what may be
 edited in it; write only inside YOURS blocks. Asked to work on stories: stories/AI-INSTRUCTIONS.md.
+Asked for tests of a path a person recorded (crawl/recordings/): ai/recipes/test-a-manual-crawl.md.
 
 @ai/AI-README.md
 

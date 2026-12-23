@@ -26,9 +26,10 @@ pool:
   vmImage: ubuntu-24.04
 jobs:
   - job: quick
-    # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+    # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
     variables:
       SUITE_JUDGE: commit
+      SUITE_RECORDS_RUN: ''
     condition: and(ne(variables['Build.Reason'], 'Schedule'), ne(variables['Build.Reason'], 'Manual'))
     steps:
       - task: JavaToolInstaller@0
@@ -55,9 +56,10 @@ jobs:
           artifact: quick
   - job: full
     condition: in(variables['Build.Reason'], 'Schedule', 'Manual')
-    # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+    # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
     variables:
       SUITE_JUDGE: commit
+      SUITE_RECORDS_RUN: ''
     strategy:
       matrix:
         chromium:

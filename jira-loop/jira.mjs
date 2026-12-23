@@ -399,7 +399,11 @@ const RUN = {
   status: () => (connected() ? sync(['check']) : notConnected()),
   results: () => (connected() ? sync(['results']) : notConnected()),
 };
-if (!RUN[command]) {
+const extra = words.filter((w) => w !== 'yes' && w !== 'y')[1];
+if (RUN[command] && command !== 'help' && extra !== undefined) {
+  console.error(`jira ${word} does not take ${extra}. Nothing was done: type jira ${word} alone, or jira help for every command.`);
+  process.exitCode = 1;
+} else if (!RUN[command]) {
   console.log(`jira ${word}: no such command.`);
   help();
   process.exitCode = 1;

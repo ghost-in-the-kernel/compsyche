@@ -93,6 +93,7 @@ const ENV_CMD = {
   "envSetBy": "set by {variable} (it wins over the file)",
   "envSecretTyped": "A secret is never typed after the command: your shell keeps every command in its history. Nothing is broken, nothing was saved:\n{envCommand} edit {name} {slot} asks for it, with the typing hidden.",
   "envSecretLater": "{name}'s {secret} is not asked here, with no one at a terminal to type it. Put it after \"{label}:\" in {file}, or set {variable}\nin the pipeline, or type {envCommand} edit {name} {slot} at a terminal.",
+  "envSecretNotSet": "Nothing was set.",
   "envAskApiKey": "{name}'s API key (what you type is not shown; Enter alone leaves it as it is):",
   "envAskDbUsername": "{name}'s database username (what you type is not shown; Enter alone leaves it as it is):",
   "envAskDbPassword": "{name}'s database password (what you type is not shown; Enter alone leaves it as it is):",
@@ -724,7 +725,9 @@ async function envEdit(root, file, words, changed, given = {}) {
   }
   if (slot === 'api-secret' || slot === 'db-login') {
     if (typed !== undefined) return tell(1, 'envSecretTyped', { name, slot });
-    return askSecret(root, name, slot === 'api-secret' ? 'apiKey' : 'dbLogin', say, { list, given: secrets });
+    const code = await askSecret(root, name, slot === 'api-secret' ? 'apiKey' : 'dbLogin', say, { list, given: secrets });
+    // With no one there to type the secret, nothing was changed, so the command fails.
+    return secrets || atTerminal() ? code : tell(1, 'envSecretNotSet');
   }
   const examples = { site: 'https://qa2b.example.com', api: 'https://api.qa2.example.com', db: 'postgres://db.qa2.example.com:5432/shop' };
   if (!(slot in examples)) return tell(1, 'envEditUnknown', { name, slot });

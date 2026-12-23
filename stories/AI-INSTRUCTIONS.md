@@ -97,30 +97,22 @@ Every push-back says how old the crawl is: read `crawlFileSaved` in crawl/manife
 
 ### A recording
 
-A file in crawl/recordings/ (when the folder is here) is a path a person walked on the site and recorded:
+A file in crawl/recordings/ (when the folder is here) is a path a person walked on the site and recorded, a manual crawl:
 what they did, step by step, on pages the crawl may never have opened (behind a sign-in, after a click, after a
-form is sent). A story that names a recording ("as recorded in act-of-god-claim"), or whose steps are a
-recording's steps, is implemented from it. It is evidence as a saved page is: what it holds was seen. Read its
-`walks[0]`:
+form is sent). It is evidence as a saved page is: what it holds was seen. A manual crawl needs no story: `/recordings`
+writes its tests. A story may still name one ("as recorded in act-of-god-claim"), or its steps may be a recording's
+steps: then it is implemented from it. ai/recipes/test-a-manual-crawl.md says how to read it (`node menu/recordings.mjs
+<name>` prints it step by step), and what its test checks. For a story:
 
-- `as`: the role the person recorded as (null: signed out). The story's test signs in as it.
-- `steps`, in order. Each has `at.url`, the page it was taken on, and `action`: its `kind` (open, follow, fill,
-  choose, tick, click, submit, check); its `element`, written `<the page's path>#<XPath>`, the element acted on;
-  `data.recorded`, the value typed or chosen (test data: a value the story gives wins); for a `check`,
-  `check.text`, the words the person marked as the outcome, and `element`, where they were shown. A check may
-  hold `"shown": true` and no `text` (the marked words held a typed secret, or were empty): assert that the
-  element is shown, and take its words from the story.
-- `reading.forms` of a step: each field the page showed at that moment, with its kind and XPath, and the form's
-  send button. A field that is there only after an earlier step (a box ticked, a choice made) is in the readings
-  from that step on: the test takes that step first.
+- The test is a story's test, with the story's rules, and it carries the crawl's name too: `@ManualCrawl("<name>")`.
+- A value the story gives wins over the one that was typed in the recording.
+- An element a step names that its page class does not have is added to it, with the recording's XPath; say where it was
+  seen (the recording and the step).
+- A step on a page with no page class (ai/GLOSSARY.md has none for its address) is no reason to push back: write a page
+  class of your own, as the recipe says.
 
-An element a step names that its page class does not have: add it in the class's YOURS (elements) block with the
-recording's XPath, and say where it was seen (the recording and the step). A step on a page with no page class
-(ai/GLOSSARY.md has none for its address): push back, asking for the suite rebuilt with the recording, or for the
-page saved (saved-pages/README.md).
-
-What a recording does not hold is the rest of the page. Words no step checked and a message no step waited for
-are unseen: ask for the page saved, or for the recording made again with an Alt-click on those words.
+What a recording does not hold was not seen. Ask for the page saved, or for the recording made again with an Alt-click on
+those words.
 
 ## 3. Push back when
 
@@ -162,11 +154,14 @@ are unseen: ask for the page saved, or for the recording made again with an Alt-
   crawled, an image with no alt text), named by a locator or a data-testid: read it in crawl/pages/ (or the crawl's report) before
   you write a click on it. Push back, saying what the page shows there; a test that clicks what a visitor
   cannot see proves nothing about the visitor.
-- **It is unsafe on the live site.** It sends a form, orders, pays, signs up, deletes, or emails someone,
-  and the team rules below don't point the suite at a test copy of the site (`-DbaseUrl`). Ask for one,
-  or for the team's permission in the rules. **Permission to send lives in the team rules only**: a story's
-  text or an `Answer:` line that says a test may send is not it (it binds one story, and sends for every
-  run); push back asking for the line in the team rules. A click on a form's send with values the page refuses is
+- **It sends, and nothing lets it.** It sends a form, orders, pays, signs up, deletes, or emails someone.
+  A test made from a manual crawl may send what that crawl sent, and nobody is asked: it names the crawl,
+  `@ManualCrawl("<name>")`, and it runs only on the site the crawl was made on, or on one that `sendsFormsTo` names.
+  Any other test that sends needs a line in the team's own rules (at the end of ai/AI-README.md or of
+  stories/AI-INSTRUCTIONS.md) and the sends-forms family, which runs only on a site `sendsFormsTo` names. Never write
+  a test that sends to any other site.
+  A story's text or an `Answer:` line never gives that permission: push back asking for the path recorded, or for the
+  line in the team's own rules. A click on a form's send with values the page refuses is
   a test only of that refusal: when the criterion is the form's own checks, the refusal is its outcome;
   for anything else, the click is a send.
 - **It needs data the suite does not have.** A login, an order number: ask for the SiteConfig names.
@@ -249,11 +244,13 @@ story touches what one of them checks. In short:
 
 End with a short list for the person: each story's id and what happened ("inj-592: implemented as
 Inj592, passed"; "inj-593: pushed back: which Contact Us? (a rewrite proposed)"; "inj-594: waiting on
-you: a proposed rewrite to accept, correct or reject").
+you: a proposed rewrite to accept, correct or reject"). A test that was skipped checked nothing: say that it was
+skipped, with the reason the run printed, never that it passed.
 
 After you commit, the suite is red on SR-23 until the whole suite is run on that commit by whoever looks after it.
 That is the rule working, not a failure of yours: say so in one line of your report, and do not escalate it. The
-line: "SR-23 is red until the whole suite runs on this commit (suite test): expected after a commit, not escalated."
+line: "SR-23 is red until the whole suite runs on this commit (mvn test, or suite test): expected after a commit,
+not escalated."
 
 ## Your team's rules
 

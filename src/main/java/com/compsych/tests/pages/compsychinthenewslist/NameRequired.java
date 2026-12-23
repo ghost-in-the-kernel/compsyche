@@ -27,7 +27,7 @@ public record NameRequired(String first, String last, String email, String media
                 SiteConfig.value("email", "test@example.com"),
                 SiteConfig.value("mediaOutlet", "Test Media Outlet"),
                 SiteConfig.value("query", "A test from the suite: please ignore."),
-                SiteConfig.value("deadlineIfApplicable", "Test Deadline (if applicable)"));
+                SiteConfig.value("deadlineIfApplicable", "01/15/2030"));
     }
 
     /** A copy of this NameRequired with this first in place of its own. */

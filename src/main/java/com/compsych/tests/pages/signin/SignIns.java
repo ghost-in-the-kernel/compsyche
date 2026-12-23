@@ -27,9 +27,21 @@ public final class SignIns {
 
     public static void as(Page page, String role) {
         switch (role) {
-            default -> throw new AssertionError("No sign-in form was found for " + role
-                    + " when the site was crawled: add its sign-in page to pages/signin, or crawl again with suite "
-                    + "crawl --login.");
+            default -> yours(page, role);
         }
+    }
+
+    /** Signs in as a role that the crawl found no sign-in form for, such as a role that a manual crawl signed in as. */
+    private static void yours(Page page, String role) {
+        // ==== YOURS (sign-ins): safe to edit; regenerating keeps what is between these lines ====
+        // Add a role here, with its sign-in page beside this file. For example:
+        // if (role.equals("clerk")) {
+        //     ClerkSignIn.signIn(page, Credentials.of(role));
+        //     return;
+        // }
+        // ==== END YOURS (sign-ins) ====
+        throw new AssertionError("No sign-in form was found for " + role
+                + " when the site was crawled: add its sign-in page to pages/signin, or crawl again with suite crawl "
+                + "--login.");
     }
 }

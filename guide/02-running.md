@@ -8,6 +8,7 @@ It needs Java 17 or newer and Maven. The first run downloads the browsers Playwr
 | the quick check: every kind of page opens | `mvn test -Dgroups=smoke` |
 | every test | `mvn test` |
 | one family (smoke, critical, navigation, links, stories, api, or one of yours) | `mvn test -Dgroups=critical` |
+| one test, by its name; a run prints this command for each test that failed | `mvn test -Dtest=TheClass#theTest` |
 | watch it in a browser | `mvn test -Dheaded=true` |
 | in another browser | `mvn test -Dbrowser=firefox` |
 | against another copy of the site (staging, a QA site), named once with `./suite env add qa2 https://qa2.example.com` | `mvn test -Denvironment=qa2` |
@@ -19,7 +20,8 @@ on one page in your browser, run with a click (`node menu/library.mjs`).
 
 Each test prints its steps in plain words as it takes them (`3. Click "Careers" in the header`). At the end:
 how many passed of each kind, the slowest pages, any page much slower than in the run before, and the tests a
-known bug blocked. The whole run is in `target/report.html`.
+known bug blocked. When a test failed, the last of the suite's lines are "What failed, and what to do next". The
+whole run is in `target/report.html`.
 
 ## A failed test is tried twice
 

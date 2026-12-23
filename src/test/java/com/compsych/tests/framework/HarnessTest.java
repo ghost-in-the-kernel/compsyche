@@ -188,7 +188,7 @@ class HarnessTest extends BaseTest {
                     steps.contains(
                     "1. Click the add button\n2. Check that the hidden button is shown   <- FAILED HERE"),
                     "steps.txt should list the steps and mark the failed one; it says:\n" + steps);
-            assertTrue(steps.contains("Because: java.lang.AssertionError: Expected the hidden button to be shown"),
+            assertTrue(steps.contains("Because: Expected the hidden button to be shown"),
                     "steps.txt should say why it failed; it says:\n" + steps);
             assertTrue(read(dir.resolve("page.html")).contains("<h1>Harness <span>page</span></h1>"),
                     "page.html should hold the page as it was when the test failed.");

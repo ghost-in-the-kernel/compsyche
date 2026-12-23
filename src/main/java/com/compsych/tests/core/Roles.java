@@ -81,6 +81,10 @@ public final class Roles {
 
     /** A role's way in: its method, the header of a test token, and the page that shows that it signed in. */
     public record Way(String role, Method method, String header, String check) {
+        /** True when the role signs in with its account: a username and a password. */
+        public boolean hasAccount() {
+            return method == Method.PASSWORD || method == Method.API;
+        }
     }
 
     /** A cookie the browser is given. Printing it shows its name alone. */

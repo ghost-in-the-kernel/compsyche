@@ -20,15 +20,6 @@ public class CompsychInTheNewsListClickActions {
     }
 
     /**
-     * Clicks the button "Deadline (if applicable): Choose date on calendar". The crawl did not see where it leads, so
-     * this method returns this page without checking it. A story checks where it lands.
-     */
-    public CompsychInTheNewsListPage deadlineIfApplicableChooseDate() {
-        UserActions.click(page, CompsychInTheNewsListElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
-        return new CompsychInTheNewsListPage(page);
-    }
-
-    /**
      * Clicks the button "Submit". The crawl did not see where it leads, so this method returns this page without
      * checking it. A story checks where it lands.
      */

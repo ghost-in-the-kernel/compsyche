@@ -137,6 +137,7 @@ public final class Api {
     /** Basic authentication as a role's account (secrets/&lt;role&gt;.login, or its environment variables). */
     public Api asRole(String role) {
         Credentials.Account account = Credentials.of(role);
+        StepLog.step("Call the API as " + role + " (" + account.username() + ")");
         String pair = account.username() + ":" + account.password();
         return header("Authorization", "Basic " + Base64.getEncoder()
                 .encodeToString(pair.getBytes(StandardCharsets.UTF_8)));
@@ -166,12 +167,13 @@ public final class Api {
         String sent = underBase ? basePath + LOGIN[1] : LOGIN[0];
         String body = "{" + quoted(LOGIN[2]) + ":" + quoted(account.username()) + "," + quoted(LOGIN[3]) + ":"
                 + quoted(account.password()) + "}";
-        String where = "POST " + sent + " (signing in as " + role + ")";
+        String as = " (signing in as " + role + " (" + account.username() + "))";
+        String where = "POST " + sent + as;
         boolean followed = follow;
         follow = false;
         Response response;
         try {
-            response = send("POST", underBase ? LOGIN[1] : LOGIN[0], body, sent + " (signing in as " + role + ")");
+            response = send("POST", underBase ? LOGIN[1] : LOGIN[0], body, sent + as);
         } finally {
             follow = followed;
         }

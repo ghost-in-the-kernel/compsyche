@@ -50,6 +50,19 @@ class Site07AuditTest {
 
     @Test
     @DisplayName(
+            "SITE-07 <a href=\"https://www.mensjournal.com/health-fitness/registe… has nothing for a screen reader to "
+            + "say")
+    void site07_464b2d31() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        Audit.item("SITE-07-464b2d31", "<a href=\"https://www.mensjournal.com/health-fitness/registe…",
+                "SITE-07 <a href=\"https://www.mensjournal.com/health-fitness/registe… has nothing for a screen reader "
+                + "to say").markup("unnamed", "<a href=\"https://www.mensjournal.com/health-fitness/registe…")
+                .on("/newsroom/").hold();
+    }
+
+    @Test
+    @DisplayName(
             "SITE-07 <a href=\"https://www.compsych.com/webinars/from-the-field-t… has nothing for a screen reader to "
             + "say")
     void site07_54bb9077() {
@@ -62,29 +75,31 @@ class Site07AuditTest {
     }
 
     @Test
-    @DisplayName("SITE-07 <a href=\"https://www.compsych.com\"> has nothing for a screen reader to say (on 122 pages)")
-    void site07_6970cabf() {
+    @DisplayName(
+            "SITE-07 <a href=\"https://www.compsych.com/blog/financial-wellness/\"> has nothing for a screen reader to "
+            + "say")
+    void site07_6ba86d96() {
         boolean disabled = false;
         assumeFalse(disabled, "This test is switched off (disabled = true).");
-        Audit.item("SITE-07-6970cabf", "<a href=\"https://www.compsych.com\">",
-                "SITE-07 <a href=\"https://www.compsych.com\"> has nothing for a screen reader to say (on 122 pages)")
-                .markup("unnamed", "<a href=\"https://www.compsych.com\">").on("/", "/cookie-policy/", "/about-us/")
-                .of(122).softer().hold();
+        Audit.item("SITE-07-6ba86d96", "<a href=\"https://www.compsych.com/blog/financial-wellness/\">",
+                "SITE-07 <a href=\"https://www.compsych.com/blog/financial-wellness/\"> has nothing for a screen "
+                + "reader to say").markup("unnamed", "<a href=\"https://www.compsych.com/blog/financial-wellness/\">")
+                .on("/blog/certified-mental-health-supporter/").hold();
     }
 
     @Test
     @DisplayName(
             "SITE-07 <a href=\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader to "
-            + "say (on 26 pages)")
+            + "say (on 34 pages)")
     void site07_6c8e1f5f() {
         boolean disabled = false;
         assumeFalse(disabled, "This test is switched off (disabled = true).");
         Audit.item("SITE-07-6c8e1f5f", "<a href=\"https://www.compsych.com/blog/compliance-corner-a-…",
                 "SITE-07 <a href=\"https://www.compsych.com/blog/compliance-corner-a-… has nothing for a screen reader "
-                + "to say (on 26 pages)")
+                + "to say (on 34 pages)")
                 .markup("unnamed", "<a href=\"https://www.compsych.com/blog/compliance-corner-a-…")
-                .on("/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
-                "/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/", "/blog/compliance-corner-ada-job-reassignment/").of(26).softer().hold();
+                .on("/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+                "/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/", "/compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/").of(34).softer().hold();
     }
 
     @Test
@@ -174,6 +189,21 @@ class Site07AuditTest {
                 .on("/newsroom/",
                 "/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
                 "/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/").of(9).softer().hold();
+    }
+
+    @Test
+    @DisplayName(
+            "SITE-07 <a href=\"https://www.compsych.com/blog/certified-mental-hea… has nothing for a screen reader to "
+            + "say (on 25 pages)")
+    void site07_ccb02b88() {
+        boolean disabled = false;
+        assumeFalse(disabled, "This test is switched off (disabled = true).");
+        Audit.item("SITE-07-ccb02b88", "<a href=\"https://www.compsych.com/blog/certified-mental-hea…",
+                "SITE-07 <a href=\"https://www.compsych.com/blog/certified-mental-hea… has nothing for a screen reader "
+                + "to say (on 25 pages)")
+                .markup("unnamed", "<a href=\"https://www.compsych.com/blog/certified-mental-hea…")
+                .on("/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+                "/blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/", "/blog/compliance-corner-ada-job-reassignment/").of(25).softer().hold();
     }
 
     @Test

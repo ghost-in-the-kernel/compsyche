@@ -29,8 +29,8 @@ import java.util.zip.ZipOutputStream;
  * <p>{@code java pack/Pack.java --run} packs this run, to send to whoever helps with its failures. It writes
  * &lt;folder&gt;-run-&lt;date&gt;.zip with the suite as above, plus the run's failures and reports. Each failure
  * has its screenshot, what the test saw and why it failed. This zip leaves out the pages as crawled and the
- * step-by-step replays. {@code --trace <test name>} adds the replay of each failure whose path contains that
- * name, in any letter case.
+ * step-by-step replays. In a suite that saves replays, {@code --trace <test name>} adds the replay of each failure
+ * whose path contains that name, in any letter case.
  */
 public final class Pack {
     /** What is left out, by path prefix, and why. */
@@ -146,6 +146,11 @@ public final class Pack {
                     + "to send to whoever helps.\n  For example: java pack/Pack.java --run");
             return;
         }
+        String refused = refusedWord(List.of(args));
+        if (refused != null) {
+            System.out.println(refused);
+            System.exit(1);
+        }
         Path suite = Path.of("").toAbsolutePath();
         boolean run = List.of(args).contains("--run");
         pagesMode = pagesModeOf(suite);
@@ -234,6 +239,7 @@ public final class Pack {
                 packed++;
             }
         }
+        markScripts(zip, suite, folderName, taken);
         System.out.println("Packed " + packed + " files into " + zip + ", "
                 + String.format("%.1f", Files.size(zip) / 1048576.0) + " MB (" + blanked + " account file"
                 + (blanked == 1 ? "" : "s") + " blank).");
@@ -254,6 +260,23 @@ public final class Pack {
         else System.out.println(
                 "Hand it on as it is; never a copy with a filled account file. The receiver fills in secrets/ "
                 + "(secrets/README.md).");
+    }
+
+    /** Gives each script in the zip its permission to run on a Mac or Linux. A script is a file that starts with #!. */
+    static void markScripts(Path zip, Path suite, String folder, List<Path> taken) throws IOException {
+        try (java.nio.file.FileSystem inside = java.nio.file.FileSystems.newFileSystem(zip,
+                Map.of("enablePosixFileAttributes", "true"))) {
+            for (Path file : taken) {
+                byte[] start;
+                try (java.io.InputStream in = Files.newInputStream(file)) {
+                    start = in.readNBytes(2);
+                }
+                if (start.length < 2 || start[0] != '#' || start[1] != '!') continue;
+                Path entry = inside.getPath("/" + folder + "/" + suite.relativize(file).toString().replace('\\', '/'));
+                Files.setPosixFilePermissions(entry,
+                        java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
+            }
+        }
     }
 
     /**
@@ -361,6 +384,23 @@ public final class Pack {
     static boolean runTakes(String rel) {
         for (String take : RUN_TAKES) if (rel.equals(take) || (take.endsWith("/") && rel.startsWith(take))) return true;
         return false;
+    }
+
+    /** Returns what is wrong with the words typed after the command, or null when the pack takes them all. */
+    static String refusedWord(List<String> words) {
+        String takes =
+                "Nothing was packed. The whole suite: java pack/Pack.java. The last run: java pack/Pack.java --run"
+                + (REPLAY == null ? "" : ", and --trace <test name> after it for one replay") + ".";
+        for (int i = 0; i < words.size(); i++) {
+            String word = words.get(i);
+            if (word.equals("--run")) continue;
+            if (REPLAY == null || !word.equals("--trace")) return "The pack does not take " + word + ". " + takes;
+            i++;
+            if (i == words.size() || words.get(i).startsWith("--")) return "--trace needs a test's name after it. "
+                    + takes;
+            if (!words.contains("--run")) return "--trace goes with --run. " + takes;
+        }
+        return null;
     }
 
     /**

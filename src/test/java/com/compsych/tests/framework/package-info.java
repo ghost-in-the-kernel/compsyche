@@ -5,9 +5,9 @@
  * This package contains the code that the tests in cases/ stand on. BaseTest sets up the browser, the step log and the
  * evidence of
  * a failure. StoryTest and Story are a story's base class and annotation. Family defines the test families.
- * GeneratedSmokeTest contains the smoke tests that SmokeTest runs. RerunOnce, StopEarly, RunReport and
- * Dashboard control the run and report on it. HarnessTest and SuiteRulesTest test the suite, not the site
- * (SUITE-RULES.md).
+ * GeneratedSmokeTest contains the smoke tests that SmokeTest runs. RerunOnce, StopEarly, NamedTests,
+ * FailedTests, RunReport, RunRecord and Dashboard control the run and report on it. HarnessTest and SuiteRulesTest test
+ * the suite, not the site (SUITE-RULES.md).
  * Suite Builder writes this folder each time the suite is generated, so put your stories in cases/, not here.
  */
 package com.compsych.tests.framework;

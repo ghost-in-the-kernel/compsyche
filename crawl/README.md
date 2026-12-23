@@ -26,7 +26,7 @@ The pages the crawl read (crawl/pages/) are committed with this suite (pages mod
 
 Keep this folder with the project: zipping the project folder takes it along. To regenerate the
 suite from it, in the suite-builder folder: `suite build compsych-com-tests` (a fresh crawl first:
-`suite build compsych.com`). Either keeps what is in YOURS blocks. Work from YOURS blocks that had no
+`suite build compsych-com-tests --fresh`). Either keeps what is in YOURS blocks. Work from YOURS blocks that had no
 place after regenerating (a page type renamed, say) goes to `orphaned/` at the top of the project.
 
 ## What the crawl saw
@@ -35,10 +35,10 @@ place after regenerating (a page type renamed, say) goes to `orphaned/` at the t
 - robots.txt: followed.
 - Cookie banner: found; tests accept it (`#cn-accept-cookie`).
 - User-Agent: Mozilla/5.0 (compatible; SuiteBuilder/1.0; +https://github.com/Ghost-in-the-Kernel-Labs/Ghost-in-the-Kernel-Labs-suite-builder-docs)
-- Not read: 15 the same page with another query string.
+- Not read: 12 the same page with another query string.
 - Not read: 1 sign-in and account pages (public pages only).
 - Not read: 9 files (PDFs, images).
-- Not read: 138 more pages of a type it already had enough of.
+- Not read: 141 stopped.
 - **Not read on pages it read: 50 or more** links and controls the browser showed that no reader recorded, each with why. No test covers them; a test that needs one adds it by hand (ai/recipes/add-an-element.md):
   - /: `link` `Lottie animation`, `inside <lottie-player>'s shadow root (a web component)`
   - /cookie-policy/: `link` `Lottie animation`, `inside <lottie-player>'s shadow root (a web component)`

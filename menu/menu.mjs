@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { emitKeypressEvents } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { bold, choose, cyan, dim, tty } from './keys.mjs';
+import { crawlsWithNoTest } from './recordings.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = "www.compsych.com";
@@ -36,7 +37,7 @@ const HELP = {
   "suite": "Opens the same menu. suite env keeps the list of the copies of the site the suite runs on (suite env help).\n  For example: {dot}suite env list",
   "ask": "Opens the same menu, where \"Ask Claude anything about this suite\" opens Claude Code in this folder, signed in as you.\n  For example: {dot}ask",
   "env": "Keeps the list of the copies of the site this suite runs on (a QA or staging site, say), each by a short name: add, edit, list,\nremove. \"crawled\" is the site the suite was built from, and what a run that names none runs on. Each one's API key and\ndatabase login are kept apart, in its own file in secrets/: {dot}suite env help says how.\n  For example: {dot}suite env add qa2 https://qa2.example.com",
-  "test": "Runs every test (the suite's rules first), on the crawled site unless an environment is named. Its report: target/report.html.\n  For example: mvn test, or on another copy: mvn test -Denvironment=qa2",
+  "test": "Runs every test (the suite's rules first), on the crawled site unless an environment is named. Its report: target/report.html.\nA run prints, for each failed test, the command that runs it again.\n  For example: mvn test, or on another copy: mvn test -Denvironment=qa2, or one test: mvn test -Dtest=TheClass#theTest",
   "family": "Runs the tests of one family only (smoke, critical, navigation, links, stories, audit, api, unstable, sign-in, sends-forms).\nBeside the families, -Dgroups also takes: menus (links inside dropdown menus), http (every address the crawl requested, asked again; with smoke, the quick check).\n  For example: mvn test -Dgroups=critical",
   "rules": "Checks the suite's own rules (SUITE-RULES.md): no browser, a few seconds. Every mvn test runs it first.\n  For example: mvn test -Dtest=SuiteRulesTest",
   "pack": "Zips the suite to hand on, account files blank. With --run: the last run's failures and reports, to send to whoever helps.\n  For example: java pack/Pack.java --run",
@@ -145,6 +146,7 @@ const ENV_CMD = {
   "envSetBy": "set by {variable} (it wins over the file)",
   "envSecretTyped": "A secret is never typed after the command: your shell keeps every command in its history. Nothing is broken, nothing was saved:\n{envCommand} edit {name} {slot} asks for it, with the typing hidden.",
   "envSecretLater": "{name}'s {secret} is not asked here, with no one at a terminal to type it. Put it after \"{label}:\" in {file}, or set {variable}\nin the pipeline, or type {envCommand} edit {name} {slot} at a terminal.",
+  "envSecretNotSet": "Nothing was set.",
   "envAskApiKey": "{name}'s API key (what you type is not shown; Enter alone leaves it as it is):",
   "envAskDbUsername": "{name}'s database username (what you type is not shown; Enter alone leaves it as it is):",
   "envAskDbPassword": "{name}'s database password (what you type is not shown; Enter alone leaves it as it is):",
@@ -776,7 +778,9 @@ async function envEdit(root, file, words, changed, given = {}) {
   }
   if (slot === 'api-secret' || slot === 'db-login') {
     if (typed !== undefined) return tell(1, 'envSecretTyped', { name, slot });
-    return askSecret(root, name, slot === 'api-secret' ? 'apiKey' : 'dbLogin', say, { list, given: secrets });
+    const code = await askSecret(root, name, slot === 'api-secret' ? 'apiKey' : 'dbLogin', say, { list, given: secrets });
+    // With no one there to type the secret, nothing was changed, so the command fails.
+    return secrets || atTerminal() ? code : tell(1, 'envSecretNotSet');
   }
   const examples = { site: 'https://qa2b.example.com', api: 'https://api.qa2.example.com', db: 'postgres://db.qa2.example.com:5432/shop' };
   if (!(slot in examples)) return tell(1, 'envEditUnknown', { name, slot });
@@ -818,6 +822,12 @@ if (['--help', '-h', 'help'].includes(process.argv[3]) && process.argv[4] in HEL
   process.exit(0);
 }
 
+// "crew help <word>" fails for a word that no command has.
+if (word !== 'help' && ['--help', '-h', 'help'].includes(process.argv[3]) && process.argv.length > 4) {
+  console.error(`No command here is named ${process.argv[4]}. They are: ${Object.keys(HELP).join(', ')}.`);
+  process.exit(1);
+}
+
 // "crew --help" and "help help" print what this word does.
 if (['--help', '-h', 'help'].includes(process.argv[3])) {
   console.log(helpOf(word));
@@ -846,19 +856,27 @@ if (word === 'help' && process.argv.length > 3) {
   process.exit(run.status ?? 0);
 }
 
+// The words crew and ask take nothing else after them.
+if (process.argv.length > 3) {
+  console.error(
+    `${word} does not take ${process.argv[3]}. Type ${cyan(word)} alone for the menu, or ${cyan('help <command>')} for what a command does.`,
+  );
+  process.exit(1);
+}
+
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const files = (dir) =>
   existsSync(join(ROOT, dir))
     ? readdirSync(join(ROOT, dir)).filter((f) => f !== 'README.md' && !f.startsWith('.'))
     : [];
 
-/** The last run, read from the report page that every run writes: how many passed, how many failed, and when. */
+/** The last run, read from the report page that every run writes: how many passed, failed and were skipped, and when. */
 function lastRun() {
   const page = join(ROOT, REPORT);
   if (!existsSync(page)) return null;
   const html = readFileSync(page, 'utf8');
   const count = (state) => html.split(`<tr class=${state}>`).length - 1;
-  return { when: statSync(page).mtime, passed: count('passed'), failed: count('failed') };
+  return { when: statSync(page).mtime, passed: count('passed'), failed: count('failed'), skipped: count('skipped') + count('pending') };
 }
 
 /** A story is waiting on you when its last push-back or proposed rewrite has no answer under it. */
@@ -878,6 +896,7 @@ function state() {
     problems: issues === null ? null : (issues.match(/^### (MAJOR|MINOR) SITE-/gm) ?? []).length,
     major: issues === null ? 0 : (issues.match(/^### MAJOR SITE-/gm) ?? []).length,
     jira: jiraState(),
+    recorded: crawlsWithNoTest(),
   };
 }
 
@@ -921,7 +940,7 @@ function when(d) {
 function header(s) {
   const tests = !s.run
     ? 'not run here yet'
-    : `${s.run.failed ? `${plural(s.run.failed, 'test')} failed, ` : 'all passed, '}${s.run.passed} passed (last run ${when(s.run.when)})`;
+    : `${s.run.failed ? `${plural(s.run.failed, 'test')} failed, ` : s.run.passed && !s.run.skipped ? 'all passed, ' : ''}${s.run.passed} passed${s.run.skipped ? `, ${s.run.skipped} skipped` : ''} (last run ${when(s.run.when)})`;
   const stories = [s.waiting && `${s.waiting} waiting on you`, s.fresh && `${s.fresh} new`, `${s.done} done`]
     .filter(Boolean)
     .join(' · ');
@@ -998,6 +1017,15 @@ function choices(s) {
           ),
         ]
       : []),
+    ...(s.recorded.length
+      ? [
+          claude(
+            `Make tests from what you recorded (${s.recorded.length > 3 ? `${s.recorded.slice(0, 3).join(', ')} and ${s.recorded.length - 3} more` : s.recorded.join(', ')})`,
+            'Claude Code reads each path you recorded and writes its test: the steps you took, the words you marked and the amounts you saw. No story to write. You see each change.',
+            ['/recordings'],
+          ),
+        ]
+      : []),
     ...(s.fresh
       ? [
           claude(
@@ -1017,7 +1045,7 @@ function choices(s) {
           ),
         ]
       : []),
-    test('Run every test', 'Every test, in a browser: a few minutes. Its report: ' + REPORT, ALL),
+    test('Run every test', 'Every test, in a browser: a few minutes. The run is recorded, and counts for the stories in stories/done/. Its report: ' + REPORT, ALL),
     test(
       "Run the audit tests (which of the audit's items are fixed)",
       "Each item of the site's audit asked again; still open is as expected. Its result: target/audit/run.json.",
@@ -1162,7 +1190,7 @@ function listCommands() {
   ${cyan(ALL.join(' ').padEnd(34))}every test
   ${cyan("mvn test -Dgroups=audit".padEnd(34))}the audit tests: which of the audit's items are fixed
   ${cyan(PACK.join(' ').padEnd(34))}this run, zipped to send (add --trace <test> for one replay)
-  ${cyan('claude'.padEnd(34))}Claude Code, then /stories, /fix-failing or /explain-audit
+  ${cyan('claude'.padEnd(34))}Claude Code, then /stories, /recordings, /fix-failing or /explain-audit
   ${cyan('jira'.padEnd(34))}Jira: login, pull, push, status, watch, output (jira-loop/README.md)
   ${cyan(word.padEnd(34))}this menu (crew, help, suite and ask all open it)
   ${cyan('help <command>'.padEnd(34))}what a command does, with an example (help pack, help smoke)

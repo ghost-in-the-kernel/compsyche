@@ -131,6 +131,16 @@ var __suiteBuilderReader = (() => {
     }
     return true;
   }
+  var LABELLED = "img[alt], [aria-label], svg title";
+  var labelOf = (el) => (el.getAttribute("alt") ?? el.getAttribute("aria-label") ?? el.textContent ?? "").trim();
+  function namedInside(el) {
+    return Array.from(el.querySelectorAll("*")).some((host) => {
+      const root = host.shadowRoot;
+      if (!root || !heardWithin(host, el)) return false;
+      const read = Array.from(root.children).filter((part) => heardWithin(part, root));
+      return read.some((part) => heardText(part).trim() !== "") || Array.from(root.querySelectorAll(LABELLED)).some((c) => heardWithin(c, root) && labelOf(c) !== "") || namedInside(root);
+    });
+  }
   function collectMarkup(first) {
     const rule = globalThis;
     const visible = rule.__suiteBuilderSeen;
@@ -166,7 +176,7 @@ var __suiteBuilderReader = (() => {
     };
     const sample = (items) => items.length ? { count: items.length, first: [...new Set(items)].slice(0, first) } : void 0;
     const byIds = (ids) => clean((ids ?? "").split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" "));
-    const named = (el) => !!(clean(heardText(el)) || clean(el.getAttribute("aria-label")) || byIds(el.getAttribute("aria-labelledby")) || clean(el.getAttribute("title")) || Array.from(el.querySelectorAll("img[alt], [aria-label], svg title")).some((c) => clean(c.getAttribute("alt") ?? c.getAttribute("aria-label") ?? c.textContent)) || el instanceof HTMLInputElement && clean(el.type === "image" ? el.alt : el.value));
+    const named = (el) => !!(clean(heardText(el)) || clean(el.getAttribute("aria-label")) || byIds(el.getAttribute("aria-labelledby")) || clean(el.getAttribute("title")) || Array.from(el.querySelectorAll(LABELLED)).some((c) => labelOf(c) !== "") || namedInside(el) || el instanceof HTMLInputElement && clean(el.type === "image" ? el.alt : el.value));
     const controls = Array.from(document.querySelectorAll("a[href], button, [role=button], input[type=submit], input[type=button], input[type=reset], input[type=image]")).filter(met);
     const namedTo = new Set(controls.filter((el) => el instanceof HTMLAnchorElement && named(el)).map((a) => a.href));
     const repeats = (el) => el instanceof HTMLAnchorElement && el.getAttribute("tabindex") === "-1" && namedTo.has(el.href);

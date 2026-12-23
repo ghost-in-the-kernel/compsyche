@@ -32,6 +32,8 @@
  *     origin, even across a followed redirect),
  *   Pace (a pause between tests, if the suite sets one),
  *   PageElement (the interface every Elements enum implements),
+ *   PasswordPlaces (the places in a text that hold a password, such as a password field, which
+ *     are masked whatever they hold),
  *   Refused (reports once if the whole site blocks this machine, for example with a firewall or
  *     a bot check on this network, then does not run its tests and writes the run's finding),
  *   Roles (how each role signs in, as roles.json names it, and the ways in other than a form),

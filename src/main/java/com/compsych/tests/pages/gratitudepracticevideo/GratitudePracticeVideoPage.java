@@ -75,7 +75,7 @@ public class GratitudePracticeVideoPage extends LoadablePage<GratitudePracticeVi
 
         for (GratitudePracticeVideoElements element : PROVES_LOADED) {
             if (!WaitActions.waitForVisibilityOf(page, element)) {
-                throw new AssertionError(name() + " did not load! " + element.name() + " was not visible!");
+                throw new AssertionError(name() + " did not load! " + WaitActions.notVisible(page, element));
             }
         }
         // The URL, the title and the elements all match, so a late load event is only noted.
@@ -96,7 +96,7 @@ public class GratitudePracticeVideoPage extends LoadablePage<GratitudePracticeVi
      */
     @Override
     protected long crawlSettledMs() {
-        return 3000;
+        return 3300;
     }
 
     @Override

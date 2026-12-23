@@ -6,18 +6,18 @@
     "models": "none"
   },
   "build": {
-    "commit": "dbd37ee5662edb29bfefbe842322d76ed4525e54",
-    "branch": "main"
+    "commit": "93cdbaa4fde9e25fef7f598cf3449aeb23842549",
+    "branch": "claude/relaxed-bohr-k4u0vc"
   },
   "framework": "playwright",
-  "generatedAt": "2026-12-22T18:29:21.805Z",
-  "command": "suite-builder build https://www.compsych.com/ --playwright --cypress",
+  "generatedAt": "2026-12-23T01:51:41.403Z",
+  "command": "suite-builder build compsyche",
   "templates": "crawl/www.compsych.com.templates.json",
   "crawl": "crawl/www.compsych.com.crawl.json",
-  "crawlFileSaved": "2026-12-22T18:29:17.035Z",
+  "crawlFileSaved": "2026-12-23T01:09:27.955Z",
   "pages": {
     "ship": "all",
-    "crawl": "221267afcde2ff91",
+    "crawl": "c7899007b9afa84d",
     "signedIn": false,
     "roles": []
   },
@@ -46,5 +46,17 @@
   ],
   "flags": {},
   "flagsBy": "1.39.0",
-  "flagsVersion": 1
+  "flagsVersion": 1,
+  "crawlSha256": "7a5de9d98e52dfde24010c6257dde56d19bf78b2998965a382c1613104b33a12",
+  "yoursHashes": {
+    "CHANGES.md": "adec1efb0843e9bac1b44a811ef2aa92108abaab870d2238851846b2686948f2",
+    "KNOWN-DEFECTS.md": "7991fbef55b453871934e82e0822bb280dedb4952b9200feb1f63662e166903b",
+    "environments.json": "1b81ef54fac7294068b628d3090c0404c7e3180337dff65badeba52880e3b438",
+    "jira-loop/jira.properties": "322fbe47e0c0d894ece7cdafc24f258f3b7d8231fcaea4cf10b4fc320faec93f",
+    "roles.json": "9e6e5583b4eeb9e6cac930ff78bcf473301b116ff6092cade0bcf8ed9f8108e7",
+    "src/test/java/com/compsych/tests/cases/SmokeTest.java": "048d56bde7dde4d0c1d2fbc393b00038a23dbca55389be61089de195678ff852",
+    "src/test/resources/data/README.md": "c7d10d38b88985e2bbe71af85444bcbd4cf14129947e843efd2ca6609fa79db2",
+    "src/test/resources/data/example-accounts.csv": "cd16bd1e71ab03af6a3532ac3dba8447f14c395d54395953d462e18c53221571",
+    "src/test/resources/suite.properties": "0c11b8254b12a17a0b5586d3d6e2091e9b0266aca24a0df96d9749c7c7f3eb1c"
+  }
 }

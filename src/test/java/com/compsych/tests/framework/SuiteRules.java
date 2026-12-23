@@ -188,12 +188,11 @@ public final class SuiteRules {
                             + "A run only counts if the rules held in it, since a test passing beside broken rules "
                             + "says little. And a run counts only for the commit it ran: a pass from before a later "
                             + "commit says nothing of the code now.",
-                    "Commit your changes (a tree with changes is a warning under a plain mvn test, a failure under "
-                            + "suite test and the pipelines, which set SUITE_JUDGE=commit), then run the whole suite "
-                            + "on that commit with Suite Builder (suite test <project>, in the suite-builder folder, "
-                            + "never from here) so the run is recorded; fix the story's test if it failed, and the "
-                            + "other rules if they were broken in that run. A story that is not finished goes back to "
-                            + "stories/new/. Never edit runs/index.jsonl: it is the record of what ran."),
+                    "Commit your changes, then run the whole suite on that commit (mvn test in this folder, or suite "
+                            + "test <project> in the suite-builder folder) so the run is recorded; fix the story's "
+                            + "test if it failed, and the other rules if they were broken in that run. A story that is "
+                            + "not finished goes back to stories/new/. Never edit runs/index.jsonl: it is the record "
+                            + "of what ran."),
             new Rule("SR-24", "hard", "Test code does not delete files or run processes",
                     "A test only looks at the site: a delete can take a person's files, a process runs with the "
                             + "runner's rights, and the site's text must never reach either.",
@@ -420,11 +419,12 @@ public final class SuiteRules {
         }
         accounts(project, problems);
         publicRemote(project, problems);
-        stories(project, tests, problems);
         for (Map.Entry<Path, String> e : main.entrySet()) {
             if (e.getKey().getFileName().toString().endsWith("Elements.java")) twoNames(where(project, e.getKey()),
                     e.getValue(), problems);
         }
+        // This call comes last: SR-23 reads what the other rules found.
+        stories(project, tests, problems);
         return departed(project, problems);
     }
 
@@ -1137,24 +1137,42 @@ public final class SuiteRules {
     // ---- SR-23: a done story's test passed in its latest recorded run, and the rules passed in that run --
 
     /**
-     * The run index, with one line per run. Suite Builder's suite test command appends each line. The suite only reads
-     * the index and starts no run.
+     * The run index, with one line per run. RunRecord appends a line at the end of each run of all tests, and Suite
+     * Builder's suite test command appends one for the run it starts.
      */
     private static final Path RUN_INDEX = Path.of("runs", "index.jsonl");
 
+    /** The commands that run the whole suite and record the run. */
+    private static final String WHOLE_RUN =
+            "(mvn test in this folder, or suite test <project> in the suite-builder folder)";
+
     /** What SR-23 says in a run that suite test records: the stories are judged when the run ends. */
     static final String IN_HAND =
-            "this run is recorded by suite test, which judges each done story by it when the run ends: a story whose "
-            + "test does not pass in it fails the run then.";
+            "this run is recorded, and each done story is judged by it when the run ends: a story whose test does not "
+            + "pass in it fails the run then.";
 
-    /** Who acts on a story that no run of this commit shows passing, said after the command that makes such a run. */
+    /**
+     * The run in hand as a record of the index, or null when there is none to judge by. RunRecord sets this in a run of
+     * all
+     * tests. The record has no "rules" field.
+     */
+    static java.util.function.Supplier<Map<String, Object>> runInHand = () -> null;
+
+    /**
+     * Whether the rules held in the last report, SR-23 left out: "passed", "failed", or null when there was no report.
+     */
+    static String held;
+
+    /** Who acts on a story that no run of this commit shows passing, said after the commands that make such a run. */
     static final String WHO_ACTS =
-            " Whoever looks after the suite runs that command. After a commit of yours this is expected: say so in "
-            + "your report, and do not escalate it.";
+            " Whoever looks after the suite makes that run. After a commit of yours this is expected: say so in your "
+            + "report, and do not escalate it.";
 
     /**
      * Checks each class of each done story. The class's tests must all have passed in the latest run of the index that
      * ran them, and the suite's rules must have passed in that same run. A run's "rules" field leaves SR-23 itself out.
+     * In a run of all tests, the run in hand is the latest run: the tests' results so far and what the other rules
+     * found.
      * It does not matter which crawl a run was made
      * from. In a git repository, only a run of the commit being judged counts (see below). A run from before a later
      * commit, or of a tree with changes, is reported with the reason and the command that makes a run that counts. If
@@ -1164,18 +1182,11 @@ public final class SuiteRules {
      */
     private static void passedTheirRun(Path project, Map<String, String> done, Map<String, List<String>> classes,
             List<String> problems) throws IOException {
-        List<Map<?, ?>> runs = new ArrayList<>();
-        Path index = project.resolve(RUN_INDEX);
-        if (Files.isRegularFile(index)) {
-            for (String line : Files.readAllLines(index, StandardCharsets.UTF_8)) {
-                try {
-                    Object record = new Json(line).value();
-                    if (record instanceof Map<?, ?> m && m.get("id") instanceof String
-                            && m.get("results") instanceof Map<?, ?>) runs.add(m);
-                } catch (RuntimeException skipped) {
-                    // A half-written line from a killed run is skipped.
-                }
-            }
+        List<Map<?, ?>> runs = runs(project);
+        Map<String, Object> inHand = runInHand.get();
+        if (inHand != null) {
+            inHand.put("rules", heldIn(departed(project, problems)));
+            runs.add(inHand);
         }
         String[] repo = repository(project);
         // A plain mvn test reports a tree with changes once, as a warning, and judges nothing. The suite test command
@@ -1184,9 +1195,9 @@ public final class SuiteRules {
         if (repo != null && "true".equals(repo[1]) && !"commit".equals(System.getenv("SUITE_JUDGE"))) {
             if (!done.isEmpty()) add(problems, "SR-23", ADVISORY
                     + "the tree has uncommitted changes, so no run can stand for it: commit, then run the whole suite "
-                    + "on that commit with Suite Builder (suite test <project>, in the suite-builder folder, never "
-                    + "from here). SR-23 judges nothing until then; under suite test and the pipelines "
-                    + "(SUITE_JUDGE=commit) it fails instead.");
+                    + "on that commit " + WHOLE_RUN
+                    + ". SR-23 judges nothing until then; under suite test and the pipelines (SUITE_JUDGE=commit) it "
+                    + "fails instead.");
             return;
         }
         // Suite Builder's suite test sets SUITE_RECORDS_RUN=yes. It records this run and then judges each done story by
@@ -1217,17 +1228,15 @@ public final class SuiteRules {
                 }
                 if (latest == null) {
                     add(problems, "SR-23", file + ": " + name + " has no recorded run in " + RUN_INDEX.toString()
-                            .replace('\\', '/')
-                            + ", so nobody has seen its test pass. Run the whole suite with Suite Builder (suite test "
-                            + "<project>), or move the story back to stories/new/." + noRepository + WHO_ACTS);
+                            .replace('\\', '/') + ", so nobody has seen its test pass. Run the whole suite "
+                            + WHOLE_RUN + ", or move the story back to stories/new/." + noRepository + WHO_ACTS);
                     continue;
                 }
                 if (judged == null) {
                     add(problems, "SR-23", file + ": its latest recorded run (" + latest.get("id")
                             + ") does not stand for HEAD " + shortCommit(repo[0]) + ": " + whyNot(latest, repo)
-                            + ". Commit what you changed, then run the whole suite on that commit with Suite Builder "
-                                    + "(suite test <project>, in the suite-builder folder, never from here), or move "
-                                    + "the story back to stories/new/." + WHO_ACTS);
+                            + ". Commit what you changed, then run the whole suite on that commit " + WHOLE_RUN
+                                    + ", or move the story back to stories/new/." + WHO_ACTS);
                     continue;
                 }
                 List<String> notPassed = new ArrayList<>();
@@ -1244,11 +1253,37 @@ public final class SuiteRules {
                     add(problems, "SR-23", file + ": " + name + " passed in its latest recorded run ("
                             + judged.get("id") + "), but the suite's rules did "
                             + ("failed".equals(judged.get("rules")) ? "not pass" : "not run")
-                            + " in it. Run the whole suite again (suite test <project>) once the rules hold."
+                            + " in it. Run the whole suite again " + WHOLE_RUN + " once the rules hold."
                             + noRepository);
                 }
             }
         }
+    }
+
+    /** The run index's records, oldest first. A half-written line from a killed run is left out. */
+    static List<Map<?, ?>> runs(Path project) throws IOException {
+        List<Map<?, ?>> runs = new ArrayList<>();
+        Path index = project.resolve(RUN_INDEX);
+        if (!Files.isRegularFile(index)) return runs;
+        for (String line : Files.readAllLines(index, StandardCharsets.UTF_8)) {
+            try {
+                if (parsed(line) instanceof Map<?, ?> m && m.get("id") instanceof String
+                        && m.get("results") instanceof Map<?, ?>) runs.add(m);
+            } catch (RuntimeException skipped) {
+                // The line is no record.
+            }
+        }
+        return runs;
+    }
+
+    /** A JSON text, read. Numbers, true, false and null come back as their text. */
+    static Object parsed(String json) {
+        return new Json(json).value();
+    }
+
+    /** "failed" when a hard or story rule other than SR-23 found something, otherwise "passed". */
+    private static String heldIn(List<String> problems) {
+        return problems.stream().anyMatch(p -> failing(p) && !p.startsWith("[SR-23]")) ? "failed" : "passed";
     }
 
     // ---- SR-23 and the commit --------------------------------------------------------------------
@@ -1282,7 +1317,7 @@ public final class SuiteRules {
      *
      * @return HEAD, "true" or "false" for changes outside runs/ and the dashboard, and the fingerprint; or null
      */
-    private static String[] repository(Path project) {
+    static String[] repository(Path project) {
         String head = gitRead(new ProcessBuilder("git", "rev-parse", "HEAD"), project);
         String changes = gitRead(
                 new ProcessBuilder("git", "status", "--porcelain", "--", ".", ":(exclude)runs",
@@ -1898,6 +1933,7 @@ public final class SuiteRules {
      * warning. It returns the problems unchanged. The report's first line counts the warnings.
      */
     public static List<String> report(List<String> problems) {
+        held = heldIn(problems);
         StringBuilder md = new StringBuilder();
         long warnings = problems.stream().filter(p -> !failing(p)).count();
         md.append("advisory warnings: ").append(warnings).append("\n\n# The suite's rules, this run\n");

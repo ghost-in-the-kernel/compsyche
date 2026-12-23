@@ -150,6 +150,36 @@ public final class WaitActions {
         return waitFor(element.locator(page), WaitForSelectorState.VISIBLE, timeoutMs, element.label());
     }
 
+    /**
+     * The function that returns, for a locator that found nothing visible, the heading it looked for and the headings
+     * the page shows.
+     */
+    private static final String NOT_VISIBLE =
+            "(function (locator) {\n  var words = [], found, one = /normalize-space\\(translate\\(text\\(\\),[^)]*\\)"
+            + "\\)=(?:'([^']*)'|\"([^\"]*)\")/g;\n  while ((found = one.exec(String(locator)))) words.push(found[1] || "
+            + "found[2]);\n  var shown = [], all = document.querySelectorAll(\"h1, h2, h3, h4, h5, h6, [role=heading]"
+            + "\");\n  for (var i = 0; i < all.length; i++) {\n    var text = (all[i].innerText || \"\").replace(/"
+            + "\\s+/g, \" \").trim();\n    if (text && all[i].getClientRects().length && "
+            + "getComputedStyle(all[i]).visibility !== \"hidden\") shown.push(text);\n  }\n  var cut = shown.slice(0, "
+            + "8).map(function (text) { return text.length > 80 ? text.slice(0, 80) + \"...\" : text; });\n  return "
+            + "(words.length ? \" Expected the heading \\\"\" + words.join(\"\\\" or \\\"\") + \"\\\".\" : \"\")\n    "
+            + "+ (cut.length ? \" The page shows the headings: \\\"\" + cut.join(\"; \") + \"\\\".\" : \" The page "
+            + "shows no heading.\");\n})";
+
+    /**
+     * What a failure says of an element that did not show. It gives its name, the heading it looked for and the
+     * headings on the page.
+     */
+    public static String notVisible(Page page, PageElement element) {
+        String said = element.name() + " was not visible!";
+        try {
+            return said + page.evaluate(NOT_VISIBLE, element.locator(page).toString());
+        } catch (PlaywrightException e) {
+            // The page is between two pages, or gone.
+            return said;
+        }
+    }
+
     /** Waits until the element is in the page, visible or not. */
     public static boolean waitForPresenceOf(Page page, PageElement element) {
         return waitFor(element.locator(page), WaitForSelectorState.ATTACHED, elementTimeout(), element.label());
@@ -312,7 +342,8 @@ public final class WaitActions {
                     + " elements on the page; its locator must match one (add .first(), or narrow it: "
                     + "ai/recipes/add-an-element.md)", e);
         }
-        if (m.contains("SyntaxError") || m.contains("is not a valid") || m.contains("while parsing")
+        if (m.contains("SyntaxError") || m.contains("is not a valid") || m.contains("not a legal expression")
+                || m.contains("did not match the expected pattern") || m.contains("while parsing")
                 || m.contains("Unknown engine")) {
             throw new AssertionError(label + "'s locator is not valid: " + StepLog.reason(e), e);
         }

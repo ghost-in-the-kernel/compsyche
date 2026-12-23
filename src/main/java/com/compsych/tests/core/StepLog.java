@@ -234,13 +234,22 @@ public final class StepLog {
     }
 
     /**
+     * The step a failed test failed at, after these words, whose {n} is the step's number; "" when it took no step.
+     * What the step typed or read is masked.
+     */
+    public static String failedStep(String words) {
+        List<String> steps = STEPS.get();
+        return steps.isEmpty() ? "" : words.replace("{n}", String.valueOf(steps.size()))
+                + maskedStep(steps.get(steps.size() - 1), maskReason);
+    }
+
+    /**
      * What BaseTest prints when a second try fails the same way as the first. It is one short line.
      * The reason is printed just above it, with the first try.
      */
     public static String failedAgain() {
         List<String> steps = STEPS.get();
-        String where = steps.isEmpty() ? "before its first step" : "at step " + steps.size() + ": "
-                + steps.get(steps.size() - 1);
+        String where = steps.isEmpty() ? "before its first step" : failedStep("at step {n}: ");
         return "   FAILED again the same way, in a clean browser, " + where;
     }
 

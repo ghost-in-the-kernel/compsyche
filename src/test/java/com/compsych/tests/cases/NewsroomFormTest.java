@@ -42,7 +42,7 @@ class NewsroomFormTest extends BaseTest {
                 .holds(NewsroomElements.DEADLINE_IF_APPLICABLE_INPUT, form.deadlineIfApplicable());
     }
 
-    // ==== YOURS (tests): safe to edit; kept once you change it, updated until then ==== default fb1783e4
+    // ==== YOURS (tests): safe to edit; kept once you change it, updated until then ==== default 04a798ad
     // You write the test of what happens after Send.
     // Run that test against a test copy of the site (-DbaseUrl=https://staging...). For example:
     //
@@ -51,7 +51,7 @@ class NewsroomFormTest extends BaseTest {
     // void sendingTheFormSaysThankYou() {
     //     NewsroomPage here = new NewsroomPage(page).open();
     //     here.execute().fillNameRequiredForm(NameRequired.sample());
-    //     here.click().deadlineIfApplicableChooseDate();
+    //     here.click().submit();
     //     here.verify().showsText("Thank you");
     // }
     // ==== END YOURS (tests) ====

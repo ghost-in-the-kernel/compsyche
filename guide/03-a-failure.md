@@ -4,6 +4,13 @@
 A failed test says which step failed, and why, in a sentence: what it expected and what it found. Its evidence is
 in `target/failures/<TestClass>/<test>/`: a screenshot, the page as it was, the steps taken, its console errors and failed requests, and a trace (open it at https://trace.playwright.dev).
 
+A run ends with "What failed, and what to do next". For each failed test it gives what the test expected, what
+happened, its evidence folder and one command. Copy that command: it runs that test again, with the settings of the
+run. Where a setting's value holds a login or a password, the command leaves it out and says so.
+
+A recorded test can say "The record is not as the manual crawl found it". An earlier run changed the site's data: put
+the data back, or give the test another record.
+
 ## Before you fix anything
 
 - **Tried twice.** A generated test that fails is tried once more in a clean browser. One that passes the second

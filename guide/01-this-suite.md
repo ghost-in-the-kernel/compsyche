@@ -16,6 +16,7 @@ them, and ask every address the site linked to again. It needs nothing of Suite 
 | `stories/` | Stories to turn into tests: `new/`, then `done/` once a test covers each. |
 | `KNOWN-ISSUES.md`, `AUDIT.html` | Findings about the site itself, from the read, each with why it matters and the likely fix. |
 | `dashboard.html` | The suite's runs, the newest 100 first, a line each, written by each run of all tests (a run of smoke, a family or one test adds none); the older ones stay in `dashboard/history.tsv`, and a run with failures has a page of its own in `dashboard/reports/`. Account values and anything shaped like a key are masked. Commit it, with `dashboard/`, to keep the history. |
+| `runs/` | The record of each run of all tests: its commit, and how each test did. Rule SR-23 reads it for the stories in `stories/done/`. Commit it. |
 | `bugs/` | Bugs: those Suite Builder filed for findings a test trips on (`open/`), closed ones, and `FIXED.md`. |
 | `SITE-GRAPH.md` | The site's kinds of page and the links between them; which links a test follows. |
 | `crawl/` | The read of the site the suite was built from, and its pages as they were. |

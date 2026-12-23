@@ -19,5 +19,4 @@ after a form is sent; ask for a saved page of that.
 - **`Media Outlet(Required)` / `Media outlet*` / `input_5`**: `text field`. In `CompsychInTheNewsListElements` as `MEDIA_OUTLET_INPUT`: `enter().mediaOutlet(...)`.
 - **`Query(Required)` / `Let us know what's on your mind. Have a question for us?...` / `input_3`**: `text area`. In `CompsychInTheNewsListElements` as `QUERY_INPUT`: `enter().query(...)`.
 - **`Deadline (if applicable)` / `input_6`**: `text field`. In `CompsychInTheNewsListElements` as `DEADLINE_IF_APPLICABLE_INPUT`: `enter().deadlineIfApplicable(...)`.
-- **`Deadline (if applicable): Choose date on calendar`**: `button`. In `CompsychInTheNewsListElements` as `DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON`: `click().deadlineIfApplicableChooseDate()`.
 - **`Submit`**: `button`. In `CompsychInTheNewsListElements` as `SUBMIT_BUTTON`: `click().submit()`.

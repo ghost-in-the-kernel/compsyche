@@ -8,6 +8,10 @@ A story is what someone wants checked, in their words: a file in `stories/new/`,
 - A story it cannot test as written comes back with a question (a push-back) in its file. Answer under it, on a
   line starting `Answer:`, and run it again.
 - A story whose tests pass moves to `stories/done/`, with a note naming each criterion's test.
+- A run of the whole suite on its commit shows a done story's tests passed (rule SR-23): commit, then `mvn test`.
+  The run is recorded in `runs/index.jsonl`, so commit `runs/` too. A run of a few tests is not recorded.
+
+A path you recorded needs no story: `crew`, "Make tests from what you recorded" (the guide's page "A path the tests missed").
 
 Stories can come from Jira: `jira login` once, then `jira pull` brings the ready ones in, and `jira push` sends each
 card its tests or its questions (`jira-loop/README.md`).

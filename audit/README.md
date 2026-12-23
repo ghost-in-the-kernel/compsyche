@@ -2,7 +2,7 @@
 # The audit tests
 
 One test per item the site's audit found (a link, a header, a field, a page), each asking the site again what the audit
-saw: 154 items, in `src/test/java/com/compsych/tests/cases/audit/`, one file a finding code. They are rebuilt from the crawl;
+saw: 156 items, in `src/test/java/com/compsych/tests/cases/audit/`, one file a finding code. They are rebuilt from the crawl;
 a team adds none of its own (its checks are stories). Every suite has them, with its audit as AUDIT.md; a finding that
 only an optional class of the build brings is in the audit and here only when the suite was built with that class.
 

@@ -29,13 +29,13 @@ password. Its own lines say what each way needs.
 
 ## Check that an account signs in
 
-Each role has a sign-in check: a test that signs in and does nothing else. Admin has one when the build saw a sign
-of admin (an admin sign-in form, a sign-in as admin, admin asked for, or an admin account), or when the suite was
-built without a crawl. Run it when an account is new or has changed, before the other tests.
+A role with a way in has a sign-in check: a test that signs in and does nothing else. `user` and `admin` have one when
+the build saw a sign of them, such as a sign-in form of their own or a sign-in as them, or when the suite was built
+without a crawl. Run it when an account is new or has changed, before the other tests.
 
 | To | Type |
 | --- | --- |
-| check one role (`user`) | `mvn test -Dtest=UserSignInTest` |
+| check one role | `mvn test -Dtest=<Role>SignInTest` |
 | check every role | `mvn test -Dgroups=sign-in` |
 
 They run only when you ask for them. When a sign-in fails, its message starts with one word:

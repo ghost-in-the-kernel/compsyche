@@ -19,7 +19,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -37,9 +36,10 @@ import org.junit.platform.launcher.TestPlan;
  * and a failed test's evidence (target/failures/). You can open the report in a browser or keep it with a pipeline's
  * run. A run of all tests then adds its line to the suite's history, dashboard.html (Dashboard); a run of some tests
  * prints
- * that it adds none. If the site's infrastructure
- * blocked the run (core/Refused), all three report the finding: last in the run's output, at the top of the report,
- * and on the dashboard, as refused rather than failed.
+ * that it adds none. A run of all tests is also recorded in runs/index.jsonl (RunRecord). If the site's infrastructure
+ * blocked the run (core/Refused), all three report the finding: in the run's output, at the top of the report,
+ * and on the dashboard, as refused rather than failed. The run's last lines are its failed tests and what to do next
+ * (FailedTests).
  */
 public final class RunReport implements TestExecutionListener {
     /** The kinds of test in reading order: the site's kinds first, then the suite's own (harness, rules). */
@@ -56,6 +56,8 @@ public final class RunReport implements TestExecutionListener {
     /** Each test as it finished: kind, where (class > test), status, ms, reason. */
     private final List<String[]> rows = new ArrayList<>();
     private final Map<String, Long> started = new HashMap<>();
+    private final FailedTests failures = new FailedTests();
+    private final RunRecord record = new RunRecord();
     private TestPlan plan;
 
     @Override
@@ -63,6 +65,7 @@ public final class RunReport implements TestExecutionListener {
         this.plan = plan;
         StepLog.console(); // Called before the run's first line.
         RerunOnce.startRun();
+        record.start(plan);
         // The notice about the environment's API key comes first, in a box: an off switch (core/SiteConfig).
         if (!SiteConfig.apiNotice().isEmpty()) System.out.println(SiteConfig.apiNoticeBoxed());
         System.out.println(SiteConfig.settings());
@@ -86,7 +89,10 @@ public final class RunReport implements TestExecutionListener {
 
     @Override
     public synchronized void executionFinished(TestIdentifier test, TestExecutionResult result) {
-        if (!test.isTest()) return;
+        record.finished(test, result);
+        boolean failed = result.getStatus() == TestExecutionResult.Status.FAILED;
+        // A class that failed before its tests (@BeforeAll) counts as one failed test.
+        if (!test.isTest() && !failed) return;
         String kind = kindOf(test);
         // The names run from the class down. The engine above the class has no parent, so it is left out.
         List<String> names = new ArrayList<>();
@@ -95,10 +101,10 @@ public final class RunReport implements TestExecutionListener {
         String where = String.join(" > ", names);
         long ms = System.currentTimeMillis() - started.getOrDefault(test.getUniqueId(), System.currentTimeMillis());
         boolean skipped = result.getStatus() == TestExecutionResult.Status.ABORTED;
-        String how = skipped ? "skipped" : result.getStatus().name().toLowerCase(Locale.ROOT);
-        rows.add(
-                new String[] {kind, where, how, String.valueOf(ms), result.getThrowable().map(StepLog::reason)
-                .orElse("")});
+        String how = skipped ? "skipped" : failed ? "failed" : "passed";
+        String reason = result.getThrowable().map(StepLog::reason).orElse("");
+        rows.add(new String[] {kind, where, how, String.valueOf(ms), reason});
+        if (failed) failures.add(plan, test, where, reason);
         // A test blocked by an open bug (bugs/open/) is counted under that bug at the run's end, not as a failure of
         // the suite.
         result.getThrowable().map(Throwable::getCause).filter(KnownBugs.Blocked.class::isInstance)
@@ -117,6 +123,7 @@ public final class RunReport implements TestExecutionListener {
 
     @Override
     public synchronized void executionSkipped(TestIdentifier test, String reason) {
+        record.skipped(test);
         long tests = test.isTest() ? 1 : plan.getDescendants(test).stream().filter(TestIdentifier::isTest).count();
         if (tests > 0) notRun.merge(test.getDisplayName() + ": " + reason, tests, Long::sum);
     }
@@ -144,6 +151,8 @@ public final class RunReport implements TestExecutionListener {
         if (!report.isEmpty()) System.out.println(report);
         writeReport(report, data);
         dashboard();
+        record.end();
+        if (!failures.lines().isEmpty()) System.out.println(failures.lines());
     }
 
     /**
@@ -161,7 +170,7 @@ public final class RunReport implements TestExecutionListener {
         int[] counts = new int[3];
         List<String[]> failures = new ArrayList<>();
         for (String[] r : rows) {
-            counts[r[2].equals("successful") ? 0 : r[2].equals("failed") ? 1 : 2]++;
+            counts[r[2].equals("passed") ? 0 : r[2].equals("failed") ? 1 : 2]++;
             if (!r[2].equals("failed")) continue;
             failures.add(new String[] {r[1], r[4], Dashboard.evidence(r[1])});
         }
@@ -191,7 +200,8 @@ public final class RunReport implements TestExecutionListener {
                 .append(n[1]).append(" passed").append(skippedOf(n)));
         html.append("</table><h2>Tests</h2><table><tr><th>Kind<th>Test<th>How<th>ms<th>Why");
         for (String[] r : rows) {
-            Path evidence = Path.of("target", "failures", r[1].substring(0, r[1].indexOf(" > ")));
+            int gap = r[1].indexOf(" > ");
+            Path evidence = Path.of("target", "failures", gap < 0 ? r[1] : r[1].substring(0, gap));
             String link = r[2].equals("failed") && Files.isDirectory(evidence) ? " (<a href=\"failures/"
                     + escape(evidence.getFileName().toString()) + "/\">evidence</a>)" : "";
             html.append("<tr class=").append(r[2]).append("><td>").append(r[0]).append("<td>").append(escape(r[1]))

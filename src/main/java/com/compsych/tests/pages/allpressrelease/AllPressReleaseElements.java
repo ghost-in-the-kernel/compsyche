@@ -55,9 +55,6 @@ public enum AllPressReleaseElements implements PageElement {
     /** The text field "Deadline (if applicable)". The crawl saw it on /all-press-releases/5/. */
     DEADLINE_IF_APPLICABLE_INPUT(
             page -> page.getByLabel("Deadline (if applicable)", new Page.GetByLabelOptions().setExact(true))),
-    /** The button "Deadline (if applicable): Choose date on calendar". The crawl saw it on /all-press-releases/5/. */
-    DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON(
-            page -> page.locator("xpath=//button[@id='datepicker_toggle_input_4_6']")),
     /** The button "Submit". The crawl saw it on /all-press-releases/5/. */
     SUBMIT_BUTTON(
             page -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit").setExact(true))),

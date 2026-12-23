@@ -274,8 +274,8 @@ public final class LinkReport {
     }
 
     /**
-     * The statuses that mean a page is gone, as the crawl's audit defines it (SITE-33): 404 and 410. No response twice
-     * also means gone.
+     * The statuses that mean a page is gone, as the crawl's audit defines it (SITE-33): 404 and 410. A host that is not
+     * found, or that refuses the connection, twice, is gone too.
      */
     private static final List<Integer> GONE = List.of(404, 410);
 
@@ -292,9 +292,10 @@ public final class LinkReport {
      * {@value #REDIRECTS} redirects for its HEAD, its GET and its second request together, and the GET and the second
      * request start from the URL that responded.
      * <p>
-     * A link is gone, as the crawl's audit defines it, on 404 or 410, or on no response twice. A site that keeps test
-     * tools out (401, 403, 429, 999) is never judged, and neither is any other error (a server error, or a rejection
-     * of the way the link was requested).
+     * A link is gone, as the crawl's audit defines it, on 404 or 410, or when its host is not found or refuses the
+     * connection twice. A site that keeps test tools out (401, 403, 429, 999) is never judged, and neither is any
+     * other error (a server error, or a rejection of the way the link was requested), nor a response that did not
+     * come in time or a connection that dropped.
      * When example.com gives no response either, no link without a response is called gone.
      * What is not judged is counted in the test's output and the report, and a response to HEAD alone is marked as
      * such. Writes target/external-link-report.md and returns each link that responded in the crawl and is gone now.
@@ -313,34 +314,39 @@ public final class LinkReport {
         Rows rows = new Rows("Gone since the crawl", "Broken in the crawl, still listed",
                 "Keeping test tools out (401, 403, 429, 999): not judged",
                 "No answer, and example.com gave none either: this computer's network, not judged", "Answering",
-                "Leading further in than the site under test (a private network, this computer): not asked", NOT_GONE);
+                "Leading further in than the site under test (a private network, this computer): not asked", NOT_GONE,
+                        NO_ANSWER);
         int afterOk = 0;
         for (int i = 0; i < links.size(); i++) {
             String[] link = links.get(i);
             Asked a = asked.get(i);
             int now = a.status;
-            boolean gone = now == 0 || GONE.contains(now);
+            boolean gone = now == 0 ? a.nobodyThere : GONE.contains(now);
             int section = a.notAsked != null ? 5 : now == 0 && cut ? 3 : link[2].equals("barred")
                     || List.of(401, 403, 429, 999).contains(now) ? 2
-                    : link[2].equals("broken") ? 1 : gone ? 0 : now >= 400 ? 6 : 4;
+                    : link[2].equals("broken") ? 1 : gone ? 0 : now == 0 ? 7 : now >= 400 ? 6 : 4;
             if (section == 6 && link[1].matches("2\\d\\d")) afterOk++;
             rows.add(section, link[0], link[1], a.notAsked != null ? a.notAsked : a.said(), link[3]);
-            if (section == 0) since.add(link[0] + (now == 0 ? " gave no answer" : " answered " + now) + " (" + link[1]
-                    + " in the crawl), linked from " + link[3]);
+            if (section == 0) since.add(link[0]
+                    + (now == 0 ? " gave no answer (its host is not found, or refuses the connection)" : " answered "
+                    + now) + " (" + link[1] + " in the crawl), linked from " + link[3]);
         }
         String notJudged = notJudged(
                 new String[] {"another error than 404 or 410 now, after 2xx in the crawl",
                 "another error than 404 or 410",
                 "keeping test tools out (401, 403, 429, 999)", "no answer while example.com gave none either",
-                        "leading further in than the site under test, not asked"},
-                new int[] {afterOk, rows.size(6) - afterOk, rows.size(2), rows.size(3), rows.size(5)});
+                        "leading further in than the site under test, not asked",
+                        "no answer in time, or a dropped connection, twice"},
+                new int[] {afterOk, rows.size(6) - afterOk, rows.size(2), rows.size(3), rows.size(5), rows.size(7)});
         if (!notJudged.isEmpty()) StepLog.note("Not judged (" + EXTERNAL_REPORT + "): " + notJudged);
         rows.write(EXTERNAL_REPORT,
                 "# Links to other sites\n\nEvery link to another site the crawl got an answer from, asked again by "
                 + "this run as the crawl asked\n"
                 + "it (HEAD, and an error confirmed by GET; \"HEAD only\": no GET was asked). One that answered in the "
                         + "crawl and is gone now\n"
-                + "(404 or 410, or no answer twice) fails LinkReportTest; any other error is listed, not judged.\n"
+                + "(404 or 410, or its host not found or refusing the connection, twice) fails LinkReportTest; "
+                        + "anything else is listed,\n"
+                + "not judged.\n"
                 + (notJudged.isEmpty() ? "" : "\nNot judged: " + notJudged + "\n"));
         return since;
     }
@@ -360,6 +366,9 @@ public final class LinkReport {
             "Answering with another error than 404 or 410 (a server error, or a refusal of how it was asked): the page "
             + "is there, not judged";
 
+    /** The section for a link whose host did not respond in time, or dropped the connection. */
+    private static final String NO_ANSWER = "No answer in time, or a dropped connection, twice: not judged";
+
     /** The most redirects that one link may follow, for its HEAD, GET and second request together. */
     static final int REDIRECTS = 20;
 
@@ -375,6 +384,8 @@ public final class LinkReport {
         boolean headOnly;
         String before;
         String notAsked;
+        /** True when the last request failed because the host is not found or refuses the connection. */
+        boolean nobodyThere;
         int redirects = REDIRECTS;
 
         Asked(String url) {
@@ -410,6 +421,7 @@ public final class LinkReport {
          * checked before it is sent.
          */
         private int follow(Once once, String method, int site) {
+            nobodyThere = false;
             try {
                 for (;;) {
                     int to = depthOf(at);
@@ -425,9 +437,24 @@ public final class LinkReport {
                     at = URI.create(at).resolve(answer.location()).toString();
                 }
             } catch (RuntimeException | AssertionError e) {
+                nobodyThere = nobodyThere(e);
                 return 0;
             }
         }
+    }
+
+    /**
+     * True when a request failed because the host is not found or refuses the connection, by the error and its causes.
+     * False for a timeout or a dropped connection.
+     */
+    static boolean nobodyThere(Throwable e) {
+        for (Throwable cause = e; cause != null; cause = cause.getCause()) {
+            String said = String.valueOf(cause.getMessage());
+            if (said.contains("ENOTFOUND") || said.contains("ECONNREFUSED")) return true;
+            if (cause instanceof java.net.ConnectException
+                    || cause instanceof java.net.UnknownHostException) return !said.contains("timed out");
+        }
+        return false;
     }
 
     private static final String[] FURTHER = {"the internet", "a private network", "this computer",

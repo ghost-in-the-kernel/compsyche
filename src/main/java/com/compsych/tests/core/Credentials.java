@@ -45,10 +45,10 @@ public final class Credentials {
     /** A blank account file, for you to fill in. */
     public static final String BLANK = "Username:\nPassword:\n";
     /**
-     * The passwords handed out to the running test on its thread, by role. A failure's evidence masks them
-     * (Evidence). The map is emptied as each test starts (BaseTest).
+     * The accounts handed out to the running test on its thread, by role. A failure's evidence masks their passwords
+     * and shows their usernames (Evidence). The map is emptied as each test starts (BaseTest).
      */
-    private static final ThreadLocal<Map<String, String>> GIVEN = ThreadLocal.withInitial(java.util.TreeMap::new);
+    private static final ThreadLocal<Map<String, Account>> GIVEN = ThreadLocal.withInitial(java.util.TreeMap::new);
     /**
      * The secrets handed out to the running test, by name (SiteConfig.secret, Api.bearer). They are masked like its
      * passwords.
@@ -71,7 +71,7 @@ public final class Credentials {
      * field initialiser of a test class. These values are never emptied, so they are masked in every later
      * test.
      */
-    private static final Map<String, String> OUTSIDE_GIVEN = new ConcurrentHashMap<>();
+    private static final Map<String, Account> OUTSIDE_GIVEN = new ConcurrentHashMap<>();
     private static final Map<String, String> OUTSIDE_SECRETS = new ConcurrentHashMap<>();
     private static final Set<String> OUTSIDE_HEADERS = ConcurrentHashMap.newKeySet();
     /**
@@ -97,7 +97,7 @@ public final class Credentials {
     public static final String PASSWORD_MARK = "[the account's password]";
     /** The words that replace the value of a session cookie. */
     public static final String COOKIE_MARK = "[session cookie]";
-    /** A shorter value is not masked. */
+    /** A shorter value is masked only in a password's places (PasswordPlaces). */
     public static final int MASK_MIN = 4;
     /**
      * A value of only letters and digits that is shorter than this is masked only where it stands as a whole word.
@@ -115,8 +115,8 @@ public final class Credentials {
     }
 
     /**
-     * An account: the username and password typed to sign in, and where they came from. Printing an account never shows
-     * them.
+     * An account: the username and password typed to sign in, and where they came from. Printing an account shows
+     * neither.
      */
     public static final class Account {
         private final String username;
@@ -174,12 +174,24 @@ public final class Credentials {
     }
 
     /**
+     * The role with the username it signs in with, such as {@code user (robin.reader)}. A role with no account is
+     * returned as it is.
+     */
+    public static String named(String role) {
+        try {
+            return role + " (" + of(role).username() + ")";
+        } catch (AssertionError none) {
+            return role;
+        }
+    }
+
+    /**
      * Records an account handed out to the running test. Its password is kept in memory only, for the evidence to mask.
      */
     private static Account given(String role, Account account) {
         VERSION.incrementAndGet();
         boolean inTest = IN_TEST.get();
-        (inTest ? GIVEN.get() : OUTSIDE_GIVEN).put(role, account.password());
+        (inTest ? GIVEN.get() : OUTSIDE_GIVEN).put(role, account);
         Set<String> headers = inTest ? HEADERS.get() : OUTSIDE_HEADERS;
         String pair = account.username() + ":" + account.password();
         headers.add(pair);
@@ -275,9 +287,9 @@ public final class Credentials {
         VERSION.incrementAndGet();
     }
 
-    /** The passwords handed out, by role, both outside any test and to the running test. */
-    private static Map<String, String> passwords() {
-        Map<String, String> all = new java.util.TreeMap<>(OUTSIDE_GIVEN);
+    /** The accounts handed out, by role, both outside any test and to the running test. */
+    private static Map<String, Account> accounts() {
+        Map<String, Account> all = new java.util.TreeMap<>(OUTSIDE_GIVEN);
         all.putAll(GIVEN.get());
         return all;
     }
@@ -286,21 +298,31 @@ public final class Credentials {
      * The names of the roles whose accounts the running test was handed, plus the roles handed out outside any test.
      */
     public static Set<String> rolesGiven() {
-        return Collections.unmodifiableSet(passwords().keySet());
+        return Collections.unmodifiableSet(accounts().keySet());
     }
 
-    /** The roles whose password is too short to mask (MASK_MIN). */
+    /** The roles whose password is masked only in a password's places, because it is too short (MASK_MIN). */
     public static List<String> tooShort() {
         List<String> roles = new ArrayList<>();
-        for (Map.Entry<String, String> account : passwords().entrySet()) if (account.getValue()
+        for (Map.Entry<String, Account> account : accounts().entrySet()) if (account.getValue().password()
                 .length() < MASK_MIN) roles.add(account.getKey());
+        return roles;
+    }
+
+    /** The roles whose password is their username. It is masked only in a password's places. */
+    public static List<String> sameAsUsername() {
+        List<String> roles = new ArrayList<>();
+        for (Map.Entry<String, Account> account : accounts().entrySet()) if (account.getValue().password()
+                .equals(account.getValue().username())) roles.add(account.getKey());
         return roles;
     }
 
     /**
      * Returns the text with the passwords handed out to the running test, and the session's cookie values, replaced by
-     * words that name what was there. Each value is found as typed, and as a page, a URL or a script writes it.
-     * Nothing else is changed.
+     * words that name what was there. A password's places are masked first, whatever they hold (PasswordPlaces). Then
+     * each value is found as typed, and as a page, a URL or a script writes it. A username stays as it is, even when
+     * the
+     * password is the same. Nothing else is changed.
      */
     public static String masked(String text, Collection<String> sessionValues) {
         return masker(sessionValues).apply(text);
@@ -319,15 +341,23 @@ public final class Credentials {
             return text -> text == null ? null : note;
         }
         Map<String, String> marks = new LinkedHashMap<>();
-        for (String password : passwords().values()) forms(password, PASSWORD_MARK, marks);
-        for (String value : session) forms(value, COOKIE_MARK, marks);
+        for (Account account : accounts().values()) forms(account.password(), PASSWORD_MARK, marks);
+        Map<String, String> others = new LinkedHashMap<>();
+        for (String value : session) forms(value, COOKIE_MARK, others);
         for (Map.Entry<String, String> secret : secrets().entrySet()) forms(secret.getValue(), "[the secret "
-                + secret.getKey() + "]", marks);
-        for (String header : OUTSIDE_HEADERS) forms(header, HEADER_MARK, marks);
-        for (String header : HEADERS.get()) forms(header, HEADER_MARK, marks);
-        if (marks.isEmpty()) return text -> text;
-        Masking masking = new Masking(marks);
-        return text -> text == null ? null : masking.apply(text);
+                + secret.getKey() + "]", others);
+        for (String header : OUTSIDE_HEADERS) forms(header, HEADER_MARK, others);
+        for (String header : HEADERS.get()) forms(header, HEADER_MARK, others);
+        others.forEach(marks::putIfAbsent);
+        Set<String> usernames = new java.util.LinkedHashSet<>();
+        for (Account account : accounts().values()) if (!account.username().isBlank()) usernames.addAll(
+                spellings(account.username()));
+        // A test that was handed no account and no secret has no password's places masked.
+        boolean places = !accounts().isEmpty() || !secrets().isEmpty();
+        if (!places && marks.isEmpty()) return text -> text;
+        Masking masking = new Masking(marks, others.keySet(), usernames);
+        return text -> text == null ? null : masking.apply(
+                places ? PasswordPlaces.masked(text, PASSWORD_MARK, HEADER_MARK, marks) : text);
     }
 
     /**
@@ -337,6 +367,9 @@ public final class Credentials {
      */
     private static final class Masking {
         private final Map<String, String> marks;
+        /** The values that are masked inside a username too: every value but a password. */
+        private final Set<String> others;
+        private final Set<String> usernames;
         private final Map<Integer, List<String>> byStart = new java.util.HashMap<>();
         private final Set<String> words = new java.util.HashSet<>();
         /** How many characters this text's masking compared (MASK_WORK). */
@@ -344,8 +377,10 @@ public final class Credentials {
         /** The mark of the value the last match() found. */
         private String mark;
 
-        Masking(Map<String, String> marks) {
+        Masking(Map<String, String> marks, Set<String> others, Set<String> usernames) {
             this.marks = marks;
+            this.others = others;
+            this.usernames = usernames;
             for (String value : marks.keySet()) {
                 byStart.computeIfAbsent(start(value, 0), k -> new ArrayList<>()).add(value);
                 if (isWord(value)) words.add(value);
@@ -399,13 +434,16 @@ public final class Credentials {
         /**
          * The length of the longest value found at {@code at}, and its mark (mark); 0 when none is. A value of the
          * page's own
-         * shape (a word) counts only where it stands alone, unless {@code alone} is false.
+         * shape (a word) counts only where it stands alone, unless {@code alone} is false. A password inside a username
+         * does not count.
          */
         int match(String text, int at, boolean alone) {
             int best = 0;
             for (String value : byStart.getOrDefault(start(text, at), List.of())) {
                 if (value.length() > best && same(text, at, value)
-                        && (!alone || !words.contains(value) || standsAlone(text, at, value.length()))) {
+                        && (!alone || !words.contains(value) || standsAlone(text, at, value.length()))
+                        && (others.contains(value)
+                                || !PasswordPlaces.insideUsername(text, at, value.length(), usernames))) {
                     best = value.length();
                     mark = marks.get(value);
                 }

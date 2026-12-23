@@ -20,7 +20,7 @@ public class CompsychInTheNewsListTasks {
 
     /**
      * Fills the form "Name(Required)" field by field, in page order, and stops before sending it. To send it, a story
-     * adds {@code .click().deadlineIfApplicableChooseDate()}. The crawl did not see what the site does after that.
+     * adds {@code .click().submit()}. The crawl did not see what the site does after that.
      * The values come from {@code NameRequired.sample()},
      * or from a copy with one value changed, such as {@code NameRequired.sample().withFirst("...")}.
      */

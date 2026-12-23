@@ -48,7 +48,7 @@ import java.util.stream.Stream;
  * records no trace.
  * <p>
  * A test that signed in keeps two things out of these text files: the account's password and the values of
- * the cookies that signing in gave it. Each value is replaced by words that name what was there.
+ * the cookies that signing in gave it. Each value is replaced by words that name what was there. The username is shown.
  * The page's own words stay as they were, and run.txt lists what was masked.
  * <p>
  * Each run starts clean. The previous run's evidence moves to {@code target/failures-previous/} (so rerunning one
@@ -224,7 +224,7 @@ public final class Evidence {
             out.append(i + 1).append(". ").append(StepLog.maskedStep(steps.get(i), this::masked))
                     .append(i == steps.size() - 1 ? "   <- FAILED HERE" : "").append("\n");
         }
-        out.append("\nBecause: ").append(masked(String.valueOf(cause))).append("\n");
+        out.append("\nBecause: ").append(masked(because(cause))).append("\n");
         String scripts = scriptNote();
         if (scripts != null) out.append(masked(scripts.trim())).append("\n");
         try {
@@ -361,6 +361,10 @@ public final class Evidence {
         return mask.apply(text);
     }
 
+    /** The words of a note about a password that is masked only in its places. */
+    private static final String IN_PLACES =
+            "It is masked in a password field, under a password's key and in a sign-in header\n";
+
     /** The lines run.txt adds about what was masked, naming cookies. Returns "" when there is nothing to report. */
     private String maskNote() {
         Set<String> as = Credentials.rolesGiven();
@@ -383,7 +387,11 @@ public final class Evidence {
         }
         for (String role : Credentials.tooShort()) {
             note.append("Not masked: the account's password (" + role + "), under " + Credentials.MASK_MIN
-                    + " characters: too short to find without changing the page's own words\n");
+                    + " characters: too short to find without changing the page's own words. " + IN_PLACES);
+        }
+        for (String role : Credentials.sameAsUsername()) {
+            note.append("Not masked: the account's password (" + role + ") where it is the username, which is shown. "
+                    + IN_PLACES);
         }
         for (String name : new java.util.TreeSet<>(shortCookies)) {
             note.append("Not masked: the cookie " + name + ", its value under " + SESSION_MIN
@@ -480,6 +488,12 @@ public final class Evidence {
         } catch (Exception e) {
             notSaved.add(name + " (" + why(e) + ")");
         }
+    }
+
+    /** Why a test failed: the message of a failed check, and any other failure's kind with its message. */
+    private static String because(Throwable cause) {
+        String said = cause instanceof AssertionError ? cause.getMessage() : null;
+        return said == null || said.isBlank() ? String.valueOf(cause) : said;
     }
 
     /** The first line of an error, after its kind: what a piece not saved reports. */

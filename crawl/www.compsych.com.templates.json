@@ -71,6 +71,7 @@
       "href": "/services/mental-health-and-well-being-programs",
       "text": "Mental health & cwell-being programs",
       "hidden": true,
+      "off": true,
       "region": "header",
       "trigger": {
         "href": "#",
@@ -85,6 +86,7 @@
       "href": "/services/organizational-resiliency",
       "text": "Organizational resiliency",
       "hidden": true,
+      "off": true,
       "region": "header",
       "trigger": {
         "href": "#",
@@ -99,6 +101,7 @@
       "href": "/services/health-navigation-and-advocacy",
       "text": "Health navigation and advocacy",
       "hidden": true,
+      "off": true,
       "region": "header",
       "trigger": {
         "href": "#",
@@ -113,6 +116,7 @@
       "href": "/services/global-organizational-support",
       "text": "Global support & response",
       "hidden": true,
+      "off": true,
       "region": "header",
       "trigger": {
         "href": "#",
@@ -140,6 +144,7 @@
       "href": "/services/work-life-services",
       "text": "Work-life-services",
       "hidden": true,
+      "off": true,
       "region": "header",
       "trigger": {
         "href": "#",
@@ -1111,6 +1116,8 @@
           "noValidate": true,
           "xpath": "//input[@id='input_4_6']",
           "stability": "Strong",
+          "picker": "gravity-forms",
+          "dateForm": "mm/dd/yyyy",
           "pages": 1,
           "seenOn": "https://www.compsych.com/newsroom/"
         },
@@ -1125,6 +1132,7 @@
           "xpath": "//button[@id='datepicker_toggle_input_4_6']",
           "stability": "Strong",
           "covered": true,
+          "noBox": true,
           "pages": 1,
           "seenOn": "https://www.compsych.com/newsroom/"
         },
@@ -1789,6 +1797,7 @@
             "Previous slide"
           ],
           "region": "main",
+          "disabled": true,
           "xpath": "(//div[@aria-label='Previous slide'])[1]",
           "stability": "Fragile",
           "positional": true,
@@ -3210,6 +3219,8 @@
           "noValidate": true,
           "xpath": "//input[@id='input_4_6']",
           "stability": "Strong",
+          "picker": "gravity-forms",
+          "dateForm": "mm/dd/yyyy",
           "pages": 1,
           "seenOn": "https://www.compsych.com/compsych-in-the-news/"
         },
@@ -3224,6 +3235,7 @@
           "xpath": "//button[@id='datepicker_toggle_input_4_6']",
           "stability": "Strong",
           "covered": true,
+          "noBox": true,
           "pages": 1,
           "seenOn": "https://www.compsych.com/compsych-in-the-news/"
         },
@@ -3481,6 +3493,8 @@
           "noValidate": true,
           "xpath": "//input[@id='input_4_6']",
           "stability": "Strong",
+          "picker": "gravity-forms",
+          "dateForm": "mm/dd/yyyy",
           "pages": 1,
           "seenOn": "https://www.compsych.com/all-press-releases/"
         },
@@ -3495,6 +3509,7 @@
           "xpath": "//button[@id='datepicker_toggle_input_4_6']",
           "stability": "Strong",
           "covered": true,
+          "noBox": true,
           "pages": 1,
           "seenOn": "https://www.compsych.com/all-press-releases/"
         },
@@ -3664,6 +3679,8 @@
           "noValidate": true,
           "xpath": "//input[@id='input_4_6']",
           "stability": "Strong",
+          "picker": "gravity-forms",
+          "dateForm": "mm/dd/yyyy",
           "pages": 3,
           "seenOn": "https://www.compsych.com/all-press-releases/5/"
         },
@@ -3678,6 +3695,7 @@
           "xpath": "//button[@id='datepicker_toggle_input_4_6']",
           "stability": "Strong",
           "covered": true,
+          "noBox": true,
           "pages": 3,
           "seenOn": "https://www.compsych.com/all-press-releases/5/"
         },
@@ -3697,7 +3715,7 @@
       ],
       "why": {
         "rule": "family-by-address",
-        "says": "its 3 pages read look alike (layout 99% the same, headings 35%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons)",
+        "says": "its 3 pages read look alike (layout 99% the same, headings 34%) and share the address pattern /all-press-releases/*; joined by: the layouts agree, with some headings shared (3 comparisons)",
         "joinedBy": [
           {
             "rule": "layout-and-some-headings",
@@ -4120,12 +4138,8 @@
     {
       "code": "SITE-07",
       "severity": "major",
-      "title": "At least 64 links and buttons on 122 pages have nothing for a screen reader to say",
+      "title": "At least 67 links and buttons on 54 pages have nothing for a screen reader to say",
       "where": [
-        {
-          "url": "https://www.compsych.com/",
-          "says": "`<a href=\"https://www.compsych.com\">`, on every page but /author/compsych-user/"
-        },
         {
           "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
           "says": "`<a href=\"https://www.linkedin.com/shareArticle?mini=true&ur…`, on 49 pages: /press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/, /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /press-release/compsych-corp-announces-2022-health-at-work-award-winners/ and 46 more"
@@ -4135,8 +4149,12 @@
           "says": "`<a href=\"https://www.compsych.com/blog/k-12-employee-well-b…`, on 34 pages: /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/, /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/ and 31 more"
         },
         {
+          "url": "https://www.compsych.com/compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/",
+          "says": "`<a href=\"https://www.compsych.com/blog/compliance-corner-a-…`, on 34 pages: /compsych-in-the-news/why-are-workers-so-sad-these-researchers-offer-clues-and-recommendations/, /compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/, /compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/ and 31 more"
+        },
+        {
           "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
-          "says": "`<a href=\"https://www.compsych.com/blog/compliance-corner-a-…`, on 26 pages: /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/, /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/, /blog/compliance-corner-ada-job-reassignment/ and 23 more"
+          "says": "`<a href=\"https://www.compsych.com/blog/certified-mental-hea…`, on 25 pages: /blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/, /blog/compliance-corner-ada-and-direct-threat-balancing-safety-and-disability-rights-in-the-workplace/, /blog/compliance-corner-ada-job-reassignment/ and 22 more"
         },
         {
           "url": "https://www.compsych.com/newsroom/",
@@ -4173,6 +4191,10 @@
         {
           "url": "https://www.compsych.com/newsroom/",
           "says": "`<a href=\"https://www.psychologytoday.com/us/blog/preparing-…`"
+        },
+        {
+          "url": "https://www.compsych.com/newsroom/",
+          "says": "`<a href=\"https://www.mensjournal.com/health-fitness/registe…`"
         },
         {
           "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
@@ -4279,6 +4301,10 @@
           "says": "`<button class=\"cursor-pointer\"> beside \"Strategies to Maintain Your Motivation …\"`"
         },
         {
+          "url": "https://www.compsych.com/insights/all-insights/",
+          "says": "`<a href=\"/insights-downloads-form?cp_download=BH_WP_ROI-Stu…`"
+        },
+        {
           "url": "https://www.compsych.com/webinar-status/past/",
           "says": "`<a href=\"https://www.compsych.com/webinars/from-the-field-t…`"
         },
@@ -4325,6 +4351,10 @@
         {
           "url": "https://www.compsych.com/blog/certified-mental-health-supporter/",
           "says": "`<button class=\"cursor-pointer\"> beside \"From Awareness to Action: Why Workplace…\"`"
+        },
+        {
+          "url": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+          "says": "`<a href=\"https://www.compsych.com/blog/financial-wellness/\">`"
         },
         {
           "url": "https://www.compsych.com/press-release/employee-mental-health-issues-intensify/",
@@ -4383,7 +4413,8 @@
         "link or button",
         "links and buttons"
       ],
-      "unlisted": "Up to 51 more may not be listed: the crawl notes the first 5 different ones on each page (/newsroom/ showed 15, 5 listed; /insights/all-insights/ showed 10, 5 listed; /insights/ showed 7, 5 listed; and 34 more pages).",
+      "unlisted": "Up to 13 more may not be listed: the crawl notes the first 5 different ones on each page (/newsroom/ showed 14, 5 listed; /insights/all-insights/ showed 9, 5 listed).",
+      "repeated": "Each line stands for every one alike on a page: /insights/ has 6 like its 4 listed.",
       "why": "A blind visitor hears only \"link\" or \"button\", with no idea where it goes or what it does. Accessibility audits flag it under WCAG 4.1.2 (Name, Role, Value), the standard that laws such as the ADA and the European Accessibility Act are commonly measured by; an automated read shows a likely barrier, not a legal finding, so a person confirms each one.",
       "fix": "Give each one words: visible text, an aria-label, or an alt on the image inside it (an icon link to a cart: aria-label=\"Cart\")."
     },
@@ -5036,19 +5067,107 @@
       "code": "SITE-22",
       "severity": "major",
       "unconfirmed": true,
-      "title": "3 pages are slow: the slowest took 2.6 s, without its images: unconfirmed (one run from one machine)",
+      "title": "25 pages are slow: the slowest took 10.6 s, without its images: unconfirmed (one run from one machine)",
       "where": [
         {
-          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
-          "says": "first byte after 2.1 s, loaded after 2.6 s"
+          "url": "https://www.compsych.com/press-release/crisis-counseling-related-to-shootings-increased-300-percent-from-2015-to-2017-according-to-compsych-report/",
+          "says": "first byte after 9.3 s, loaded after 10.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/12/",
+          "says": "first byte after 8.2 s, loaded after 9.7 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/4/",
+          "says": "first byte after 8.1 s, loaded after 9.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/insights/all-insights/",
+          "says": "first byte after 6.4 s, loaded after 7.8 s"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/the-staggering-rise-of-mental-health-leave/",
+          "says": "first byte after 6.5 s, loaded after 7.8 s"
+        },
+        {
+          "url": "https://www.compsych.com/gratitude-practice-video/",
+          "says": "first byte after 5.6 s, loaded after 7.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/iran-conflict-highlights-need-for-employer-mental-health-support/",
+          "says": "first byte after 5.9 s, loaded after 7.3 s"
+        },
+        {
+          "url": "https://www.compsych.com/industry/technology/",
+          "says": "first byte after 4.9 s, loaded after 6.7 s"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/washington-consumer-health-data-privacy-policy/",
+          "says": "first byte after 4.1 s, loaded after 5.2 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/compliance-corner-when-a-customer-makes-a-discriminatory-request/",
+          "says": "first byte after 2.8 s, loaded after 5.0 s"
         },
         {
           "url": "https://www.compsych.com/privacy/participant-rights/",
-          "says": "first byte after 2.1 s, loaded after 2.6 s"
+          "says": "first byte after 3.8 s, loaded after 4.9 s"
         },
         {
-          "url": "https://www.compsych.com/press-release/employee-mental-health-issues-intensify/",
-          "says": "first byte after 2.0 s, loaded after 2.5 s"
+          "url": "https://www.compsych.com/industry/public-administration-and-government/",
+          "says": "first byte after 2.8 s, loaded after 4.7 s"
+        },
+        {
+          "url": "https://www.compsych.com/webinar-status/past/",
+          "says": "first byte after 3.4 s, loaded after 4.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/insights/insights-downloads-form/",
+          "says": "first byte after 2.7 s, loaded after 4.3 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/7/",
+          "says": "first byte after 2.7 s, loaded after 4.2 s"
+        },
+        {
+          "url": "https://www.compsych.com/accessibility/",
+          "says": "first byte after 2.5 s, loaded after 4.2 s"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2019-health-at-worksm-award-winners-emory-university-havertys-furniture-council-on-foreign-relations-and-city-of-colville/",
+          "says": "first byte after 2.9 s, loaded after 4.0 s"
+        },
+        {
+          "url": "https://www.compsych.com/privacy/annex-to-eea-and-uk-data-protection-notice/",
+          "says": "first byte after 2.3 s, loaded after 3.9 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/compliance-corner/2/",
+          "says": "first byte after 2.7 s, loaded after 3.8 s"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-unveils-well-being-in-the-age-of-ai-four-paths-to-healthy-use/",
+          "says": "first byte after 2.5 s, loaded after 3.6 s"
+        },
+        {
+          "url": "https://www.compsych.com/consumer-guide-to-ai-2/",
+          "says": "first byte after 2.0 s, loaded after 3.5 s"
+        },
+        {
+          "url": "https://www.compsych.com/blog/certified-mental-health-supporter/",
+          "says": "first byte after 2.2 s, loaded after 3.5 s"
+        },
+        {
+          "url": "https://www.compsych.com/compsych-in-the-news/workers-taking-mental-health-leaves-have-increased-by-300-since-2019-according-to-a-new-study/",
+          "says": "first byte after 2.1 s, loaded after 3.3 s"
+        },
+        {
+          "url": "https://www.compsych.com/webinars/supporting-employee-well-being-what-can-you-do-as-a-manager/",
+          "says": "first byte after 2.1 s, loaded after 3.3 s"
+        },
+        {
+          "url": "https://www.compsych.com/press-release/compsych-corp-announces-2016-health-at-worksm-award-winners-city-of-houston-battelle-sunrise-medical-and-alligatortek/",
+          "says": "first byte after 2.1 s, loaded after 3.2 s"
         }
       ],
       "why": "Visitors leave a page that takes more than a few seconds, and search engines rank slow pages lower. The crawl fetches no images, fonts or video, so a visitor waits longer than this.",
@@ -5141,27 +5260,27 @@
       "where": [
         {
           "url": "https://www.businesswire.com/news/home/20240229272069/en/Mental-Health-Leaves-of-Absence-Surge-Increasing-33-Over-Prior-Year",
-          "says": "no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
+          "says": "answered 503, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/, /press-release/mental-health-leaves-of-absence-continue-to-proliferate-among-u-s-workers-according-to-new-compsych-data/",
           "offSite": true
         },
         {
           "url": "https://www.businesswire.com/",
-          "says": "no answer in time, asked twice; linked from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
+          "says": "answered 503, asked twice; linked from /press-release/compsych-corp-announces-2022-health-at-work-award-winners/",
           "offSite": true
         },
         {
           "url": "https://www.businesswire.com/news/home/20240801296076/en/Mental-Health-Leaves-of-Absence-Continue-to-Proliferate-Among-U.S.-Workers-According-to-New-ComPsych-Data",
-          "says": "no answer in time, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
+          "says": "answered 503, asked twice; linked from /blog/simone-biles-has-destigmatized-mental-health-leave-for-millions-of-women/",
           "offSite": true
         },
         {
           "url": "https://www.businesswire.com/news/home/20240919141723/en/The-Toll-of-Caregiving-New-ComPsych-Data-Uncovers-the-Mental-and-Physical-Implications-for-Caregivers",
-          "says": "no answer in time, asked twice; linked from /blog/caregiving-cliff/",
+          "says": "answered 503, asked twice; linked from /blog/caregiving-cliff/",
           "offSite": true
         },
         {
           "url": "https://www.businesswire.com/news/home/20250409454610/en/ComPsych-Corporation-Announces-2024-Health-at-Work-Award-Winners",
-          "says": "no answer in time, asked twice; linked from /blog/health-at-work-award-winners/",
+          "says": "answered 503, asked twice; linked from /blog/health-at-work-award-winners/",
           "offSite": true
         }
       ],

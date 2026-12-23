@@ -35,7 +35,7 @@ Start on <the page, in the words a visitor sees: a link's text, a heading; never
 Then <one outcome a visitor can see on the page it ends on>.
 ```
 
-A rewrite that needs something only the person can decide (a permission, a choice between two things
+A rewrite that needs something only the person can decide (a choice between two things
 you name) says so on its own line under its title, `Needs from you: ...`: accepting keeps that line, and
 the next pass reads it with the person's `Answer:` under it. Never a value the site takes any of (a word
 to type, a made-up name): choose one yourself, write it in the step, and say it is made up.
@@ -73,13 +73,18 @@ A rewrite can be checked when **every** line holds:
   the footer").
 - **Data by its name in the suite** (SiteConfig, the test data files); a value the site must know (a
   login, an order number) is never made up. A throwaway one (a word to type) you choose, and say so.
-- **Nothing sent on the live site** unless the team's rules allow it.
+- **It sends nothing it may not.**
+  A test made from a manual crawl may send what that crawl sent, and nobody is asked: it names the crawl,
+  `@ManualCrawl("<name>")`, and it runs only on the site the crawl was made on, or on one that `sendsFormsTo` names.
+  Any other test that sends needs a line in the team's own rules (at the end of ai/AI-README.md or of
+  stories/AI-INSTRUCTIONS.md) and the sends-forms family, which runs only on a site `sendsFormsTo` names. Never write
+  a test that sends to any other site.
 
 ## 3. Write no rewrite when only a person can answer
 
-A page the crawl never saw and no saved page shows, a decision about what the site should do, permission
-to send a form, an account or data the suite lacks: these the push-back asks for, and no rewrite can
-supply. Then append, instead of a rewrite, this line, exactly, and nothing after it (a sketch of the
+A page the crawl never saw and no saved page shows, a decision about what the site should do, a path that
+sends a form and that nobody recorded, an account or data the suite lacks: these the push-back asks for, and
+no rewrite can supply. Then append, instead of a rewrite, this line, exactly, and nothing after it (a sketch of the
 story you would write belongs above it, in Needed, with each part only the person can give left as a
 blank in angle brackets: "Then <the words the saved page shows>"; never filled with a guess):
 

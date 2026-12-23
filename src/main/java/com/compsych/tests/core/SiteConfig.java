@@ -127,6 +127,10 @@ public final class SiteConfig {
             + "Nothing is broken, and the key is not shown: type it\nagain, {envCommand} edit {name} api-secret{fix}.";
     private static final String KEY_IN = "in {where}";
     private static final String KEY_FIX = ", or fix {where}";
+    /** The settings of the browser that only -D gives. */
+    private static final List<String> ONLY_GIVEN = List.of("browserArgs", "headless", "theme", "sound", "trace");
+    /** The settings that this run was given with -D or in an environment variable, and their values. */
+    private static final Map<String, String> GIVEN = new java.util.LinkedHashMap<>();
     private static final String SAID = settle();
 
     private SiteConfig() {
@@ -138,6 +142,20 @@ public final class SiteConfig {
      */
     public static String settings() {
         return SAID;
+    }
+
+    /**
+     * The settings that this run was given with -D or in an environment variable, for the command that runs a
+     * failed test again. The path of a browser's driver given with -D is one of them. The values are as they
+     * were given: print one only once it holds no login (hasLogin) and no password.
+     */
+    public static Map<String, String> given() {
+        Map<String, String> all = new java.util.LinkedHashMap<>(GIVEN);
+        for (String name : ONLY_GIVEN) if (System.getProperty(name) != null) all.put(name, System.getProperty(name));
+        for (String name : new java.util.TreeSet<>(System.getProperties().stringPropertyNames())) {
+            if (name.startsWith("webdriver.") && name.endsWith(".driver")) all.put(name, System.getProperty(name));
+        }
+        return all;
     }
 
     /**
@@ -170,6 +188,7 @@ public final class SiteConfig {
             if (value == null || value.isBlank()) continue;
             if (name.equals("baseUrl")) baseFrom = from;
             System.setProperty(name, value.trim());
+            if (!from.equals("suite.properties")) GIVEN.put(name, value.trim());
             said.add(name + " " + value.trim() + " (" + from + ")");
         }
         String environment = System.getProperty("environment", "").trim();
@@ -295,7 +314,7 @@ public final class SiteConfig {
      * True when an @ comes before the host: before the first /, ? or #, or, if // comes first, before the next of those
      * after it.
      */
-    private static boolean hasLogin(String a) {
+    public static boolean hasLogin(String a) {
         int end = 0;
         while (end < a.length() && "/?#".indexOf(a.charAt(end)) < 0) end++;
         if (a.substring(0, end).contains("@")) return true;
@@ -499,6 +518,30 @@ public final class SiteConfig {
             if (!listed.isBlank() && origin(listed).equals(origin(site))) return null;
         }
         return "it sends a form for real, and sendsFormsTo (src/test/resources/suite.properties) does not name " + site;
+    }
+
+    /**
+     * Why a test made from a manual crawl may not run on this run's site, or null when it may. It may run on the site
+     * that
+     * the crawl was made on, which the crawl's file names, and on a site that sendsFormsTo names. Two sites are the
+     * same
+     * when the scheme, the host and the port are the same. A name with no file in crawl/recordings/ fails the test.
+     */
+    public static String manualCrawlRefused(String name) {
+        Path file = Path.of("crawl", "recordings", name + ".crawl.json");
+        String made = null;
+        try {
+            Object read = Files.isRegularFile(file) ? Json.read(Files.readString(file, StandardCharsets.UTF_8),
+                    file.toString()) : null;
+            if (read instanceof Map<?, ?> crawl && crawl.get("origin") instanceof String site) made = site;
+        } catch (IOException e) {
+            throw new AssertionError("The manual crawl " + name + " could not be read: " + file, e);
+        }
+        if (made == null) throw new AssertionError("No manual crawl is named " + name + ": there is no " + file
+                + " that names its site");
+        if (origin(made).equals(origin(baseUrl())) || sendsFormsRefused() == null) return null;
+        return "it sends what the manual crawl " + name + " sent, that crawl was made on " + made
+                + ", and this run is on " + baseUrl();
     }
 
     /** The scheme, host and port of an address, in lower case; the address itself when it is no URL. */

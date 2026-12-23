@@ -31,9 +31,10 @@ jobs:
   quick:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+    # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
     env:
       SUITE_JUDGE: commit
+      SUITE_RECORDS_RUN: ''
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
@@ -55,9 +56,10 @@ jobs:
   full:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    # Judge the commit. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
+    # Judge the commit, and judge the done stories in this run. Uncommitted changes fail SR-23 here, while a plain test run only warns about them.
     env:
       SUITE_JUDGE: commit
+      SUITE_RECORDS_RUN: ''
     strategy:
       fail-fast: false
       matrix:

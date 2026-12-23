@@ -3,7 +3,7 @@
 
 The suite's tests come from what the crawl read. Some paths it cannot read: a form behind a sign-in, a box that
 shows more fields when it is ticked, a step that someone else takes in another system. A path like that has no test
-until a person walks it once. This page is that whole job, in order: one recording, then one story.
+until a person walks it once. This page is that whole job, in order: one recording, then its test.
 
 Record on a QA site, never on a live one: everything you send is really sent.
 
@@ -17,17 +17,19 @@ suite record <this suite's folder> --as <role> --name <a-short-name>
 ```
 
 - **`--as <role>`** signs you in first, as a role of this suite: `user`, `admin`, or a role that `roles.json` names.
-  Give it whenever the path is behind a sign-in. If you sign in by hand instead, the steps after the sign-in may
-  be left out of the journey.
+  You can sign in by hand instead. The account you type is then saved as a role of this suite, named from its
+  username, and the test signs in as that role. The list at the end tells you the role before you save.
 - **The role's account** is the one that the suite's builder set up with `suite login`. When the recorder says
   "No account for" the role, the same line says where the account goes. Use a test account, never a person's own.
 - **Use the site as a customer would.** The terminal says each step as you take it.
 - **Alt-click the words that show it worked**, such as a status or a total. Those words are what the test will
-  check. A recording with no Alt-click checks nothing.
+  check first. A recording with no Alt-click still has its prices and the page it ended on.
 - **Close the browser window.** The steps are listed. Press Enter to save them.
 
 The recording is saved in `crawl/recordings/<name>.crawl.json`. Commit it with the suite. It keeps the values you
-typed, and never a password or a card.
+typed, the prices shown, what the site was sent and what it answered, and never a password, a card, a social
+security number or a sign-in token. The password you signed in with goes in the secrets folder only. A test types a
+made-up number where you typed a real one.
 
 ## 2. A path that goes on in another site
 
@@ -37,26 +39,26 @@ parts names that sort together: `claim-1-file`, `claim-2-approve`, `claim-3-rene
 
 ## 3. Make it a test
 
-**As a story.** Write a story in `stories/new/` (`stories/new/README.md` says how) with:
+**With the crew.** Type `crew` in this folder and choose "Make tests from what you recorded" (or type `claude`, then
+`/recordings`). The row names each recording that has no test yet. There is no story to write and nothing to permit, and
+Suite Builder is not needed. The crew reads the recording and writes a test that takes your steps. The test checks the
+words you Alt-clicked, the amounts you saw and the page you ended on.
 
-- each recording by its name: "as recorded in claim-1-file";
-- the acceptance criteria, each one an outcome that a person would see;
-- what is new on every run, such as a claim's number;
-- the test accounts by their role, never a username or a password.
+The test may send what you sent, on the site where you recorded it. On any other site it is skipped, with the reason. To run
+it on a second QA site too, name that site in `sendsFormsTo` (`src/test/resources/suite.properties`).
 
-Then `crew`, "Turn the new stories into tests" (or `claude`, then `/stories`). The crew reads the recording: its
-pages, its fields and the words you checked.
+When the crew is done, it lists each new test and how its run ended: passed, failed, or skipped with the reason. A
+skipped test checked nothing yet.
 
-## 4. What the crew will ask for
+**With a story**, only when you want something checked that you did not mark. Write it in `stories/new/`
+(`stories/new/README.md` says how), and name the recording: "as recorded in claim-1-file". Then `crew`, "Turn the new
+stories into tests".
 
-Have these ready, and the story is not sent back for them:
+## 4. What the crew may ask for
 
-- **Permission to send.** A path that sends a form is not tested until your team's rules say that it may be, and on
-  which site. The rules are the last section of `stories/AI-INSTRUCTIONS.md`, "Your team's rules". A line in the
-  story is not enough.
-- **A page that no recording shows.** The crew asks for it by name. Record the path again with an Alt-click on the
+- **An account.** The crew asks for it by its role's name and never sees the password. You write it in
+  `secrets/<role>.login` in this folder (the guide's page on signed-in tests). An account you signed in with while you
+  recorded was saved then, on that computer only: on another computer, write it once.
+- **A test card**, when the path pays and the site does not take a published test number.
+- **Something that no recording shows.** The crew asks for it by name. Record the path again with an Alt-click on the
   words, or save the page (`saved-pages/README.md`).
-- **An account.** `secrets/<role>.login` in this folder (the guide's page on signed-in tests).
-
-A story sent back has a `PUSHBACK` note in its file, which names what is needed. Answer under it, on a line that
-starts `Answer:`, and run the crew again.

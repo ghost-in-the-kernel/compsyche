@@ -36,7 +36,7 @@ const WIZARDS = [
   },
   {
     "name": "record",
-    "line": "Record a journey: your own path through the site, for a test",
+    "line": "Record a manual crawl: your own path through the site, for a test",
     "what": "Prints the Suite Builder command that records it, for this folder, to type yourself. Starts nothing and writes nothing. Record on a QA site: everything you send is really sent."
   },
   {

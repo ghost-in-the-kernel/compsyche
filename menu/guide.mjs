@@ -186,6 +186,11 @@ if (!all.length) {
   console.log('This suite has no guide/ folder: it was built before the guide. A rebuild by Suite Builder writes it.');
   process.exit(1);
 }
+const unknown = args.find((a) => a.startsWith('-') && a !== '--browser' && a !== '--terminal');
+if (unknown) {
+  console.error(`Unknown option ${unknown}: help takes a page's name, --browser or --terminal.`);
+  process.exit(1);
+}
 const asked = args.find((a) => !a.startsWith('-'));
 if (asked) {
   const word = asked.toLowerCase().replace(/^the-/, '');

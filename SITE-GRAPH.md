@@ -3,7 +3,7 @@
 
 https://www.compsych.com as the crawl saw it: each box a kind of page (its class and address), each arrow a link
 between them. A solid arrow is followed by a navigation test; a dotted one is not, and why is below.
-Navigation tests follow 73 of 81 transitions (coverage: transitions);
+Navigation tests follow 68 of 81 transitions (coverage: transitions);
 every kind of page is opened by its smoke test, 46 of 46.
 
 ```mermaid
@@ -119,12 +119,12 @@ flowchart LR
   menu --> n13
   menu --> n4
   menu --> n5
-  menu --> n14
-  menu --> n14
-  menu --> n14
-  menu --> n13
+  menu -.-> n14
+  menu -.-> n14
+  menu -.-> n14
+  menu -.-> n13
   menu --> n15
-  menu --> n14
+  menu -.-> n14
   menu --> n16
   menu --> n6
   menu --> n7
@@ -147,4 +147,9 @@ flowchart LR
 - BlogPostPage to AuthorPage: hidden when the page loads (a closed menu, a carousel's other slide)
 - BlogComplianceCorner2Page to AuthorCompsychUserPage: hidden when the page loads (a closed menu, a carousel's other slide)
 - PowerOfIntegrationOutcomesPage to BlogPostPage: redirects to its family from another shape: a test finds a family's link by the family's shapes
+- HomePage to ServicePage: hidden by the site's own style at every width: no visitor is shown it, so its address is asked instead
+- HomePage to ServicePage: hidden by the site's own style at every width: no visitor is shown it, so its address is asked instead
+- HomePage to ServicePage: hidden by the site's own style at every width: no visitor is shown it, so its address is asked instead
+- HomePage to ServicesGlobalOrganizationalSupportPage: hidden by the site's own style at every width: no visitor is shown it, so its address is asked instead
+- HomePage to ServicePage: hidden by the site's own style at every width: no visitor is shown it, so its address is asked instead
 - CookiePolicyPage to HomePage: in a dropdown the crawl found nothing to open: its address is asked instead

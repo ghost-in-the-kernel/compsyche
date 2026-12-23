@@ -9,13 +9,14 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Decides which of a run's words the suite's dashboard (Dashboard, dashboard.html) may commit. Each text is masked
- * before it is written. The suite's own account values are masked first, as ACCOUNT_MARKER. Then every shape that a
- * key, a token or a private key takes is masked, with the same list Suite Builder masks saved pages with. This class
- * also names the one page a history line may link. The shapes are patterns. Each pattern is read by String's
- * own replaceAll and matches.
+ * before it is written. The suite's own passwords are masked first, as ACCOUNT_MARKER: a password's places, then each
+ * password's text. A username is shown. Then every shape that a key, a token or a private key takes is masked, with the
+ * same list Suite Builder masks saved pages with. This class also names the one page a history line may link. The
+ * shapes are patterns. Each pattern is read by String's own replaceAll and matches.
  */
 public final class DashboardText {
     /** The text that replaces a secret, and the text that replaces an account's value. */
@@ -28,23 +29,36 @@ public final class DashboardText {
     }
 
     /**
-     * Returns the text with each account value and each secret shape masked. The longest account values are masked
-     * first.
-     * If a text is too tangled for the patterns to read, the pattern engine's stack runs out. The whole text is then
-     * masked,
-     * so nothing of it is shown.
+     * Returns the text with each password and each secret shape masked. The longest passwords are masked first. A
+     * password inside a username stays, so the username is shown (PasswordPlaces). If a text is too tangled for the
+     * patterns to read, the pattern engine's stack runs out. The whole text is then masked, so nothing of it is shown.
      */
-    public static String masked(String text, Collection<String> accounts) {
+    public static String masked(String text, Collection<String> passwords, Collection<String> usernames) {
         String out = text == null ? "" : text;
         List<String> values = new ArrayList<>();
-        for (String value : accounts) if (value != null && !value.isBlank()) values.add(value.strip());
+        for (String value : passwords) if (value != null && !value.isBlank()) values.add(value.strip());
         values.sort(Comparator.comparingInt(String::length).reversed());
-        for (String value : values) out = out.replace(value, ACCOUNT_MARKER);
+        List<String> names = new ArrayList<>();
+        for (String name : usernames) if (name != null && !name.isBlank()) names.add(name.strip());
         try {
+            out = PasswordPlaces.masked(out, ACCOUNT_MARKER, ACCOUNT_MARKER, Map.of());
+            for (String value : values) out = replaced(out, value, names);
             return shapesMasked(out);
         } catch (StackOverflowError e) {
             return SECRET_MARKER;
         }
+    }
+
+    /** The text with one password replaced, except inside a username. */
+    private static String replaced(String text, String password, List<String> usernames) {
+        StringBuilder out = new StringBuilder();
+        int from = 0;
+        for (int at = text.indexOf(password); at >= 0; at = text.indexOf(password, at + password.length())) {
+            if (PasswordPlaces.insideUsername(text, at, password.length(), usernames)) continue;
+            out.append(text, from, at).append(ACCOUNT_MARKER);
+            from = at + password.length();
+        }
+        return out.append(text, from, text.length()).toString();
     }
 
     /**

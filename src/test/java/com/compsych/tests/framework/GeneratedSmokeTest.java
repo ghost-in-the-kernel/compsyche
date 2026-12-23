@@ -545,7 +545,7 @@ public abstract class GeneratedSmokeTest extends BaseTest {
                 .isEmpty(NewsroomElements.MEDIA_OUTLET_INPUT)
                 .isEmpty(NewsroomElements.QUERY_INPUT)
                 .isEmpty(NewsroomElements.DEADLINE_IF_APPLICABLE_INPUT)
-                .shows(NewsroomElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
+                .shows(NewsroomElements.SUBMIT_BUTTON);
     }
 
     @Test
@@ -560,7 +560,7 @@ public abstract class GeneratedSmokeTest extends BaseTest {
                 .isEmpty(CompsychInTheNewsListElements.MEDIA_OUTLET_INPUT)
                 .isEmpty(CompsychInTheNewsListElements.QUERY_INPUT)
                 .isEmpty(CompsychInTheNewsListElements.DEADLINE_IF_APPLICABLE_INPUT)
-                .shows(CompsychInTheNewsListElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
+                .shows(CompsychInTheNewsListElements.SUBMIT_BUTTON);
     }
 
     @Test
@@ -575,7 +575,7 @@ public abstract class GeneratedSmokeTest extends BaseTest {
                 .isEmpty(AllPressReleasesElements.MEDIA_OUTLET_INPUT)
                 .isEmpty(AllPressReleasesElements.QUERY_INPUT)
                 .isEmpty(AllPressReleasesElements.DEADLINE_IF_APPLICABLE_INPUT)
-                .shows(AllPressReleasesElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
+                .shows(AllPressReleasesElements.SUBMIT_BUTTON);
     }
 
     @Test
@@ -590,7 +590,7 @@ public abstract class GeneratedSmokeTest extends BaseTest {
                 .isEmpty(AllPressReleaseElements.MEDIA_OUTLET_INPUT)
                 .isEmpty(AllPressReleaseElements.QUERY_INPUT)
                 .isEmpty(AllPressReleaseElements.DEADLINE_IF_APPLICABLE_INPUT)
-                .shows(AllPressReleaseElements.DEADLINE_IF_APPLICABLE_CHOOSE_DATE_BUTTON);
+                .shows(AllPressReleaseElements.SUBMIT_BUTTON);
     }
 
     @Test
